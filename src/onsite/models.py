@@ -242,6 +242,9 @@ class SessionState(BaseModel):
     fired_curveballs: list[str] = Field(default_factory=list)
     fired_scope_creep: list[str] = Field(default_factory=list)
     fired_design_challenges: list[int] = Field(default_factory=list)
+    director_fired: list[str] = Field(default_factory=list)  # one-off nudges: early demo, time warnings
+    last_silence_ping_minute: float | None = None
+    last_proactive_at: dt.datetime | None = None
     last_user_message_minute: float | None = None
     demos_run: int = 0
     last_demo: dict[str, Any] | None = None

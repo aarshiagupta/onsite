@@ -7,16 +7,59 @@ which requirements were revealed, and every mood change.
 from __future__ import annotations
 
 import asyncio
+import threading
 
 from rich.console import Console
 from rich.markup import escape
 
 from onsite.engine import mood
 from onsite.engine.conversation import Conversation, TurnResult
+from onsite.engine.director import Director
 from onsite.engine.prompts import clock
 from onsite.llm import LLMError
 
 HELP = "[dim]Type a message and press Enter. /status shows progress, /quit leaves.[/dim]"
+TICK_SECONDS = 5
+
+
+async def _ainput(console: Console, prompt: str) -> str:
+    """console.input on a daemon thread, so Ctrl-C never waits on a blocked read."""
+    loop = asyncio.get_running_loop()
+    fut: asyncio.Future[str] = loop.create_future()
+
+    def settle(setter, value):
+        if not fut.done():
+            setter(value)
+
+    def worker():
+        try:
+            value = console.input(prompt)
+        except BaseException as e:  # EOFError, KeyboardInterrupt
+            loop.call_soon_threadsafe(settle, fut.set_exception, e)
+        else:
+            loop.call_soon_threadsafe(settle, fut.set_result, value)
+
+    threading.Thread(target=worker, daemon=True).start()
+    return await fut
+
+
+async def _direct(director: Director, console: Console, debug: bool) -> None:
+    """Background task: let the customer message first when something is due."""
+    conv = director.conv
+    while True:
+        await asyncio.sleep(TICK_SECONDS)
+        try:
+            fired = await director.tick()
+        except LLMError as e:
+            console.print(f"\n[red]✗ {e}[/red]")
+            continue
+        if fired is None:
+            continue
+        console.print()
+        if debug:
+            console.print(f"[dim]  ↳ director: {fired.action.reason}[/dim]")
+        _customer_line(console, conv, fired.reply)
+        console.print(_prompt(conv), end="")  # the input line is still waiting
 
 
 def _customer_line(console: Console, conv: Conversation, text: str) -> None:
@@ -82,9 +125,21 @@ async def run(conv: Conversation, console: Console, debug: bool = False) -> None
             console.print(f"[red]✗ {e}[/red]")
             return
 
+    ticker = asyncio.create_task(_direct(Director(conv), console, debug))
+    try:
+        await _loop(conv, console, debug)
+    finally:
+        ticker.cancel()
+    _status(console, conv)
+    console.print(f"[dim]Session saved in {conv.session.dir}[/dim]")
+    console.print(f"[dim]Resume with: onsite chat --headless --session {conv.session.dir}[/dim]")
+
+
+async def _loop(conv: Conversation, console: Console, debug: bool) -> None:
+    p = conv.persona
     while True:
         try:
-            line = await asyncio.to_thread(console.input, _prompt(conv))
+            line = await _ainput(console, _prompt(conv))
         except (EOFError, KeyboardInterrupt):
             console.print()
             break
@@ -108,7 +163,3 @@ async def run(conv: Conversation, console: Console, debug: bool = False) -> None
         if debug:
             _debug(console, result)
         _customer_line(console, conv, result.reply)
-
-    _status(console, conv)
-    console.print(f"[dim]Session saved in {conv.session.dir}[/dim]")
-    console.print(f"[dim]Resume with: onsite chat --headless --session {conv.session.dir}[/dim]")

@@ -123,6 +123,8 @@ class Conversation:
         await self.sleep(max(0.0, typing_delay(reply) - (time.monotonic() - started)))
         self.transcript.append(Turn("customer", reply, self.minute()))
         self.log("customer_message", text=reply, proactive=proactive, reason=reason)
+        if proactive:
+            self.state.last_proactive_at = self.clock.now()
         self.session.save()
         return reply
 
