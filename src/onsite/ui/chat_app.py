@@ -7,6 +7,7 @@ import asyncio
 from rich.markup import escape
 from textual.app import App, ComposeResult
 from textual.containers import VerticalScroll
+from textual.screen import ModalScreen
 from textual.widgets import Input, Static
 
 from onsite import events
@@ -16,6 +17,7 @@ from onsite.engine.conversation import Conversation
 from onsite.engine.director import Director
 from onsite.engine.prompts import clock
 from onsite.llm import LLMError
+from onsite.scoring import scorecard as scoring
 from onsite.watch import FileWatcher, GitPoller
 
 TICK_SECONDS = 5
@@ -40,6 +42,26 @@ class Message(Static):
         )
 
 
+class ScorecardScreen(ModalScreen):
+    """The scorecard, shown over the chat when the session ends."""
+
+    BINDINGS = [("escape", "dismiss", "Close"), ("q", "dismiss", "Close")]
+    CSS = """
+    ScorecardScreen { align: center middle; }
+    #card { width: 96%; height: 92%; border: round $accent; padding: 1 2; background: $surface; }
+    """
+
+    def __init__(self, card: scoring.Scorecard, saved_to: str):
+        super().__init__()
+        self.card = card
+        self.saved_to = saved_to
+
+    def compose(self) -> ComposeResult:
+        with VerticalScroll(id="card"):
+            yield Static(scoring.render(self.card))
+            yield Static(f"\n[dim]Saved to {escape(self.saved_to)} · q or Esc to close[/dim]")
+
+
 class ChatApp(App):
     CSS = """
     Screen { layout: vertical; }
@@ -61,6 +83,7 @@ class ChatApp(App):
         self.tick_seconds = tick_seconds
         self._ticking = False
         self.ended = conv.state.status == "ended"
+        self.scorecard: scoring.Scorecard | None = None
         conv.on_typing = self._set_typing
         self.tailer = events.Tailer(conv.session.dir)
         self._polling = False
@@ -169,7 +192,21 @@ class ChatApp(App):
         st = self.conv.state
         st.status, st.ended_reason = "ended", reason
         self.conv.session.save()
-        await self.system("Session over. Your scorecard will appear here. /quit to leave.")
+        await self.system("Session over. Scoring it now…")
+        self.run_worker(self._score(), exclusive=False)
+
+    async def _score(self) -> None:
+        conv = self.conv
+        self.query_one("#typing", Static).update("Scoring your session…")
+        try:
+            card = await scoring.finalize(conv.session.dir, conv.scenario, conv.persona,
+                                          conv.llm, conv.minute())
+        finally:
+            self.query_one("#typing", Static).update("")
+        self.scorecard = card
+        await self.system(f"Scorecard: {card.overall}/100. Saved to {conv.session.dir}. "
+                          "/quit to leave.")
+        self.push_screen(ScorecardScreen(card, str(conv.session.dir / "scorecard.md")))
 
     # ------------------------------------------------------------------ outside world
 

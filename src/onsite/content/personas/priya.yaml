@@ -8,6 +8,7 @@ silence_threshold_min: 10
 mood_start: 60
 reveal_policy: on_ask
 skill: scope management
+rubric: "crisp status updates and scope management: confident, polite pushback on extra scope with a plan, always something to show"
 style: >
   Fast and busy, typing from her phone between meetings. Very short
   messages, sometimes typos. Changes her mind, adds scope. Wants a demo

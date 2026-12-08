@@ -8,6 +8,7 @@ silence_threshold_min: 20        # minutes of no user message before a ping
 mood_start: 75                   # 0–100
 reveal_policy: on_ask            # on_ask | on_justified_ask
 skill: discovery
+rubric: "clarity and no jargon: short, plain-English updates, technical choices explained in terms of her team's work, never going quiet for long"
 style: >
   Friendly, short Slack messages (1–3 sentences), occasional emoji,
   says "super" a lot. Not technical. Answers what she's asked but never

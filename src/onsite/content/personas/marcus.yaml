@@ -8,6 +8,7 @@ silence_threshold_min: 15
 mood_start: 55
 reveal_policy: on_justified_ask
 skill: technical credibility
+rubric: "explicit trade-offs and evidence: counts, test results and validation plans, honesty about limits, no hand-waving"
 style: >
   Blunt and precise. Short replies, no small talk, no emoji. Protective of
   his pipeline. Answers questions only when you explain why you need the

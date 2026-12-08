@@ -119,7 +119,8 @@ class Conversation:
 
     # ------------------------------------------------------------------ turns
 
-    async def _say(self, reply_coro, proactive: bool, reason: str, started: float) -> str:
+    async def _say(self, reply_coro, proactive: bool, reason: str, started: float,
+                   extra: dict | None = None) -> str:
         self.on_typing(True)
         try:
             reply = await reply_coro
@@ -128,7 +129,8 @@ class Conversation:
         finally:
             self.on_typing(False)
         self.transcript.append(Turn("customer", reply, self.minute()))
-        self.log("customer_message", text=reply, proactive=proactive, reason=reason)
+        self.log("customer_message", text=reply, proactive=proactive, reason=reason,
+                 **(extra or {}))
         if proactive:
             self.state.last_proactive_at = self.clock.now()
         self.session.save()
@@ -170,6 +172,7 @@ class Conversation:
                     withheld_topics=[self.scenario.requirement(r).topic for r in withheld],
                 ),
                 proactive=False, reason="reply", started=started,
+                extra={"flags": c.flags},  # how the user's message read, for scoring
             )
             return TurnResult(reply, reveal, withheld, changes, c)
 

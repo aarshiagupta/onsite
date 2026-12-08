@@ -156,11 +156,15 @@ def test_pane_reacts_to_demo_and_end_from_other_processes():
             assert "trying out your demo" in texts[1]
             assert "closed ones are still in there" in texts[2]
             session.end_session(conv.session, "user_ended", 7)    # `onsite end`
-            await settle(pilot, app, 4)
-            assert app.ended and "Session over" in str(app.query(Message)[-1].render())
+            await settle(pilot, app, 5)  # "Session over…" then the scorecard line
+            msgs = [str(m.render()) for m in app.query(Message)]
+            assert app.ended and any("Session over" in t for t in msgs)
+            assert "Scorecard:" in msgs[-1] and app.scorecard is not None
 
     asyncio.run(go())
     assert session.load_session(conv.session.dir).state.ended_reason == "user_ended"
+    assert (conv.session.dir / "scorecard.json").is_file()
+    assert (conv.session.dir / "transcript.md").is_file()
 
 
 def test_pane_ends_the_session_after_the_grace_period():

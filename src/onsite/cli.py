@@ -352,6 +352,47 @@ def end() -> None:
                   "Your scorecard is coming up in the chat pane.")
 
 
+@app.command()
+def score(
+    session_path: Path = typer.Argument(
+        None, help="Session directory (default: the current or most recent session)."),
+    rescore: bool = typer.Option(False, "--rescore", help="Recompute even if a scorecard exists."),
+) -> None:
+    """Print the scorecard for a session (computing it first if needed)."""
+    import asyncio
+
+    from onsite import session as sessions
+    from onsite.scoring import scorecard as scoring
+
+    try:
+        if session_path is not None:
+            s = sessions.load_session(session_path)
+        else:
+            all_sessions = sessions.list_sessions()
+            if not all_sessions:
+                raise sessions.SessionError("No sessions yet. Try `onsite replay --sample`.")
+            s = all_sessions[0]
+        sc, p = loader.get_scenario(s.state.scenario_id), loader.get_persona(s.state.persona_id)
+    except (sessions.SessionError, loader.ContentError) as e:
+        _fail(str(e))
+
+    card = None if rescore else scoring.load(s.dir)
+    if card is None:
+        llm = None
+        if config.api_key():
+            from onsite.llm import AnthropicLLM
+
+            llm = AnthropicLLM()
+        else:
+            console.print("[dim]No API key, so this uses metrics only (no judge).[/dim]")
+        if not sessions.is_ended(s):
+            console.print("[dim]This session is still going; scoring it as it stands.[/dim]")
+        with console.status("Scoring…"):
+            card = asyncio.run(scoring.finalize(s.dir, sc, p, llm, s.state.minutes_elapsed()))
+    console.print(scoring.render(card))
+    console.print(f"\n[dim]{s.dir / 'scorecard.md'}[/dim]")
+
+
 def _fail(message: str, code: int = 1) -> NoReturn:
     console.print(f"[red]✗[/red] {message}")
     raise typer.Exit(code)

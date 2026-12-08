@@ -63,6 +63,7 @@ class Persona(_Strict):
     pleased_by: list[str] = Field(default_factory=list)
     wants: str
     skill: str = ""  # what this persona trains, shown in `onsite list`
+    rubric: str = ""  # what the judge weighs most in communication
     behaviors: Behaviors = Field(default_factory=Behaviors)
     voice_examples: list[str] = Field(min_length=1)
 
