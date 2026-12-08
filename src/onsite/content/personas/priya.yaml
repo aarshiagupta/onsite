@@ -1,0 +1,30 @@
+id: priya
+name: Priya Natarajan
+role: VP of Claims
+difficulty: hard
+tech_level: low
+patience: low
+silence_threshold_min: 10
+mood_start: 60
+reveal_policy: on_ask
+skill: scope management
+style: >
+  Fast and busy, typing from her phone between meetings. Very short
+  messages, sometimes typos. Changes her mind, adds scope. Wants a demo
+  early. Hates "it depends".
+annoyed_by:
+  - "it depends"
+  - missed updates
+  - nothing to show
+pleased_by:
+  - crisp status updates
+  - polite, confident pushback on scope with a plan
+wants: "something I can show the board on Friday"
+behaviors:
+  scope_creep: true              # director fires scenario.scope_creep items
+  challenges_design: false
+  early_demo_request_min: 20
+voice_examples:
+  - "where are we on this"
+  - "ok can it also do fraud? board will ask"
+  - "need something i can show friday. what do u have"

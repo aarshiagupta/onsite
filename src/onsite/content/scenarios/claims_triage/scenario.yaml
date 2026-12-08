@@ -1,0 +1,122 @@
+id: claims-triage
+title: Claims Triage at Lumen Ridge Insurance
+difficulty_base: medium
+time_limit_minutes: 60
+scenario_date: "2026-12-01"           # "today" inside the simulation
+
+company:
+  name: Lumen Ridge Insurance          # fictional
+  industry: regional auto + home insurance
+  description: >
+    ~40 adjusters, ~2,000 open claims. Adjusters manually read claim notes
+    to decide what to work on first. The backlog is growing.
+
+opening_message_intent: >
+  Say hi, explain the claims queue is out of control and you want
+  something that sorts claims so adjusters work the right ones first.
+  Mention the export is in data/claims.csv. Be vague about details.
+
+public_facts:                          # any persona may share these freely
+  - The export is data/claims.csv, pulled from the claims system nightly.
+  - Adjusters currently sort by filing date, which is why urgent stuff gets buried.
+  - Today's date is 2026-12-01.
+
+hidden_requirements:                   # see SPEC 6.2 for how reveal works
+  - id: exclude_closed
+    topic: which claims should be included
+    reveal_when: >
+      The user asks which claims should be triaged, whether closed or
+      finished claims matter, or what the status column means.
+    detail: >
+      Only open and pending claims matter. Closed ones are in the export
+      by accident and should be left out entirely.
+    weight: 1
+  - id: priority_rule
+    topic: how claims should be prioritized
+    reveal_when: >
+      The user asks how the team decides what's urgent, what priority
+      means to them, or what should go first.
+    detail: >
+      Anything with a bodily injury is always top priority. After that,
+      by severity. Any claim open more than 30 days is urgent no matter
+      what. Priorities are P1 (drop everything) to P4 (whenever).
+    weight: 2
+  - id: output_format
+    topic: how the output will be used
+    reveal_when: >
+      The user asks how the team will use the results, what format they
+      need, or where the output should go.
+    detail: >
+      The nightly job picks up out/triaged_claims.csv. It must have
+      exactly these columns: claim_id, priority, reason, needs_human.
+      reason is one short plain-English sentence for the adjuster.
+    weight: 2
+  - id: adj_cd_meaning
+    topic: the adj_cd column
+    reveal_when: >
+      The user asks what adj_cd means, or asks about unexplained columns
+      or codes in the data.
+    detail: >
+      adj_cd is the first adjuster's severity code: SV1 minor, SV2
+      moderate, SV3 means bodily injury was reported at first notice.
+    weight: 1
+  - id: spanish_notes
+    topic: the notes field
+    reveal_when: >
+      The user asks about the notes field, what's in the notes, or
+      whether all notes are in English.
+    detail: >
+      A good chunk of notes are in Spanish because of the southern
+      region. Those can't be ignored; an injury mentioned in Spanish
+      matters just as much.
+    weight: 1
+  - id: duplicates
+    topic: duplicate claims
+    reveal_when: >
+      The user asks about duplicate claim IDs or repeated rows.
+    detail: >
+      Duplicates are resubmissions. Keep the most recently filed version
+      of each claim.
+    weight: 1
+
+curveballs:
+  - id: no_auto_reject
+    trigger: { type: time, at_minute: 25 }
+    message_intent: >
+      Urgent: legal just said the system must never reject or deny a
+      claim on its own, and anything mentioning an attorney or lawyer
+      must go to a human.
+    detail: >
+      No priority may mean "reject". Any claim whose notes mention an
+      attorney/lawyer/abogado must have needs_human = true.
+  - id: tomorrows_file
+    trigger: { type: event, event: demo_result, nth: 1 }
+    message_intent: >
+      After seeing the first demo: ask whether it'll work on tomorrow's
+      export too, since the file changes every night.
+    detail: >
+      The solution must work on a new export it hasn't seen (acceptance
+      runs it on a held-out file).
+
+scope_creep:                           # only fired for personas with behaviors.scope_creep
+  - id: fraud_flag
+    at_minute: 15
+    request: "can it also flag likely fraud? the board will ask about fraud"
+  - id: board_dashboard
+    at_minute: 35
+    request: "can we get a dashboard for the board too"
+
+design_challenges:                     # only fired for personas with behaviors.challenges_design
+  - at_minute: 20
+    challenge: "How do you know the model isn't making up priorities? How would you check?"
+  - at_minute: 40
+    challenge: "What happens when the export has a column you've never seen?"
+
+demo:
+  run: "make triage INPUT={input}"     # run in the workspace (or a temp copy for holdout)
+  input: data/claims.csv
+  expected_output: out/triaged_claims.csv
+
+acceptance:
+  tests: acceptance/test_acceptance.py
+  holdout_input: acceptance/claims_holdout.csv

@@ -6,12 +6,13 @@ import platform
 import shutil
 import sys
 from dataclasses import dataclass
+from typing import NoReturn
 
 import typer
 from rich.console import Console
 from rich.table import Table
 
-from onsite import __version__, config
+from onsite import __version__, config, loader
 
 app = typer.Typer(
     name="onsite",
@@ -137,7 +138,46 @@ def doctor() -> None:
 @app.command("list")
 def list_cmd() -> None:
     """List available scenarios and personas."""
-    console.print("[dim]No scenarios or personas are bundled yet.[/dim]")
+    try:
+        scenarios = loader.load_scenarios()
+        personas = loader.load_personas()
+    except loader.ContentError as e:
+        _fail(f"Bundled content is invalid:\n{e}")
+
+    st = Table(title="Scenarios", title_justify="left", header_style="bold")
+    st.add_column("id", style="cyan")
+    st.add_column("title")
+    st.add_column("difficulty")
+    st.add_column("time")
+    st.add_column("hidden reqs", justify="right")
+    for s in scenarios.values():
+        st.add_row(
+            s.id, s.title, s.difficulty_base, f"{s.time_limit_minutes} min",
+            str(len(s.hidden_requirements)),
+        )
+
+    pt = Table(title="Personas", title_justify="left", header_style="bold")
+    pt.add_column("id", style="cyan")
+    pt.add_column("name")
+    pt.add_column("role")
+    pt.add_column("difficulty")
+    pt.add_column("practices")
+    for p in personas.values():
+        color = {"easy": "green", "medium": "yellow", "hard": "red"}[p.difficulty]
+        pt.add_row(p.id, p.name, p.role, f"[{color}]{p.difficulty}[/{color}]", p.skill)
+
+    console.print(st)
+    console.print()
+    console.print(pt)
+    if scenarios and personas:
+        s_id = next(iter(scenarios))
+        p_id = "dana" if "dana" in personas else next(iter(personas))
+        console.print(f"\nStart one with: [bold]onsite start {s_id} --persona {p_id}[/bold]")
+
+
+def _fail(message: str, code: int = 1) -> NoReturn:
+    console.print(f"[red]✗[/red] {message}")
+    raise typer.Exit(code)
 
 
 if __name__ == "__main__":
