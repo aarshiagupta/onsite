@@ -150,3 +150,22 @@ def test_fired_items_survive_a_restart():
     reloaded = session.load_session(conv.session.dir)
     conv2 = Conversation(reloaded, conv.scenario, conv.persona, llm, clock=clock, sleep=_no_sleep)
     assert "curveball:tomorrows_file" not in [a.key for a in Director(conv2).due()]
+
+
+def test_demo_hint_halfway_and_near_the_end_only_without_a_demo():
+    d, conv, clock, _ = setup()
+    assert d.hint() is None
+    at(clock, conv, 30)
+    assert "onsite demo" in d.hint()
+    assert d.hint() is None                      # once per stage
+    at(clock, conv, 50)
+    assert "onsite demo" in d.hint()
+    at(clock, conv, 55)
+    assert d.hint() is None
+
+
+def test_no_demo_hint_once_they_have_demoed():
+    d, conv, clock, _ = setup()
+    conv.state.demos_run = 1
+    at(clock, conv, 55)
+    assert d.hint() is None

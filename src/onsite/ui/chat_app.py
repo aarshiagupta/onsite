@@ -260,6 +260,9 @@ class ChatApp(App):
             fired = await self.director.tick()
             if fired is not None:
                 await self._add("customer", fired.reply, self.conv.minute())
+            hint = self.director.hint()
+            if hint:
+                await self.system(hint)
         except LLMError as e:
             await self.system(f"✗ {e}")
         finally:

@@ -16,7 +16,7 @@ from onsite.clock import Clock, SystemClock
 from onsite.engine import mood, reactions
 from onsite.engine.prompts import Turn
 from onsite.engine.responder import Responder
-from onsite.engine.reveal import Classification, RevealClassifier, decide
+from onsite.engine.reveal import Classification, RevealClassifier, decide, sanity_flags
 from onsite.llm import LLMClient
 from onsite.models import Persona, Scenario
 from onsite.session import Session
@@ -149,6 +149,7 @@ class Conversation:
             unrevealed = [r for r in self.scenario.hidden_requirements if r.id not in st.revealed]
             c = await self.classifier.classify(recent, text, unrevealed, self.persona.first_name,
                                                awaiting_reason=st.withheld)
+            c.flags = sanity_flags(c.flags, text)
             reveal, withheld = decide(c, self.persona.reveal_policy)
 
             for rid in reveal:

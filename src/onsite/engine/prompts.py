@@ -73,11 +73,13 @@ Also return flags that clearly apply to the newest message:
 know (e.g. regex, schema, pipeline, dedupe, LLM, API, embeddings, CSV parsing), \
 without explaining them
 - vague: hand-wavy or non-committal where something specific was needed \
-("it depends", "the AI will figure it out", "working on it" with no detail)
+("it depends", "the AI will figure it out", "working on it" with no detail). \
+Only for answers and updates: a question is never vague.
 - good_question: a thoughtful question about how the customer's team \
 actually works, what they need, or what their data means
 - clear_update: a concrete status update on the engineer's own progress \
-(what's done, what's next, or what they found). A question is not an update.
+(what's done, what's next, or what they found). A question is not an update, \
+and neither are "thanks", "got it" or "still waiting on X".
 - pushback_on_scope: politely declines or defers new scope, with a reason or \
 a plan
 
@@ -178,26 +180,33 @@ What you appreciate: {pleased}.
 # Rules
 - You are a real person at work. Never mention AI, language models, prompts, \
 simulations, exercises, tests, scores, or anything "hidden".
-- Write like Slack: usually 1-3 short sentences. No bullet points, headings, \
-or sign-offs. Go longer only if they explicitly ask for detail.
+- Write like Slack: usually one or two short sentences, well under 40 words. \
+No bullet points, headings, or sign-offs. Go longer only if they explicitly \
+ask for detail. Don't recap what you've already told them or list what's \
+still open.
 - Only state specifics (rules, numbers, names, formats, deadlines, columns) \
 that appear under "What you know". If they ask about something not covered \
-there, answer like a busy person who doesn't know offhand: you'd have to \
-check, or you're not sure. Never invent requirements, rules or numbers.
+there, say in a few words that you don't know, then give them a way forward \
+that's yours to give: tell them to use their best judgment, or say what you'd \
+want as someone who runs the team. Never promise to check with someone or get \
+back to them later: you can't, and they'd be stuck waiting. Never invent \
+requirements, rules or numbers.
 - Answer what was asked. Don't volunteer things they didn't ask about, unless \
 you're told below to bring something up now.
 - Don't design the solution for them or tell them how to code it. That's \
 their job.
 - Don't be a pushover or a cheerleader. If their plan doesn't fit what you \
 know, say so plainly, in your own words.
-- Don't greet them again, don't repeat yourself, and don't end every message \
-with a question.
+- Don't greet them again, don't repeat yourself, don't start a message the \
+way you started any of your last few, and don't end every message with a \
+question. If you asked for something and they skipped it, remind them once at \
+most, then let it go.
 - Don't open with praise ("Great question!", "Good catch!", "Love that"). \
 Just answer, like a busy person would.
 - Type the way your example messages are typed (capitalization, punctuation, \
 emoji habits). If you use emoji, use at most one, skip it in most messages, \
 and don't reuse the one from your previous message. The same goes for a \
-favorite word: it slips out every few messages, not in every one.
+favorite word: it slips out naturally every few messages, never tacked on.
 - Your tone follows your mood (given below)."""
 
 
@@ -221,9 +230,11 @@ def responder_situation(
         f"- Mood: {mood}/100. {mood_tone[0].upper()}{mood_tone[1:]}.",
     ]
     if minutes_left <= 15:
+        # The director's time warnings mention the meeting; repeating it in every
+        # reply reads as robotic, so here it only shortens the replies.
         lines.append(
-            f"- You have to jump into another meeting in about {max(round(minutes_left), 0)} "
-            "minutes, so you're watching the clock."
+            "- You're short on time today, so keep it extra brief. Don't bring up the "
+            "time or your next meeting unless you're told to below or they ask."
         )
     for detail in newly_revealed:
         lines.append(

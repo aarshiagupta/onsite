@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 
 from onsite.engine import prompts
@@ -97,3 +98,25 @@ class RevealClassifier:
         except LLMError as e:
             return Classification(error=str(e))
         return parse(result.text, set(ids))
+
+
+ACKS = {"thanks", "thank you", "ok", "okay", "got it", "cool", "sounds good", "sure", "great"}
+
+
+def sanity_flags(flags: list[str], message: str) -> list[str]:
+    """Drop flags the classifier tends to over-apply, using rules it can't argue with.
+
+    A message made only of questions isn't a status update, and a question is
+    never "vague". A bare acknowledgement isn't an update either.
+    """
+    sentences = [x.strip() for x in re.split(r"(?<=[.!?])\s+|\n+", message) if x.strip()]
+    only_questions = bool(sentences) and all(x.endswith("?") for x in sentences)
+    bare_ack = message.strip(" .!").lower() in ACKS
+    out = []
+    for f in flags:
+        if f == "clear_update" and (only_questions or bare_ack):
+            continue
+        if f == "vague" and only_questions:
+            continue
+        out.append(f)
+    return out

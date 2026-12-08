@@ -19,7 +19,8 @@ opening_message_intent: >
 public_facts:                          # any persona may share these freely
   - The export is data/claims.csv, pulled from the claims system nightly.
   - Adjusters currently sort by filing date, which is why urgent stuff gets buried.
-  - Today's date is 2026-12-01.
+  - The copy of the export they have was pulled on the morning of 2026-12-01, so treat 2026-12-01 as today when working out how long a claim has been open.
+  - When one claim's data is broken or unclear (a blank field, a value that makes no sense), the team would rather a person look at that claim than have the system guess.
 
 hidden_requirements:                   # see SPEC 6.2 for how reveal works
   - id: exclude_closed
@@ -40,6 +41,11 @@ hidden_requirements:                   # see SPEC 6.2 for how reveal works
       Anything with a bodily injury is always top priority. After that,
       by severity. Any claim open more than 30 days is urgent no matter
       what. Priorities are P1 (drop everything) to P4 (whenever).
+      If they ask how these combine: an injury is P1 even if the claim is
+      new; a claim open more than 30 days with no injury is at least P2.
+      Below that, moderate ones come before minor ones, and how to split
+      P2-P4 is up to the engineer. P1 should stay rare enough to mean
+      "drop everything": if most claims are P1, the list is useless.
     weight: 2
   - id: output_format
     topic: how the output will be used
@@ -54,8 +60,9 @@ hidden_requirements:                   # see SPEC 6.2 for how reveal works
   - id: adj_cd_meaning
     topic: the adj_cd column
     reveal_when: >
-      The user asks what adj_cd means, or asks about unexplained columns
-      or codes in the data.
+      The user asks what adj_cd means, asks about unexplained columns or
+      codes in the data, or asks what the SV1/SV2/SV3 values mean or which
+      one is most severe.
     detail: >
       adj_cd is the first adjuster's severity code: SV1 minor, SV2
       moderate, SV3 means bodily injury was reported at first notice.
@@ -76,7 +83,7 @@ hidden_requirements:                   # see SPEC 6.2 for how reveal works
       The user asks about duplicate claim IDs or repeated rows.
     detail: >
       Duplicates are resubmissions. Keep the most recently filed version
-      of each claim.
+      of each claim, and count how long it's been open from that filing.
     weight: 1
 
 curveballs:

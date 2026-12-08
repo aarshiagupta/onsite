@@ -5,7 +5,7 @@ import pytest
 
 from onsite import events, loader, session
 from onsite.clock import FakeClock
-from onsite.engine import mood, reveal
+from onsite.engine import mood, prompts, reveal
 from onsite.engine.conversation import Conversation, typing_delay
 from onsite.engine.responder import clean_reply
 from onsite.llm import FakeLLM
@@ -233,3 +233,29 @@ def test_classifier_is_told_which_topics_await_a_reason():
     first, second = llm.calls_of("classifier")
     assert awaiting(first) == []
     assert awaiting(second) == ["adj_cd_meaning"]
+
+
+def test_sanity_flags_drop_over_applied_flags():
+    from onsite.engine.reveal import sanity_flags
+
+    assert sanity_flags(["clear_update"], "what do the p1-p4 levels mean?") == []
+    assert sanity_flags(["vague", "good_question"], "is SV3 most severe?") == ["good_question"]
+    assert sanity_flags(["clear_update"], "thanks!") == []
+    kept = "it now drops closed claims. does that match what you need?"
+    assert sanity_flags(["clear_update"], kept) == ["clear_update"]
+    assert sanity_flags(["vague"], "working on it") == ["vague"]
+
+
+def test_emoji_is_throttled_in_code():
+    from onsite.engine.responder import throttle_emoji
+
+    assert throttle_emoji("ok sounds good 🙏", ["hi there"]) == "ok sounds good 🙏"
+    assert throttle_emoji("ok sounds good 🙏", ["hey 😊", "sure"]) == "ok sounds good"
+    assert throttle_emoji("got it 👍🏽, thanks", ["yes 🙌"]) == "got it, thanks"
+    assert throttle_emoji("P1 → P2 ✓", ["yes 🙌"]) == "P1 → P2 ✓"
+
+
+def test_persona_prompt_never_mentions_the_meeting_on_every_reply():
+    p = loader.get_persona("dana")
+    text = prompts.responder_situation(p, [], 80, "fine", 8, [], [], None)
+    assert "extra brief" in text and "meeting in about" not in text

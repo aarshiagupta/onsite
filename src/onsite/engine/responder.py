@@ -10,6 +10,26 @@ from onsite.llm import LLMClient
 from onsite.models import Company, Persona
 
 
+# Pictographic emoji (not symbols like ✓ or →), plus the joiners/variation selectors
+# that glue multi-part emoji together.
+EMOJI = re.compile(
+    "[\U0001F000-\U0001FAFF\u2600-\u26FF\u2705\u2728\u274C\u2764\u2B50\u2B55\u200D\uFE0F]+"
+)
+EMOJI_GAP = 2  # an emoji at most once every this many + 1 messages
+
+
+def has_emoji(text: str) -> bool:
+    return bool(EMOJI.search(text))
+
+
+def throttle_emoji(text: str, recent_customer: list[str]) -> str:
+    """Models ignore "use emoji sparingly"; enforce it: no emoji if one was used lately."""
+    if not any(has_emoji(t) for t in recent_customer[-EMOJI_GAP:]):
+        return text
+    text = EMOJI.sub("", text)
+    return re.sub(r"[ \t]{2,}", " ", text).replace(" .", ".").replace(" ,", ",").strip()
+
+
 def clean_reply(text: str, persona: Persona) -> str:
     """Strip artifacts models sometimes add: a name prefix, timestamps, wrapping quotes."""
     text = text.strip()
@@ -51,4 +71,5 @@ class Responder:
         result = await self.llm.complete(
             "persona", system=system, messages=[{"role": "user", "content": user}]
         )
-        return clean_reply(result.text, self.persona)
+        recent = [t.text for t in transcript if t.speaker == "customer"]
+        return throttle_emoji(clean_reply(result.text, self.persona), recent)

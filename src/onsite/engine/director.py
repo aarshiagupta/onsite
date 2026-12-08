@@ -16,6 +16,8 @@ from onsite.engine import mood
 from onsite.engine.conversation import Conversation
 
 SPACING_SECONDS = 60
+DEMO_HINT = ("Tip: run `onsite demo` in your shell pane to show {name} what "
+             "you've built. Your solution is scored on your last demo, and you haven't run one yet.")
 
 
 @dataclass
@@ -57,6 +59,25 @@ class Director:
     def minutes_quiet(self) -> float:
         last = self.state.last_user_message_minute or 0.0
         return self.conv.minute() - last
+
+    def hint(self) -> str | None:
+        """An onsite tip (not a customer message) if the user hasn't demoed yet.
+
+        Shown at most twice: halfway through, and when 10 minutes are left.
+        """
+        st = self.state
+        if st.demos_run or st.status == "ended":
+            return None
+        half = self.conv.minute() >= st.time_limit_minutes / 2
+        late = self.conv.minutes_left() <= 10
+        for key, due in (("hint:demo_late", late), ("hint:demo_half", half)):
+            if due and key not in st.director_fired:
+                # Reaching "late" first (short sessions) also covers "half".
+                st.director_fired += [k for k in ("hint:demo_half", key)
+                                      if k not in st.director_fired]
+                self.conv.session.save()
+                return DEMO_HINT.format(name=self.conv.persona.first_name)
+        return None
 
     # ------------------------------------------------------------------ checks
 
