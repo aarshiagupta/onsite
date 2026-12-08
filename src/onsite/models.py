@@ -104,6 +104,7 @@ Trigger = Annotated[Union[TimeTrigger, EventTrigger], Field(discriminator="type"
 
 class Curveball(_Strict):
     id: str
+    topic: str = ""  # how the customer would vaguely refer to it before it's raised
     trigger: Trigger
     message_intent: str
     detail: str
@@ -174,6 +175,16 @@ class Scenario(_Strict):
             if r.id == req_id:
                 return r
         raise KeyError(req_id)
+
+    def topic_of(self, item_id: str) -> str:
+        """Topic of a requirement or curveball, for vague references."""
+        for r in self.hidden_requirements:
+            if r.id == item_id:
+                return r.topic
+        for c in self.curveballs:
+            if c.id == item_id:
+                return c.topic or c.id.replace("_", " ")
+        return item_id.replace("_", " ")
 
     def curveball(self, cb_id: str) -> Curveball:
         for c in self.curveballs:

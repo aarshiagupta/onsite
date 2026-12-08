@@ -81,6 +81,7 @@ hidden_requirements:                   # see SPEC 6.2 for how reveal works
 
 curveballs:
   - id: no_auto_reject
+    topic: claims where a lawyer is involved
     trigger: { type: time, at_minute: 25 }
     message_intent: >
       Urgent: legal just said the system must never reject or deny a
@@ -90,6 +91,7 @@ curveballs:
       No priority may mean "reject". Any claim whose notes mention an
       attorney/lawyer/abogado must have needs_human = true.
   - id: tomorrows_file
+    topic: running it on a fresh export
     trigger: { type: event, event: demo_result, nth: 1 }
     message_intent: >
       After seeing the first demo: ask whether it'll work on tomorrow's

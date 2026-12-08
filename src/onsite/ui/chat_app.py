@@ -2,19 +2,25 @@
 
 from __future__ import annotations
 
+import asyncio
+
 from rich.markup import escape
 from textual.app import App, ComposeResult
 from textual.containers import VerticalScroll
 from textual.widgets import Input, Static
 
+from onsite import events
 from onsite import session as sessions
 from onsite.engine import mood
 from onsite.engine.conversation import Conversation
 from onsite.engine.director import Director
 from onsite.engine.prompts import clock
 from onsite.llm import LLMError
+from onsite.watch import FileWatcher, GitPoller
 
 TICK_SECONDS = 5
+GIT_POLL_SECONDS = 10
+GRACE_MINUTES = 5  # after time's up, how long to wait for a last demo before ending
 
 
 def countdown(minutes_left: float) -> str:
@@ -48,7 +54,7 @@ class ChatApp(App):
     BINDINGS = [("ctrl+q", "quit", "Leave chat (session keeps going)")]
 
     def __init__(self, conv: Conversation, director: Director | None = None,
-                 tick_seconds: float = TICK_SECONDS):
+                 tick_seconds: float = TICK_SECONDS, watch: bool = True):
         super().__init__()
         self.conv = conv
         self.director = director or Director(conv)
@@ -56,6 +62,11 @@ class ChatApp(App):
         self._ticking = False
         self.ended = conv.state.status == "ended"
         conv.on_typing = self._set_typing
+        self.tailer = events.Tailer(conv.session.dir)
+        self._polling = False
+        self.watch = watch and conv.session.workspace.is_dir()
+        self.file_watcher = FileWatcher(conv.session.workspace) if self.watch else None
+        self.git_poller: GitPoller | None = None
 
     # ------------------------------------------------------------------ layout
 
@@ -71,7 +82,16 @@ class ChatApp(App):
         for t in self.conv.transcript:  # resuming
             await self._add(t.speaker, t.text, t.minute)
         self.query_one("#input", Input).focus()
+        self.set_interval(1, self._poll_events)
+        if self.watch:
+            self.file_watcher.start()
+            self.git_poller = GitPoller(self.conv.session.workspace)
+            self.set_interval(GIT_POLL_SECONDS, self._poll_git)
         self.run_worker(self._start(), exclusive=False)
+
+    def on_unmount(self) -> None:
+        if self.file_watcher is not None:
+            self.file_watcher.stop()
 
     async def _start(self) -> None:
         try:
@@ -151,8 +171,50 @@ class ChatApp(App):
         self.conv.session.save()
         await self.system("Session over. Your scorecard will appear here. /quit to leave.")
 
+    # ------------------------------------------------------------------ outside world
+
+    async def _poll_events(self) -> None:
+        """React to events other processes appended (onsite demo / onsite end)."""
+        if self._polling:
+            return
+        self._polling = True
+        try:
+            if self.file_watcher is not None:
+                for path in self.file_watcher.flush():
+                    self.conv.log("file_changed", path=path)
+            for e in self.tailer.poll():
+                await self._on_event(e)
+        finally:
+            self._polling = False
+
+    async def _on_event(self, e: events.Event) -> None:
+        if e.type == "session_ended":
+            await self.finish(e.data.get("reason", "user_ended"))
+        elif self.ended:
+            return
+        elif e.type == "demo_started":
+            await self.system(f"{self.conv.persona.first_name} is trying out your demo…")
+        elif e.type == "demo_result":
+            try:
+                reply = await self.conv.react_to_demo(e.data)
+            except LLMError as err:
+                await self.system(f"✗ {err}")
+                return
+            await self._add("customer", reply, self.conv.minute())
+
+    async def _poll_git(self) -> None:
+        if self.git_poller is None:
+            return
+        for sha, message in await asyncio.to_thread(self.git_poller.poll):
+            self.conv.log("git_commit", sha=sha, message=message)
+
     async def _tick(self) -> None:
         if self._ticking or self.ended:  # skip while a slow tick is still generating
+            return
+        overtime = self.conv.minute() - self.conv.state.time_limit_minutes
+        if overtime >= GRACE_MINUTES:
+            sessions.end_session(self.conv.session, "time_up", self.conv.minute())
+            await self.finish("time_up")
             return
         self._ticking = True
         try:

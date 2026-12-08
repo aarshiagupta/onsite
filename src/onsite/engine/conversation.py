@@ -13,7 +13,7 @@ from typing import Awaitable, Callable
 
 from onsite import events
 from onsite.clock import Clock, SystemClock
-from onsite.engine import mood
+from onsite.engine import mood, reactions
 from onsite.engine.prompts import Turn
 from onsite.engine.responder import Responder
 from onsite.engine.reveal import Classification, RevealClassifier, decide
@@ -184,6 +184,19 @@ class Conversation:
                 ),
                 proactive=True, reason=reason, started=started,
             )
+
+    async def react_to_demo(self, data: dict) -> str:
+        """A demo_result arrived (from `onsite demo` in the other pane)."""
+        st = self.state
+        st.demos_run += 1
+        st.last_demo = data
+        total = int(data.get("passed", 0)) + int(data.get("failed", 0))
+        effect = mood.demo_effect(int(data.get("passed", 0)) / total if total else 0.0)
+        if effect:
+            self.change_mood(*effect)
+        self.session.save()
+        return await self.say_proactively(
+            reactions.demo_instruction(self.scenario, st, data), "demo_reaction")
 
     async def opening(self) -> str | None:
         if self.has_started:
