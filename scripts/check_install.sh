@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Install onsite from GitHub into a brand-new uv project, the way a grader would,
+# and run every command that must work without an API key.
+#   scripts/check_install.sh            # installs from main
+#   ONSITE_REF=<branch|tag|sha> scripts/check_install.sh
+set -euo pipefail
+
+repo="git+https://github.com/aarshiagupta/onsite.git"
+[[ -n "${ONSITE_REF:-}" ]] && repo="$repo@$ONSITE_REF"
+
+dir="$(mktemp -d)"
+trap 'rm -rf "$dir"' EXIT
+cd "$dir"
+
+# Behave like a fresh machine: no key, no existing sessions, no outer virtualenv.
+unset ANTHROPIC_API_KEY VIRTUAL_ENV
+export ONSITE_HOME="$dir/onsite-home"
+
+step() { printf '\n\033[1m== %s\033[0m\n' "$*"; }
+
+step "uv init"
+uv init -q --name onsite-install-check
+step "uv add $repo"
+uv add -q --refresh-package onsite "$repo"
+
+step "onsite doctor"
+uv run onsite doctor
+step "onsite list"
+uv run onsite list
+step "onsite replay --sample --instant"
+out="$(uv run onsite replay --sample --instant)"
+echo "$out"
+grep -q "SCORECARD" <<<"$out" || { echo "replay did not reach the scorecard"; exit 1; }
+
+printf '\n\033[32m✓ install check passed\033[0m (%s)\n' "$repo"
