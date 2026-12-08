@@ -1,0 +1,332 @@
+bill_id,claim_id,patient_name,provider,service_date,received_date,cpt,description,amount,svc_ct,notes
+B725024,clm-288814,Samuel Ferreira,Riverside Physical Therapy,4 Nov 2026,2026-11-26,97140,"Manual therapy, 15 min",105.00,1,Samuel Ferreira requested itemized bill.
+B776562,CLM-232044,"NOVAKOVA, TOMASZ",St. Brendan Medical Center ER,2026-01-12,2026-12-01,99284,"Emergency department visit, high severity",1200.50,1,Plan: continue PT 2x/week.
+B748697,CLM-225621,Marcus Haddad,Lakeview Imaging Center,2026-11-06,2026-11-21,72141,MRI cervical spine without contrast,"$1,771.00",1,Patient reports headaches since accident.
+B753739, CLM-230513 ,Sofia Quintero,Lakeview Imaging Center,11/20/2026,2026-11-24,73721,MRI knee without contrast,1049.00,1,Pt Sofia Quintero tolerated session well.
+B750563,CLM-241119,Priyanka Okafor,Harbor Spine & Joint,2026-10-25,2026-11-18,22551,"Cervical spine fusion, single level","$15,366.50",1,Pt Priyanka Okafor tolerated session well.
+B742502,CLM-215122,"RASMUSSEN, JAMES",St. Brendan Medical Center ER,13 Oct 2026,2026-11-22,99284,"Emergency department visit, high severity","$1,698.00",5,
+B785902,CLM-205086,"HADDAD, SOFIA",Harbor Spine & Joint,2026-11-13,2026-11-29,97110,"Therapeutic exercise (PT), 15 min",129.50,4,
+B772621,CLM-218837,Priyanka Petrovic,Westbrook Urgent Care,2026-10-29,2026-11-18,99214,"Office visit, moderate complexity",$241.00,1,Plan: continue PT 2x/week.
+B749871,CLM-225714,Rafael Moreno,Lakeview Imaging Center,02/11/2026,2026-11-24,73721,MRI knee without contrast,2237.00,3,
+B773855,clm-249619,James Abernathy,Harbor Spine & Joint,2026-11-25,2026-11-27,22551,"Cervical spine fusion, single level",29613.50,1,"Abernathy, James seen for follow-up."
+B725651,CLM-259523,Daniel Brannigan,Harbor Spine & Joint,2026-10-31,2026-11-19,97110,"Therapeutic exercise (PT), 15 min",72.00,4,Patient reports headaches since accident.
+B719775,clm-204054,Nadia Quintero,Cedar Valley Family Practice,2026-11-16,2026-11-18,99213,"Office visit, established patient",$106.00,1,"Initial evaluation, referred by ER."
+B710025,CLM-209915,"CHAKRABORTY, RAFAEL",St. Brendan Medical Center ER,2026-10-24,2026-11-26,99284,"Emergency department visit, high severity",834,1,
+B724018,CLM-238004,"KOWALSKI, MARIA",Lakeview Imaging Center,2026-11-23,2026-11-30,72141,MRI cervical spine without contrast,1777,1,"Initial evaluation, referred by ER."
+B717549,CLM-218979,"SZYMANSKI, YARA",Lakeview Imaging Center,2026-11-16,2026-11-20,72141,MRI cervical spine without contrast,"$2,382.00",6,"Low back strain, improving."
+B753561,clm-237115,"GALLAGHER, ELLIOT",Riverside Physical Therapy,11/17/2026,2026-11-25,97110,"Therapeutic exercise (PT), 15 min",105.00,3,
+B734253,CLM-224199,"LINDQVIST, YARA",St. Brendan Medical Center ER,24 Oct 2026,2026-11-26,99284,"Emergency department visit, high severity","$1,836.50",1,"Initial evaluation, referred by ER."
+B702904, CLM-205632 ,"DOMBROWSKI, OMAR",St. Brendan Medical Center ER,10/23/2026,2026-12-01,99284,"Emergency department visit, high severity",728,7,RESUBMITTED - no response to original.
+B702462,CLM-259523,Daniel Brannigan,Summit Chiropractic,2026-10-26,2026-11-29,98941,"Chiropractic adjustment, 3-4 regions",60.00,1,Patient reports headaches since accident.
+B718168,CLM-200268,"SZYMANSKI, HANNAH",Riverside Physical Therapy,11/02/2026,2026-11-27,97140,"Manual therapy, 15 min",55.50,3,Plan: continue PT 2x/week.
+B726875,clm-218208,"DELACROIX, KENJI",St. Brendan Medical Center ER,2026-10-21,2026-11-25,99284,"Emergency department visit, high severity",1237,1,
+B718643,CLM-234610,"RASMUSSEN, PRIYANKA",Westbrook Urgent Care,11/14/2026,2026-11-24,99214,"Office visit, moderate complexity",$168.50,1,Range of motion improved since last visit.
+B724183,clm-205632,Omar Dombrowski,Northgate Orthopedics,2026-10-21,2026-11-21,99213,"Office visit, established patient",126.50,1,"Low back strain, improving."
+B737528,CLM-218208,Kenji Delacroix,Pinecrest Behavioral Health,2026-11-22,2026-11-25,90837,"Psychotherapy, 60 min",146.00,1,Plan: continue PT 2x/week.
+B731257,CLM-239369,"BENAVIDES, SOFIA",Westbrook Urgent Care,10/25/2026,2026-11-27,99213,"Office visit, established patient",$120.00,1,Called Sofia Benavides to reschedule.
+B751172,CLM-202457,"ALVAREZ, GRACE",Pinecrest Behavioral Health,2026-11-04,2026-11-20,90837,"Psychotherapy, 60 min",146,1,Range of motion improved since last visit.
+B783370,CLM-228214,Omar Kowalski,Pinecrest Behavioral Health,11/24/2026,2026-11-26,90837,"Psychotherapy, 60 min",145.00,1,Omar Kowalski requested itemized bill.
+B711736,CLM-235119,"ISHIKAWA, HANNAH",Harbor Spine & Joint,2026-11-08,2026-11-18,97140,"Manual therapy, 15 min",155.00,2,Pt Hannah Ishikawa tolerated session well.
+B732399,clm-244742,"RASMUSSEN, LEILA",Lakeview Imaging Center,2026-11-16,2026-11-24,73721,MRI knee without contrast,"$1,821.00",1,
+B712589,CLM-253631,Priyanka Chakraborty,Lakeview Imaging Center,2026-11-14,2026-11-23,72141,MRI cervical spine without contrast,930.50,1,Range of motion improved since last visit.
+B750058,CLM-251714,Samuel Delacroix,Lakeview Imaging Center,11/06/2026,2026-11-29,73721,MRI knee without contrast,1871,1,RESUBMITTED - no response to original.
+B781288,CLM-236481,"OKAFOR, DANIEL",Harbor Spine & Joint,2026-10-30,2026-11-25,97140,"Manual therapy, 15 min",108,3,Pt Okafor reports less pain today.
+B751546,CLM-229926,"QUINTERO, HANNAH",Lakeview Imaging Center,2026-11-03,2026-11-18,72141,MRI cervical spine without contrast,2002.00,1,Plan: continue PT 2x/week.
+B780635,clm-227821,Samuel Szymanski,Lakeview Imaging Center,2026-10-27,2026-11-23,72141,MRI cervical spine without contrast,932.50,1,"Low back strain, improving."
+B759392,CLM-225621,Marcus Haddad,Lakeview Imaging Center,2026-11-17,2026-11-24,73721,MRI knee without contrast,1065,1,Pt Marcus Haddad tolerated session well.
+B768058,CLM-257375,"KOWALSKI, TOMASZ",Summit Chiropractic,2026-11-14,2026-11-28,98941,"Chiropractic adjustment, 3-4 regions",84.00,1,"Low back strain, improving."
+B789754,CLM-201671,"HOLLISTER, AISHA",Pinecrest Behavioral Health,2026-11-19,2026-11-28,90837,"Psychotherapy, 60 min",133.50,1,"Post-op check, healing as expected."
+B705885,clm-209890,Tomasz Mbeki,Pinecrest Behavioral Health,11/12/2026,2026-11-18,90837,"Psychotherapy, 60 min",$127.00,1,Range of motion improved since last visit.
+B745265,CLM-208113,Ines Chakraborty,Lakeview Imaging Center,2026-11-03,2026-11-20,73721,MRI knee without contrast,1311.00,1,
+B706436,CLM-240188,"CASTELLANO, LUCIA",Northgate Orthopedics,2026-10-24,2026-11-19,99213,"Office visit, established patient",$151.00,1,Pt Lucia Castellano tolerated session well.
+B757606,CLM-216531,Nadia Mbeki,Westbrook Urgent Care,2026-10-21,2026-11-29,99214,"Office visit, moderate complexity",204.50,1,
+B769875,CLM-238608,"DOMBROWSKI, LEILA",Westbrook Urgent Care,11/19/2026,2026-11-23,99214,"Office visit, moderate complexity",$157.50,1,"Dombrowski, Leila seen for follow-up."
+B718211,clm-239470,"WHITFIELD, OMAR",Westbrook Urgent Care,23 Nov 2026,2026-11-27,99213,"Office visit, established patient",152.00,1,Patient reports headaches since accident.
+B784634, CLM-238004 ,Maria Kowalski,Lakeview Imaging Center,11/15/2026,2026-11-21,72141,MRI cervical spine without contrast,1026.00,1,Pt Maria Kowalski tolerated session well.
+B744012,CLM-237144,"NAKAMURA, KENJI",Cedar Valley Family Practice,2026-11-13,2026-11-18,99213,"Office visit, established patient",$216.50,1,Pt Nakamura reports less pain today.
+B788904, CLM-220216 ,"FITZGERALD, OMAR",St. Brendan Medical Center ER,14 Nov 2026,2026-11-24,99284,"Emergency department visit, high severity",732,1,Plan: continue PT 2x/week.
+B736655,CLM-203538,"DOMBROWSKI, PRIYANKA",Riverside Physical Therapy,23 Oct 2026,2026-11-28,97140,"Manual therapy, 15 min",$62.00,2,Patient reports headaches since accident.
+B789075,CLM-209453,"QUINTERO, MARIA",Northgate Orthopedics,23 Oct 2026,2026-11-25,99213,"Office visit, established patient",$159.00,1,Plan: continue PT 2x/week.
+B771023,CLM-220290,"QUINTERO, RAFAEL",St. Brendan Medical Center ER,07/12/2026,2026-11-29,99284,"Emergency department visit, high severity",1619.50,1,Imaging ordered to rule out disc injury.
+B770340, CLM-238115 ,"VALDIVIA, HANNAH",Harbor Spine & Joint,25 Oct 2026,2026-12-01,97110,"Therapeutic exercise (PT), 15 min",152.50,4,Plan: continue PT 2x/week.
+B716969,CLM-204797,"OYELARAN, SOFIA",Westbrook Urgent Care,2026-10-21,2026-11-30,99214,"Office visit, moderate complexity",188,1,"Oyelaran, Sofia seen for follow-up."
+B722261,CLM-223965,"BRANNIGAN, HANNAH",Lakeview Imaging Center,2026-11-19,2026-11-29,72141,MRI cervical spine without contrast,963.50,1,"Post-op check, healing as expected."
+B734922,CLM-210902,Omar Oyelaran,Cedar Valley Family Practice,11/16/2026,2026-11-29,99214,"Office visit, moderate complexity",300.50,1,
+B742569,CLM-256308,"VALDIVIA, LEILA",Riverside Physical Therapy,2026-11-09,2026-11-29,97140,"Manual therapy, 15 min",142.00,4,Pt Leila Valdivia tolerated session well.
+B761415,CLM-205628,James Ferreira,Pinecrest Behavioral Health,2026-11-13,2026-11-23,90837,"Psychotherapy, 60 min",184.50,1,"Post-op check, healing as expected."
+B744693, CLM-240474 ,"GALLAGHER, LEILA",Westbrook Urgent Care,2026-10-21,2026-11-30,99213,"Office visit, established patient",165.50,1,Follow-up for neck pain after MVA.
+B710794,clm-251116,"OKAFOR, OMAR",Meridian Surgical Associates,2026-11-17,2026-11-19,22551,"Cervical spine fusion, single level",20860,1,Pt Okafor reports less pain today.
+B787879,clm-257080,"ISHIKAWA, ETHAN",Harbor Spine & Joint,2026-11-24,2026-12-01,97110,"Therapeutic exercise (PT), 15 min",116.50,4,Ethan Ishikawa requested itemized bill.
+B788528,CLM-207673,"NAKAMURA, AISHA",Lakeview Imaging Center,30 Oct 2026,2026-11-20,73721,MRI knee without contrast,"$1,033.00",1,Aisha Nakamura requested itemized bill.
+B743533,CLM-233973,Tomasz Ferreira,Lakeview Imaging Center,11/08/2026,2026-11-26,73721,MRI knee without contrast,1275,1,Patient reports headaches since accident.
+B709082,clm-206709,Leila Rasmussen,Pinecrest Behavioral Health,2026-10-19,2026-11-23,90837,"Psychotherapy, 60 min",$209.50,1,Plan: continue PT 2x/week.
+B708122,CLM-209607,Victor Quintero,Meridian Surgical Associates,10/16/2026,2026-11-24,29881,Knee arthroscopy with meniscectomy,"$13,783.00",1,Imaging ordered to rule out disc injury.
+B758318,CLM-248519,"OYELARAN, KENJI",Pinecrest Behavioral Health,12 Oct 2026,2026-11-20,90837,"Psychotherapy, 60 min",185,1,
+B756603,CLM-253823,"ISHIKAWA, MATEO",Harbor Spine & Joint,2026-11-08,2026-11-26,97140,"Manual therapy, 15 min",$72.50,4,Plan: continue PT 2x/week.
+B715215,CLM-222416,"QUINTERO, ETHAN",Meridian Surgical Associates,2026-10-27,2026-11-24,22551,"Cervical spine fusion, single level",20182.00,1,"Initial evaluation, referred by ER."
+B769619, CLM-251056 ,Ines Petrovic,Northgate Orthopedics,2026-06-11,2026-11-28,99213,"Office visit, established patient",110,1,
+B728170,CLM-222416,"QUINTERO, ETHAN",Westbrook Urgent Care,24 Oct 2026,2026-11-18,99213,"Office visit, established patient",115,1,Imaging ordered to rule out disc injury.
+B737014, CLM-227468 ,"HADDAD, NADIA",St. Brendan Medical Center ER,2026-11-08,2026-11-26,99284,"Emergency department visit, high severity",1182.50,1,Called Nadia Haddad to reschedule.
+B775918,CLM-220216,Omar Fitzgerald,Pinecrest Behavioral Health,2026-11-25,2026-11-30,90837,"Psychotherapy, 60 min",203.00,1,Pt Omar Fitzgerald tolerated session well.
+B759297,CLM-204578,Sofia Chakraborty,Harbor Spine & Joint,2026-10-25,2026-11-18,97140,"Manual therapy, 15 min",$123.00,3,Patient reports headaches since accident.
+B711952,CLM-230539,Grace Fitzgerald,Harbor Spine & Joint,2026-11-20,2026-11-26,22551,"Cervical spine fusion, single level","$22,321.00",1,"Initial evaluation, referred by ER."
+B781904,CLM-224199,"LINDQVIST, YARA",Summit Chiropractic,11/25/2026,2026-12-01,98941,"Chiropractic adjustment, 3-4 regions",74,2,Plan: continue PT 2x/week.
+B775285,CLM-228214,"KOWALSKI, OMAR",Pinecrest Behavioral Health,2026-10-31,2026-11-18,90837,"Psychotherapy, 60 min",208.50,1,Follow-up for neck pain after MVA.
+B759379,CLM-206385,Ethan Rasmussen,Summit Chiropractic,2026-11-21,2026-11-26,98941,"Chiropractic adjustment, 3-4 regions",,2,Pt Rasmussen reports less pain today.
+B757601,CLM-252289,"VALDIVIA, VICTOR",Lakeview Imaging Center,11/07/2026,2026-11-18,72141,MRI cervical spine without contrast,1804.50,1,"Post-op check, healing as expected."
+B769533,CLM-222741,Kenji Moreno,Meridian Surgical Associates,11/13/2026,2026-11-21,29881,Knee arthroscopy with meniscectomy,"$10,902.50",1,Patient reports headaches since accident.
+B709156,clm-211844,Maria Alvarez,Riverside Physical Therapy,2026-10-24,2026-11-23,97110,"Therapeutic exercise (PT), 15 min",144.00,4,Imaging ordered to rule out disc injury.
+B787975,CLM-203873,Omar Lindqvist,Lakeview Imaging Center,11/25/2026,2026-11-28,73721,MRI knee without contrast,$940.00,1,"Lindqvist, Omar seen for follow-up."
+B745388,CLM-203873,"LINDQVIST, OMAR",Lakeview Imaging Center,2026-11-04,2026-11-27,73721,MRI knee without contrast,1049.00,1,Follow-up for neck pain after MVA.
+B768174,CLM-233255,"CHAKRABORTY, SOFIA",Lakeview Imaging Center,11/21/2026,2026-11-23,73721,MRI knee without contrast,1387.00,1,
+B746335,CLM-256578,Ethan Hollister,Lakeview Imaging Center,10/23/2026,2026-11-24,72141,MRI cervical spine without contrast,2218,5,Patient reports headaches since accident.
+B789289,CLM-227456,Hannah Okafor,St. Brendan Medical Center ER,10/25/2026,2026-11-22,99284,"Emergency department visit, high severity","$1,019.00",7,Follow-up for neck pain after MVA.
+B779021,CLM-237057,"MORENO, LEILA",Northgate Orthopedics,29 Oct 2026,2026-11-19,99214,"Office visit, moderate complexity",158.50,1,"Moreno, Leila seen for follow-up."
+B708744,CLM-239964,"CASTELLANO, KENJI",Pinecrest Behavioral Health,2026-11-01,2026-11-30,90837,"Psychotherapy, 60 min",$139.50,1,Kenji Castellano requested itemized bill.
+B751859,CLM-245566,Hannah Abernathy,Pinecrest Behavioral Health,2026-10-22,2026-11-29,90837,"Psychotherapy, 60 min",130,1,
+B771569,CLM-236717,"ACHTERBERG, GRACE",Cedar Valley Family Practice,2026-11-13,2026-11-30,99213,"Office visit, established patient",$181.00,1,
+B715281,CLM-240037,"PETROVIC, HANNAH",Westbrook Urgent Care,11/20/2026,2026-11-29,99214,"Office visit, moderate complexity",221.50,1,Pt Hannah Petrovic tolerated session well.
+B738566,CLM-237876,Nadia Moreno,St. Brendan Medical Center ER,2026-11-27,2026-12-01,99284,"Emergency department visit, high severity","$1,875.00",1,Patient reports headaches since accident.
+B710777,CLM-206385,"RASMUSSEN, ETHAN",Pinecrest Behavioral Health,15 Nov 2026,2026-11-24,90837,"Psychotherapy, 60 min",148.50,1,Imaging ordered to rule out disc injury.
+B755281,clm-216531,"MBEKI, NADIA",Northgate Orthopedics,11/09/2026,2026-11-22,99214,"Office visit, moderate complexity",244.50,1,
+B702650,CLM-209444,Ines Szymanski,Pinecrest Behavioral Health,2026-10-31,2026-11-29,90837,"Psychotherapy, 60 min",$151.00,1,Ines Szymanski requested itemized bill.
+B744247,CLM-257893,Rafael Delacroix,Lakeview Imaging Center,2026-10-29,2026-11-29,72141,MRI cervical spine without contrast,1254,1,Pt Rafael Delacroix tolerated session well.
+B739770,CLM-238952,Ines Quintero,Harbor Spine & Joint,26 Oct 2026,2026-11-29,97140,"Manual therapy, 15 min",$85.50,1,Ines Quintero requested itemized bill.
+B756668,CLM-235597,"HADDAD, PRIYANKA",Lakeview Imaging Center,2026-11-10,2026-11-18,72141,MRI cervical spine without contrast,1388.50,1,Plan: continue PT 2x/week.
+B712536,CLM-241328,Leila Kowalski,St. Brendan Medical Center ER,10/26/2026,2026-11-24,99284,"Emergency department visit, high severity","$1,055.50",1,"Low back strain, improving."
+B746325,CLM-205944,Kenji Kowalski,St. Brendan Medical Center ER,2026-11-17,2026-11-24,99284,"Emergency department visit, high severity",955.50,6,Pt Kowalski reports less pain today.
+B742419,CLM-250936,Sofia Achterberg,Summit Chiropractic,10/22/2026,2026-11-26,98941,"Chiropractic adjustment, 3-4 regions",$52.50,2,Plan: continue PT 2x/week.
+B730683,CLM-259909,"DELACROIX, YARA",Summit Chiropractic,27 Oct 2026,2026-11-30,98941,"Chiropractic adjustment, 3-4 regions",110.50,2,
+B754532,CLM-232354,"LINDQVIST, LEILA",Northgate Orthopedics,2026-11-03,2026-11-20,99214,"Office visit, moderate complexity",$147.50,1,"Lindqvist, Leila seen for follow-up."
+B721959,CLM-233838,"ISHIKAWA, MARCUS",Riverside Physical Therapy,10/22/2026,2026-11-25,97110,"Therapeutic exercise (PT), 15 min",$123.00,4,Plan: continue PT 2x/week.
+B774296, CLM-256622 ,Grace Moreno,St. Brendan Medical Center ER,11/23/2026,2026-11-30,99284,"Emergency department visit, high severity",1326.50,6,Patient reports headaches since accident.
+B728102,clm-201513,"CASTELLANO, DANIEL",Riverside Physical Therapy,11/13/2026,2026-11-20,97140,"Manual therapy, 15 min",69.00,1,"Initial evaluation, referred by ER."
+B763122,CLM-256578,"HOLLISTER, ETHAN",St. Brendan Medical Center ER,2025-12-17,2026-11-28,99284,"Emergency department visit, high severity","$1,000.00",1,"Hollister, Ethan seen for follow-up."
+B731739,clm-215201,Chloe Haddad,Lakeview Imaging Center,10/21/2026,2026-11-21,73721,MRI knee without contrast,1871.50,1,Called Chloe Haddad to reschedule.
+B735063,CLM-218208,Kenji Delacroix,Summit Chiropractic,2026-11-10,2026-11-26,98941,"Chiropractic adjustment, 3-4 regions",85,2,Patient reports headaches since accident.
+B777269,CLM-228214,Omar Kowalski,Harbor Spine & Joint,18 Oct 2026,2026-11-18,97110,"Therapeutic exercise (PT), 15 min",123.50,1,Patient reports headaches since accident.
+B709549,clm-218979,Yara Szymanski,Westbrook Urgent Care,2026-10-19,2026-11-25,99214,"Office visit, moderate complexity",145,1,Called Yara Szymanski to reschedule.
+B701553,CLM-244742,Leila Rasmussen,Lakeview Imaging Center,2026-10-13,2026-11-19,73721,MRI knee without contrast,1757,1,"Rasmussen, Leila seen for follow-up."
+B744626,CLM-213448,Aisha Oyelaran,Summit Chiropractic,2026-10-25,2026-11-26,98941,"Chiropractic adjustment, 3-4 regions",$65.50,2,"Initial evaluation, referred by ER."
+B756500,clm-248482,James Nakamura,St. Brendan Medical Center ER,16 Nov 2026,2026-11-21,99284,"Emergency department visit, high severity","$1,686.00",4,Range of motion improved since last visit.
+B758005,CLM-249697,Elliot Castellano,Riverside Physical Therapy,2026-11-05,2026-11-28,97110,"Therapeutic exercise (PT), 15 min",130,2,"Post-op check, healing as expected."
+B705433,CLM-205632,Omar Dombrowski,Cedar Valley Family Practice,2026-10-27,2026-11-18,99213,"Office visit, established patient",111.00,1,Patient reports headaches since accident.
+B727409,CLM-213448,"OYELARAN, AISHA",Riverside Physical Therapy,2026-10-19,2026-11-28,97140,"Manual therapy, 15 min",$78.00,2,Aisha Oyelaran requested itemized bill.
+B729591,clm-220880,"NAKAMURA, RAFAEL",St. Brendan Medical Center ER,11/10/2026,2026-11-27,99284,"Emergency department visit, high severity",$990.00,1,Pt Nakamura reports less pain today.
+B773400,CLM-231483,"GALLAGHER, AISHA",Riverside Physical Therapy,11/08/2026,2026-11-25,97110,"Therapeutic exercise (PT), 15 min",102,4,Follow-up for neck pain after MVA.
+B745108,CLM-225283,Hannah Nakamura,Pinecrest Behavioral Health,11 Nov 2026,2026-11-25,90837,"Psychotherapy, 60 min",$136.00,1,
+B730043,CLM-236481,"OKAFOR, DANIEL",Riverside Physical Therapy,10/17/2026,2026-11-26,97140,"Manual therapy, 15 min",139,2,Follow-up for neck pain after MVA.
+B704093,CLM-250106,"ABERNATHY, ETHAN",Harbor Spine & Joint,11/02/2026,2026-11-23,97110,"Therapeutic exercise (PT), 15 min",$87.50,3,Pt Abernathy reports less pain today.
+B737232,clm-224932,"KOWALSKI, PRIYANKA",Riverside Physical Therapy,2026-10-20,2026-11-18,97110,"Therapeutic exercise (PT), 15 min",143.50,4,Follow-up for neck pain after MVA.
+B718235,CLM-218870,Marcus Novakova,Lakeview Imaging Center,10/17/2026,2026-11-24,73721,MRI knee without contrast,1418.00,1,Marcus Novakova requested itemized bill.
+B770957,CLM-235896,"HADDAD, LEILA",Harbor Spine & Joint,11/17/2026,2026-12-01,22551,"Cervical spine fusion, single level","$16,013.50",1,"Haddad, Leila seen for follow-up."
+B756208,clm-211013,"OYELARAN, MATEO",St. Brendan Medical Center ER,3 Nov 2026,2026-11-26,99284,"Emergency department visit, high severity",2164.50,1,
+B776060,CLM-226147,Leila Chakraborty,Summit Chiropractic,2026-11-04,2026-11-21,98941,"Chiropractic adjustment, 3-4 regions",80.00,2,Plan: continue PT 2x/week.
+B779319,CLM-242923,"OKAFOR, DANIEL",Westbrook Urgent Care,2026-11-09,2026-11-29,99214,"Office visit, moderate complexity",217,1,Daniel Okafor requested itemized bill.
+B723671,clm-257109,Ethan Gallagher,Lakeview Imaging Center,2026-10-22,2026-11-30,72141,MRI cervical spine without contrast,"$2,599.00",1,
+B752571,CLM-238193,Elliot Haddad,St. Brendan Medical Center ER,2026-11-01,2026-11-20,99284,"Emergency department visit, high severity",2032.50,1,"Low back strain, improving."
+B718357,CLM-256308,"VALDIVIA, LEILA",Riverside Physical Therapy,2026-11-17,2026-11-23,97110,"Therapeutic exercise (PT), 15 min",177.00,1,Range of motion improved since last visit.
+B739771,CLM-215201,"HADDAD, CHLOE",Lakeview Imaging Center,2026-11-12,2026-11-22,73721,MRI knee without contrast,2203.00,5,
+B787441,CLM-226243,Lucia Takahashi,Westbrook Urgent Care,18 Oct 2026,2026-11-22,99213,"Office visit, established patient",$188.50,1,Pt Takahashi reports less pain today.
+B752165,CLM-253631,"CHAKRABORTY, PRIYANKA",Summit Chiropractic,10 Nov 2026,2026-11-23,98941,"Chiropractic adjustment, 3-4 regions",47,2,Range of motion improved since last visit.
+B707962,CLM-220216,Omar Fitzgerald,Riverside Physical Therapy,2026-11-11,2026-11-30,97140,"Manual therapy, 15 min",152,4,Pt Fitzgerald reports less pain today.
+B717606,CLM-202569,Elliot Oyelaran,St. Brendan Medical Center ER,11/13/2026,2026-11-29,99284,"Emergency department visit, high severity",1602.50,1,
+B709529,clm-248482,James Nakamura,Lakeview Imaging Center,2026-10-19,2026-11-21,73721,MRI knee without contrast,"$1,248.00",8,Follow-up for neck pain after MVA.
+B758843, CLM-223707 ,"BRANNIGAN, OMAR",Westbrook Urgent Care,10/13/2026,2026-11-20,99214,"Office visit, moderate complexity",$207.00,1,"Post-op check, healing as expected."
+B761686,CLM-201478,"BRANNIGAN, ELLIOT",St. Brendan Medical Center ER,8 Nov 2026,2026-11-28,99284,"Emergency department visit, high severity",1016.50,1,Range of motion improved since last visit.
+B783449,CLM-203976,"QUINTERO, PRIYANKA",St. Brendan Medical Center ER,11/05/2026,2026-11-22,99284,"Emergency department visit, high severity",2136.00,1,Priyanka Quintero requested itemized bill.
+B723035,CLM-228419,"NAKAMURA, SOFIA",Northgate Orthopedics,2026-10-15,2026-11-19,99213,"Office visit, established patient",$90.00,1,Pt Nakamura reports less pain today.
+B789095,CLM-212491,Tomasz Oyelaran,Harbor Spine & Joint,11/20/2026,2026-11-30,97110,"Therapeutic exercise (PT), 15 min",143.00,1,Patient reports headaches since accident.
+B789355,clm-223965,Hannah Brannigan,St. Brendan Medical Center ER,11 Nov 2026,2026-11-20,99284,"Emergency department visit, high severity",2155.00,1,Imaging ordered to rule out disc injury.
+B707416,CLM-225829,Chloe Benavides,Harbor Spine & Joint,11/01/2026,2026-11-24,97140,"Manual therapy, 15 min",$104.00,3,Imaging ordered to rule out disc injury.
+B748121,CLM-208476,"ABERNATHY, JAMES",Westbrook Urgent Care,10/12/2026,2026-11-19,99213,"Office visit, established patient",,1,Called James Abernathy to reschedule.
+B725258,CLM-238115,Hannah Valdivia,Pinecrest Behavioral Health,11/22/2026,2026-11-25,90837,"Psychotherapy, 60 min",141.00,1,Follow-up for neck pain after MVA.
+B777193,clm-215997,"FERREIRA, ELLIOT",St. Brendan Medical Center ER,10/24/2026,2026-11-25,99284,"Emergency department visit, high severity",2042,1,Pt Elliot Ferreira tolerated session well.
+B759563,CLM-231073,"NAKAMURA, SOFIA",St. Brendan Medical Center ER,2026-11-01,2026-11-24,99284,"Emergency department visit, high severity",2040.50,1,Plan: continue PT 2x/week.
+B727593,CLM-204608,"DELACROIX, LUCIA",Lakeview Imaging Center,11/24/2026,2026-11-30,72141,MRI cervical spine without contrast,906.00,1,Patient reports headaches since accident.
+B710853,CLM-236481,Daniel Okafor,Harbor Spine & Joint,2026-10-30,2026-11-29,97140,"Manual therapy, 15 min",108,3,RESUBMITTED - no response to original.
+B728171,clm-204079,"DELACROIX, JAMES",Westbrook Urgent Care,2026-11-10,2026-11-18,99213,"Office visit, established patient",$113.00,1,"Initial evaluation, referred by ER."
+B763065,CLM-211844,"ALVAREZ, MARIA",Pinecrest Behavioral Health,24 Oct 2026,2026-11-30,90837,"Psychotherapy, 60 min",134.50,1,Maria Alvarez requested itemized bill.
+B756517,CLM-213497,"CASTELLANO, SOFIA",Summit Chiropractic,,2026-11-19,98941,"Chiropractic adjustment, 3-4 regions",68.50,1,Range of motion improved since last visit.
+B748960, CLM-225621 ,Marcus Haddad,Lakeview Imaging Center,6 Nov 2026,2026-12-01,72141,MRI cervical spine without contrast,1771,1,Patient reports headaches since accident.
+B700214, CLM-238193 ,"HADDAD, ELLIOT",Meridian Surgical Associates,11/03/2026,2026-11-20,29881,Knee arthroscopy with meniscectomy,8822,1,Range of motion improved since last visit.
+B763518,CLM-253183,Tomasz Achterberg,Riverside Physical Therapy,2026-11-21,2026-11-26,97140,"Manual therapy, 15 min",$123.50,3,Tomasz Achterberg requested itemized bill.
+B722555,clm-239470,Omar Whitfield,Harbor Spine & Joint,10/28/2026,2026-12-01,97140,"Manual therapy, 15 min",$151.00,4,Patient reports headaches since accident.
+B719374,CLM-225283,Hannah Nakamura,Riverside Physical Therapy,1 Jul 2026,2026-11-25,97110,"Therapeutic exercise (PT), 15 min",136.00,1,"Low back strain, improving."
+B725213,CLM-224405,Aisha Mbeki,Cedar Valley Family Practice,2026-11-07,2026-11-28,99213,"Office visit, established patient",165.00,1,Follow-up for neck pain after MVA.
+B726359,CLM-220290,"QUINTERO, RAFAEL",Lakeview Imaging Center,10/24/2026,2026-11-28,73721,MRI knee without contrast,"$1,163.50",1,"Initial evaluation, referred by ER."
+B723393,CLM-223965,"BRANNIGAN, HANNAH",Harbor Spine & Joint,2026-11-02,2026-11-18,97140,"Manual therapy, 15 min",102,4,Imaging ordered to rule out disc injury.
+B785481,CLM-215122,"RASMUSSEN, JAMES",St. Brendan Medical Center ER,10/25/2026,2026-11-23,99284,"Emergency department visit, high severity","$1,797.00",1,Pt James Rasmussen tolerated session well.
+B711726,CLM-253865,Aisha Lindqvist,Lakeview Imaging Center,10/24/2026,2026-11-25,72141,MRI cervical spine without contrast,"$2,483.00",1,Patient reports headaches since accident.
+B713853,CLM-251668,"WHITFIELD, MATEO",Summit Chiropractic,2026-11-26,2026-12-01,98941,"Chiropractic adjustment, 3-4 regions",$120.00,1,Follow-up for neck pain after MVA.
+B777841,clm-203249,"OKAFOR, PRIYANKA",Westbrook Urgent Care,11/09/2026,2026-11-24,99214,"Office visit, moderate complexity",259.50,1,"Post-op check, healing as expected."
+B758172, CLM-236059 ,Ines Valdivia,Pinecrest Behavioral Health,11/04/2026,2026-11-22,90837,"Psychotherapy, 60 min",138.00,1,Patient reports headaches since accident.
+B747426,CLM-210902,"OYELARAN, OMAR",Summit Chiropractic,11/12/2026,2026-11-30,98941,"Chiropractic adjustment, 3-4 regions",50.00,1,Range of motion improved since last visit.
+B739723, CLM-231073 ,"NAKAMURA, SOFIA",St. Brendan Medical Center ER,11/01/2026,2026-11-26,99284,"Emergency department visit, high severity","$2,040.50",1,Resent.
+B773988,CLM-210810,"OKAFOR, YARA",Pinecrest Behavioral Health,10/18/2026,2026-11-29,90837,"Psychotherapy, 60 min",$147.50,1,Plan: continue PT 2x/week.
+B753156,CLM-212789,"LINDQVIST, CHLOE",Cedar Valley Family Practice,29 Oct 2026,2026-11-28,99214,"Office visit, moderate complexity",$295.50,1,Imaging ordered to rule out disc injury.
+B782277,CLM-223696,Leila Ishikawa,St. Brendan Medical Center ER,2026-11-22,2026-11-27,99284,"Emergency department visit, high severity","$1,980.50",1,"Initial evaluation, referred by ER."
+B764352,CLM-223512,Yara Lindqvist,Westbrook Urgent Care,2026-10-28,2026-11-21,99213,"Office visit, established patient",98,1,Range of motion improved since last visit.
+B783641,CLM-252225,Yara Szymanski,Riverside Physical Therapy,2026-10-24,2026-11-29,97140,"Manual therapy, 15 min",152.00,3,Pt Yara Szymanski tolerated session well.
+B781852,clm-206385,"RASMUSSEN, ETHAN",Cedar Valley Family Practice,11/04/2026,2026-11-23,99213,"Office visit, established patient",$121.50,1,Imaging ordered to rule out disc injury.
+B725106,CLM-244695,"PETROVIC, LUCIA",Lakeview Imaging Center,10/30/2026,2026-11-28,72141,MRI cervical spine without contrast,1798.00,5,Lucia Petrovic requested itemized bill.
+B722522,clm-203164,Marcus Lindqvist,Riverside Physical Therapy,2026-11-07,2026-11-25,97140,"Manual therapy, 15 min",$141.00,4,Marcus Lindqvist requested itemized bill.
+B721488,clm-238207,"TAKAHASHI, RAFAEL",St. Brendan Medical Center ER,2026-11-11,2026-11-30,99284,"Emergency department visit, high severity","$1,813.00",1,Pt Takahashi reports less pain today.
+B723841, CLM-237876 ,"MORENO, NADIA",Lakeview Imaging Center,11/03/2026,2026-11-29,73721,MRI knee without contrast,1220.00,1,Pt Nadia Moreno tolerated session well.
+B758695,CLM-239470,Omar Whitfield,Westbrook Urgent Care,2026-11-01,2026-11-20,99214,"Office visit, moderate complexity",146.50,1,
+B719983,CLM-248389,"HOLLISTER, MARIA",Harbor Spine & Joint,2026-11-22,2026-11-25,22551,"Cervical spine fusion, single level",23500,1,Range of motion improved since last visit.
+B703935,CLM-257946,"FITZGERALD, MARIA",Lakeview Imaging Center,2026-10-23,2026-11-29,72141,MRI cervical spine without contrast,"$2,495.00",1,"Low back strain, improving."
+B721467,clm-257893,Rafael Delacroix,Pinecrest Behavioral Health,11/05/2026,2026-11-21,90837,"Psychotherapy, 60 min",135,1,Range of motion improved since last visit.
+B766297,CLM-205086,"HADDAD, SOFIA",Harbor Spine & Joint,11/04/2026,2026-11-24,22551,"Cervical spine fusion, single level",16769,1,
+B765588,CLM-250346,"ABERNATHY, JAMES",Lakeview Imaging Center,11/01/2025,2026-11-22,72141,MRI cervical spine without contrast,1900,1,"Initial evaluation, referred by ER."
+B732704,CLM-214488,Leila Brannigan,Lakeview Imaging Center,2025-11-30,2026-11-29,72141,MRI cervical spine without contrast,1113.00,5,Called Leila Brannigan to reschedule.
+B735881, CLM-209960 ,Tomasz Valdivia,Lakeview Imaging Center,2026-11-28,2026-11-30,73721,MRI knee without contrast,1819.50,1,"Post-op check, healing as expected."
+B739941,CLM-218208,"DELACROIX, KENJI",Pinecrest Behavioral Health,22 Nov 2026,2026-11-27,90837,"Psychotherapy, 60 min",146.00,1,Resent.
+B736696,CLM-240221,"BENAVIDES, HANNAH",Northgate Orthopedics,2026-11-08,2026-11-19,99214,"Office visit, moderate complexity",149.50,1,Pt Benavides reports less pain today.
+B730912,clm-227402,"ABERNATHY, ETHAN",Riverside Physical Therapy,2026-11-04,2026-12-01,97110,"Therapeutic exercise (PT), 15 min",123.00,3,Range of motion improved since last visit.
+B724840, CLM-259618 ,Victor Gallagher,Summit Chiropractic,2026-10-27,2026-11-29,98941,"Chiropractic adjustment, 3-4 regions",92.50,2,Pt Victor Gallagher tolerated session well.
+B766155,CLM-214488,"BRANNIGAN, LEILA",Harbor Spine & Joint,2026-10-24,2026-12-01,97110,"Therapeutic exercise (PT), 15 min",$107.00,1,Resent.
+B730657, CLM-222416 ,"QUINTERO, ETHAN",Pinecrest Behavioral Health,2026-10-13,2026-11-18,90837,"Psychotherapy, 60 min",133,1,Pt Quintero reports less pain today.
+B765479,CLM-238374,Kenji Mbeki,Cedar Valley Family Practice,11/04/2026,2026-11-25,99213,"Office visit, established patient",$98.00,1,Pt Kenji Mbeki tolerated session well.
+B732497,clm-200790,Mateo Quintero,Harbor Spine & Joint,2026-11-29,2026-12-01,97110,"Therapeutic exercise (PT), 15 min",125.50,2,Patient reports headaches since accident.
+B706892,CLM-236481,Daniel Okafor,Westbrook Urgent Care,11/06/2026,2026-11-26,99213,"Office visit, established patient",117,1,
+B766197,CLM-227468,Nadia Haddad,Lakeview Imaging Center,2026-10-21,2026-11-26,73721,MRI knee without contrast,"$1,954.00",6,
+B758097,clm-249685,Victor Kowalski,St. Brendan Medical Center ER,2026-11-15,2026-11-30,99284,"Emergency department visit, high severity",1511,1,Range of motion improved since last visit.
+B785476,clm-222741,"MORENO, KENJI",Harbor Spine & Joint,5 Nov 2026,2026-11-29,97110,"Therapeutic exercise (PT), 15 min",$93.00,1,"Low back strain, improving."
+B700963,CLM-234610,"RASMUSSEN, PRIYANKA",Lakeview Imaging Center,22 Oct 2026,2026-11-30,73721,MRI knee without contrast,$821.00,1,Pt Priyanka Rasmussen tolerated session well.
+B763283,CLM-222510,"WHITFIELD, AISHA",Harbor Spine & Joint,2026-10-15,2026-11-21,97140,"Manual therapy, 15 min",$76.00,1,Range of motion improved since last visit.
+B765524,clm-245224,Ines Kowalski,Summit Chiropractic,2026-11-07,2026-11-20,98941,"Chiropractic adjustment, 3-4 regions",110.50,2,Plan: continue PT 2x/week.
+B759192,CLM-245972,"TAKAHASHI, CHLOE",Westbrook Urgent Care,4 Nov 2026,2026-11-26,99213,"Office visit, established patient",160.00,1,Range of motion improved since last visit.
+B748063,CLM-255407,"DELACROIX, NADIA",Meridian Surgical Associates,2026-11-10,2026-11-28,29881,Knee arthroscopy with meniscectomy,6976.00,1,Pt Delacroix reports less pain today.
+B763794,clm-237057,Leila Moreno,St. Brendan Medical Center ER,2 Sep 2026,2026-11-20,99284,"Emergency department visit, high severity",$734.00,1,Called Leila Moreno to reschedule.
+B737729,CLM-232550,Hannah Castellano,Summit Chiropractic,11/22/2026,2026-11-28,98941,"Chiropractic adjustment, 3-4 regions",$46.00,1,Range of motion improved since last visit.
+B777926,CLM-205964,"QUINTERO, DANIEL",Riverside Physical Therapy,2026-11-02,2026-11-28,97110,"Therapeutic exercise (PT), 15 min",165.50,1,
+B700335,clm-242659,Mateo Petrovic,Lakeview Imaging Center,,2026-11-20,72141,MRI cervical spine without contrast,"$2,437.00",1,Follow-up for neck pain after MVA.
+B726141,clm-235119,"ISHIKAWA, HANNAH",Lakeview Imaging Center,2026-11-07,2026-11-20,73721,MRI knee without contrast,807.50,9,Patient reports headaches since accident.
+B703572,CLM-214300,"NAKAMURA, HANNAH",Lakeview Imaging Center,10/26/2026,2026-11-25,73721,MRI knee without contrast,"$1,523.00",1,Called Hannah Nakamura to reschedule.
+B758317, CLM-206385 ,Ethan Rasmussen,St. Brendan Medical Center ER,2026-10-31,2026-12-01,99284,"Emergency department visit, high severity",2115.50,1,
+B704600,CLM-204079,"DELACROIX, JAMES",St. Brendan Medical Center ER,2026-11-01,2026-11-22,99284,"Emergency department visit, high severity","$1,551.00",1,Imaging ordered to rule out disc injury.
+B735587,CLM-256308,Leila Valdivia,Riverside Physical Therapy,2 Nov 2026,2026-11-23,97140,"Manual therapy, 15 min",68,2,Range of motion improved since last visit.
+B770543,CLM-243792,Chloe Benavides,Summit Chiropractic,2026-11-15,2026-11-26,98941,"Chiropractic adjustment, 3-4 regions",90.00,1,Plan: continue PT 2x/week.
+B776402,CLM-254466,Daniel Gallagher,Pinecrest Behavioral Health,10/18/2026,2026-11-18,90837,"Psychotherapy, 60 min",138.00,1,Patient reports headaches since accident.
+B754597,CLM-231708,"ISHIKAWA, DANIEL",Harbor Spine & Joint,11/06/2026,2026-11-20,97140,"Manual therapy, 15 min",89.00,3,Resent.
+B717121,clm-257893,Rafael Delacroix,St. Brendan Medical Center ER,2026-10-25,2026-11-26,99284,"Emergency department visit, high severity",1952.50,4,
+B732036,CLM-228022,Sofia Nakamura,Harbor Spine & Joint,2026-11-16,2026-11-29,97140,"Manual therapy, 15 min",153.00,1,Plan: continue PT 2x/week.
+B727382,CLM-218246,"BRANNIGAN, CHLOE",Riverside Physical Therapy,7 Nov 2026,2026-11-18,97140,"Manual therapy, 15 min",112.50,4,Pt Brannigan reports less pain today.
+B705814,CLM-224932,"KOWALSKI, PRIYANKA",Riverside Physical Therapy,28 Oct 2026,2026-11-30,97140,"Manual therapy, 15 min",147.50,1,Pt Kowalski reports less pain today.
+B744050,CLM-253183,"ACHTERBERG, TOMASZ",Summit Chiropractic,11/05/2026,2026-11-23,98941,"Chiropractic adjustment, 3-4 regions",67.50,2,Tomasz Achterberg requested itemized bill.
+B729117,CLM-204747,Victor Gallagher,Summit Chiropractic,11/07/2026,2026-11-21,98941,"Chiropractic adjustment, 3-4 regions",$80.00,1,"Post-op check, healing as expected."
+B761726,CLM-245224,Ines Kowalski,Lakeview Imaging Center,2026-11-17,2026-11-29,73721,MRI knee without contrast,"$1,016.00",1,Pt Kowalski reports less pain today.
+B740368,clm-243525,"CASTELLANO, GRACE",Cedar Valley Family Practice,2026-11-18,2026-11-20,99214,"Office visit, moderate complexity",$279.50,1,Grace Castellano requested itemized bill.
+B761183,CLM-205364,Maria Szymanski,Harbor Spine & Joint,2026-10-28,2026-11-24,97140,"Manual therapy, 15 min",152.00,2,"Low back strain, improving."
+B786161,clm-201478,"BRANNIGAN, ELLIOT",Harbor Spine & Joint,10/24/2026,2026-11-29,97110,"Therapeutic exercise (PT), 15 min",90.00,2,Resent.
+B712613,CLM-259909,"DELACROIX, YARA",Lakeview Imaging Center,2026-11-17,2026-11-19,72141,MRI cervical spine without contrast,2508.00,1,"Delacroix, Yara seen for follow-up."
+B761372,CLM-204114,Priyanka Delacroix,Lakeview Imaging Center,2026-11-03,2026-11-24,73721,MRI knee without contrast,"$2,127.00",1,Pt Priyanka Delacroix tolerated session well.
+B751686,CLM-277688,"HOLLISTER, DANIEL",Cedar Valley Family Practice,11/02/2026,2026-11-20,99214,"Office visit, moderate complexity",$149.50,1,
+B774784,CLM-218246,Chloe Brannigan,Northgate Orthopedics,11/12/2026,2026-11-19,99213,"Office visit, established patient",168.50,1,
+B727407, CLM-231986 ,Rafael Okafor,Summit Chiropractic,20 Oct 2026,2026-11-25,98941,"Chiropractic adjustment, 3-4 regions",64.00,1,"Post-op check, healing as expected."
+B736757, CLM-206709 ,Leila Rasmussen,Westbrook Urgent Care,10/16/2026,2026-11-26,99214,"Office visit, moderate complexity",220.50,1,RESUBMITTED - no response to original.
+B726780, CLM-267077 ,Victor Rasmussen,Harbor Spine & Joint,2026-10-25,2026-11-19,97140,"Manual therapy, 15 min",149.50,2,Plan: continue PT 2x/week.
+B742136,CLM-228419,Sofia Nakamura,Harbor Spine & Joint,2026-10-27,2026-11-19,97140,"Manual therapy, 15 min",$103.00,2,"Nakamura, Sofia seen for follow-up."
+B781953,CLM-200790,"QUINTERO, MATEO",Lakeview Imaging Center,2026-10-20,2026-11-21,72141,MRI cervical spine without contrast,1932.00,1,"Post-op check, healing as expected."
+B789388,CLM-204608,Lucia Delacroix,Cedar Valley Family Practice,1 Nov 2026,2026-11-26,99214,"Office visit, moderate complexity",214,1,Pt Delacroix reports less pain today.
+B711160,CLM-216280,Lucia Ishikawa,Riverside Physical Therapy,2026-11-03,2026-11-18,97140,"Manual therapy, 15 min",115,2,Imaging ordered to rule out disc injury.
+B706259,CLM-206709,"RASMUSSEN, LEILA",Westbrook Urgent Care,10/16/2026,2026-11-19,99214,"Office visit, moderate complexity",220.50,1,Patient reports headaches since accident.
+B732413,CLM-277471,Aisha Okafor,Pinecrest Behavioral Health,2026-11-17,2026-11-21,90837,"Psychotherapy, 60 min",124,1,"Post-op check, healing as expected."
+B728690,CLM-206133,"ISHIKAWA, MARIA",St. Brendan Medical Center ER,2026-11-07,2026-11-26,99284,"Emergency department visit, high severity",1258,6,"Post-op check, healing as expected."
+B700618,CLM-231708,Daniel Ishikawa,Harbor Spine & Joint,2026-11-06,2026-11-18,97140,"Manual therapy, 15 min",89.00,3,Called Daniel Ishikawa to reschedule.
+B704139,CLM-222510,"WHITFIELD, AISHA",Harbor Spine & Joint,2026-10-11,2026-11-18,97140,"Manual therapy, 15 min",112.00,4,Imaging ordered to rule out disc injury.
+B717952,CLM-224405,"MBEKI, AISHA",Summit Chiropractic,17 Nov 2026,2026-11-30,98941,"Chiropractic adjustment, 3-4 regions",$74.50,2,"Post-op check, healing as expected."
+B784817, CLM-209890 ,Tomasz Mbeki,Lakeview Imaging Center,2026-11-08,2026-11-29,73721,MRI knee without contrast,1364.00,1,"Post-op check, healing as expected."
+B703268,CLM-243792,Chloe Benavides,Summit Chiropractic,20 Feb 2026,2026-11-23,98941,"Chiropractic adjustment, 3-4 regions",82.00,1,Chloe Benavides requested itemized bill.
+B723355,CLM-201478,"BRANNIGAN, ELLIOT",Harbor Spine & Joint,10/24/2026,2026-11-19,97110,"Therapeutic exercise (PT), 15 min",90.00,2,"Brannigan, Elliot seen for follow-up."
+B750132,clm-224932,"KOWALSKI, PRIYANKA",Westbrook Urgent Care,2026-11-01,2026-11-28,99213,"Office visit, established patient",135,1,"Initial evaluation, referred by ER."
+B758971,CLM-207673,"NAKAMURA, AISHA",Pinecrest Behavioral Health,2026-10-31,2026-11-25,90837,"Psychotherapy, 60 min",$145.00,1,"Initial evaluation, referred by ER."
+B762687,CLM-215291,"HOLLISTER, ETHAN",Riverside Physical Therapy,2026-10-21,2026-11-25,97110,"Therapeutic exercise (PT), 15 min",$169.00,1,Patient reports headaches since accident.
+B741574,CLM-251106,"OKAFOR, GRACE",Lakeview Imaging Center,2026-11-25,2026-11-30,73721,MRI knee without contrast,,1,Plan: continue PT 2x/week.
+B755610,CLM-240221,Hannah Benavides,Harbor Spine & Joint,2026-11-10,2026-11-26,97140,"Manual therapy, 15 min",77,4,Follow-up for neck pain after MVA.
+B774993, CLM-237115 ,Elliot Gallagher,Riverside Physical Therapy,11/16/2026,2026-11-24,97140,"Manual therapy, 15 min",$58.00,1,Imaging ordered to rule out disc injury.
+B708701,clm-245809,"DOMBROWSKI, ETHAN",St. Brendan Medical Center ER,11/18/2026,2026-11-24,99284,"Emergency department visit, high severity",875.50,1,Plan: continue PT 2x/week.
+B700000,clm-208973,"ABERNATHY, ETHAN",Harbor Spine & Joint,11/06/2026,2026-11-25,97110,"Therapeutic exercise (PT), 15 min",93.00,4,"Abernathy, Ethan seen for follow-up."
+B789046,CLM-213628,"CHAKRABORTY, CHLOE",Harbor Spine & Joint,10/24/2026,2026-11-25,97110,"Therapeutic exercise (PT), 15 min",75,2,Pt Chakraborty reports less pain today.
+B749670,CLM-210810,Yara Okafor,Pinecrest Behavioral Health,10/18/2026,2026-11-21,90837,"Psychotherapy, 60 min",$147.50,1,Plan: continue PT 2x/week.
+B762484,CLM-201772,"DELACROIX, NADIA",Pinecrest Behavioral Health,2026-10-26,2026-11-29,90837,"Psychotherapy, 60 min",$152.00,1,Range of motion improved since last visit.
+B743895,clm-237434,Priyanka Lindqvist,Harbor Spine & Joint,2026-10-10,2026-11-19,97110,"Therapeutic exercise (PT), 15 min",86.50,1,Priyanka Lindqvist requested itemized bill.
+B709890,CLM-215997,"FERREIRA, ELLIOT",Lakeview Imaging Center,2026-11-18,2026-12-01,72141,MRI cervical spine without contrast,"$2,232.00",1,Imaging ordered to rule out disc injury.
+B786645, CLM-245681 ,Daniel Okafor,Cedar Valley Family Practice,2026-10-28,2026-11-29,99214,"Office visit, moderate complexity",246,1,
+B772743,clm-216280,Lucia Ishikawa,Summit Chiropractic,2026-11-02,2026-11-23,98941,"Chiropractic adjustment, 3-4 regions",$101.50,1,
+B718027, CLM-236986 ,Grace Petrovic,Riverside Physical Therapy,09/01/2026,2026-11-27,97110,"Therapeutic exercise (PT), 15 min",177.50,3,Called Grace Petrovic to reschedule.
+B765068,CLM-220290,"QUINTERO, RAFAEL",Riverside Physical Therapy,2026-11-13,2026-11-19,97110,"Therapeutic exercise (PT), 15 min",170.50,1,Plan: continue PT 2x/week.
+B744823,CLM-218246,"BRANNIGAN, CHLOE",Riverside Physical Therapy,10/30/2026,2026-11-28,97140,"Manual therapy, 15 min",81.50,1,Plan: continue PT 2x/week.
+B753836,CLM-219645,"OKAFOR, SAMUEL",Summit Chiropractic,10/24/2026,2026-11-24,98941,"Chiropractic adjustment, 3-4 regions",97,1,"Initial evaluation, referred by ER."
+B770770,CLM-245809,"DOMBROWSKI, ETHAN",Harbor Spine & Joint,2026-11-18,2026-11-23,97140,"Manual therapy, 15 min",133.00,3,
+B768110,clm-231708,"ISHIKAWA, DANIEL",Summit Chiropractic,11/23/2026,2026-11-27,98941,"Chiropractic adjustment, 3-4 regions",$107.00,1,
+B716008,CLM-210947,Nadia Fitzgerald,Riverside Physical Therapy,11/06/2026,2026-11-28,97140,"Manual therapy, 15 min",87,3,"Initial evaluation, referred by ER."
+B786868,CLM-203863,Maria Quintero,Pinecrest Behavioral Health,24 Oct 2026,2026-11-19,90837,"Psychotherapy, 60 min",167.50,1,Imaging ordered to rule out disc injury.
+B725305,CLM-214630,"VALDIVIA, NADIA",Lakeview Imaging Center,2026-11-07,2026-11-23,73721,MRI knee without contrast,1495.50,1,Patient reports headaches since accident.
+B732019, CLM-243792 ,"BENAVIDES, CHLOE",Cedar Valley Family Practice,2026-10-25,2026-11-20,99213,"Office visit, established patient",168.00,1,Pt Chloe Benavides tolerated session well.
+B730325,CLM-268454,"DOMBROWSKI, SOFIA",Harbor Spine & Joint,17 Nov 2026,2026-11-25,22551,"Cervical spine fusion, single level",24406.00,1,Patient reports headaches since accident.
+B726123,CLM-238193,Elliot Haddad,St. Brendan Medical Center ER,20 Oct 2026,2026-11-24,99284,"Emergency department visit, high severity",1744.50,1,"Haddad, Elliot seen for follow-up."
+B753870,CLM-230257,Hannah Gallagher,Lakeview Imaging Center,10/09/2026,2026-11-18,72141,MRI cervical spine without contrast,960,1,"Initial evaluation, referred by ER."
+B772514,CLM-217351,James Alvarez,Meridian Surgical Associates,31 Jul 2026,2026-11-19,29881,Knee arthroscopy with meniscectomy,6634.00,1,"Alvarez, James seen for follow-up."
+B758962,CLM-218208,"DELACROIX, KENJI",St. Brendan Medical Center ER,30 Oct 2026,2026-11-18,99284,"Emergency department visit, high severity",1692.00,1,Pt Kenji Delacroix tolerated session well.
+B760698,CLM-225283,Hannah Nakamura,Pinecrest Behavioral Health,13 Nov 2026,2026-11-27,90837,"Psychotherapy, 60 min",123.50,1,Imaging ordered to rule out disc injury.
+B775433, CLM-254466 ,"GALLAGHER, DANIEL",Summit Chiropractic,2026-11-15,2026-11-30,98941,"Chiropractic adjustment, 3-4 regions",74,1,
+B709889,CLM-205438,Aisha Lindqvist,Northgate Orthopedics,15 Nov 2026,2026-11-22,99214,"Office visit, moderate complexity",$153.00,1,"Low back strain, improving."
+B766168, CLM-241709 ,Grace Mbeki,Summit Chiropractic,11/02/2026,2026-11-24,98941,"Chiropractic adjustment, 3-4 regions",$96.00,1,"Post-op check, healing as expected."
+B712065,CLM-232044,Tomasz Novakova,St. Brendan Medical Center ER,10/27/2026,2026-11-19,99284,"Emergency department visit, high severity","$1,926.00",1,Called Tomasz Novakova to reschedule.
+B733449,CLM-245252,Yara Delacroix,Lakeview Imaging Center,29 Oct 2026,2026-11-25,73721,MRI knee without contrast,814.50,1,Pt Yara Delacroix tolerated session well.
+B720482,clm-218870,Marcus Novakova,Lakeview Imaging Center,11/18/2026,2026-11-29,72141,MRI cervical spine without contrast,"$1,450.00",1,Plan: continue PT 2x/week.
+B745400,CLM-238193,"HADDAD, ELLIOT",St. Brendan Medical Center ER,11/01/2026,2026-11-26,99284,"Emergency department visit, high severity",2032.50,1,Resent.
+B726094,CLM-251714,Samuel Delacroix,Pinecrest Behavioral Health,2026-11-12,2026-12-01,90837,"Psychotherapy, 60 min",148.50,1,"Post-op check, healing as expected."
+B761007,CLM-226243,Lucia Takahashi,Summit Chiropractic,8 Nov 2026,2026-11-21,98941,"Chiropractic adjustment, 3-4 regions",$80.00,1,Lucia Takahashi requested itemized bill.
+B752864,CLM-251056,Ines Petrovic,Harbor Spine & Joint,2026-10-22,2026-12-01,97140,"Manual therapy, 15 min",115,4,Follow-up for neck pain after MVA.
+B773156,clm-214630,"VALDIVIA, NADIA",Riverside Physical Therapy,2026-10-24,2026-11-20,97110,"Therapeutic exercise (PT), 15 min",171.00,1,Pt Nadia Valdivia tolerated session well.
+B715262,clm-214617,"RASMUSSEN, ELLIOT",Westbrook Urgent Care,9 Nov 2026,2026-11-29,99214,"Office visit, moderate complexity",$244.00,1,"Low back strain, improving."
+B751823,CLM-236652,Grace Haddad,Summit Chiropractic,2026-10-31,2026-11-25,98941,"Chiropractic adjustment, 3-4 regions",91.00,1,Plan: continue PT 2x/week.
+B785950,CLM-271303,"FITZGERALD, MATEO",Cedar Valley Family Practice,,2026-11-28,99213,"Office visit, established patient",104.00,1,
+B718746,CLM-223965,Hannah Brannigan,Lakeview Imaging Center,2026-11-06,2026-11-22,73721,MRI knee without contrast,940,1,"Brannigan, Hannah seen for follow-up."
+B721234, CLM-267758 ,"FITZGERALD, MARCUS",St. Brendan Medical Center ER,20 Nov 2026,2026-11-26,99284,"Emergency department visit, high severity","$1,531.00",1,"Low back strain, improving."
+B713208,CLM-251056,"PETROVIC, INES",Harbor Spine & Joint,25 Oct 2026,2026-11-21,97140,"Manual therapy, 15 min",121.00,1,Follow-up for neck pain after MVA.
+B710394,CLM-207737,Priyanka Alvarez,Cedar Valley Family Practice,2026-11-04,2026-11-22,99213,"Office visit, established patient",$104.00,1,"Post-op check, healing as expected."
+B756557,CLM-223696,"ISHIKAWA, LEILA",Cedar Valley Family Practice,11/20/2026,2026-11-30,99213,"Office visit, established patient",210.00,1,"Post-op check, healing as expected."
+B706421,CLM-234903,"CASTELLANO, MARIA",Riverside Physical Therapy,10/17/2026,2026-11-26,97140,"Manual therapy, 15 min",$149.00,3,Maria Castellano requested itemized bill.
+B702267,CLM-207673,Aisha Nakamura,St. Brendan Medical Center ER,11/06/2026,2026-11-24,99284,"Emergency department visit, high severity",1114.00,1,"Nakamura, Aisha seen for follow-up."
+B759149,CLM-215772,"DOMBROWSKI, LEILA",Pinecrest Behavioral Health,2026-11-12,2026-11-18,90837,"Psychotherapy, 60 min",$180.00,1,Range of motion improved since last visit.
+B785898,CLM-215201,Chloe Haddad,St. Brendan Medical Center ER,10/30/2026,2026-11-27,99284,"Emergency department visit, high severity",1833.50,1,"Haddad, Chloe seen for follow-up."
+B730970,CLM-227456,"OKAFOR, HANNAH",Summit Chiropractic,2026-11-22,2026-11-24,98941,"Chiropractic adjustment, 3-4 regions",119.00,1,Hannah Okafor requested itemized bill.
+B717930,CLM-210636,"LINDQVIST, SOFIA",Riverside Physical Therapy,2026-11-03,2026-11-21,97140,"Manual therapy, 15 min",123,4,Sofia Lindqvist requested itemized bill.
+B786411, CLM-244742 ,"RASMUSSEN, LEILA",Northgate Orthopedics,2026-11-10,2026-11-23,99214,"Office visit, moderate complexity",$211.50,1,Leila Rasmussen requested itemized bill.
+B766411,CLM-236481,"OKAFOR, DANIEL",Northgate Orthopedics,2026-11-17,2026-11-25,99214,"Office visit, moderate complexity",263.50,1,Called Daniel Okafor to reschedule.
+B738919,CLM-231483,"GALLAGHER, AISHA",St. Brendan Medical Center ER,10/27/2026,2026-11-26,99284,"Emergency department visit, high severity","$1,355.00",1,"Initial evaluation, referred by ER."
+B779663,CLM-237553,"OKAFOR, KENJI",Riverside Physical Therapy,2026-11-16,2026-11-26,97110,"Therapeutic exercise (PT), 15 min",80.00,3,Kenji Okafor requested itemized bill.
+B719765,CLM-259523,"BRANNIGAN, DANIEL",St. Brendan Medical Center ER,11 Nov 2026,2026-11-23,99284,"Emergency department visit, high severity",644.00,1,
+B769470, CLM-226147 ,Leila Chakraborty,Pinecrest Behavioral Health,08/22/2026,2026-11-23,90837,"Psychotherapy, 60 min",197.00,1,
+B708003,CLM-238952,Ines Quintero,Pinecrest Behavioral Health,11/09/2026,2026-12-01,90837,"Psychotherapy, 60 min",149.00,1,Follow-up for neck pain after MVA.
+B709119,clm-207204,"KOWALSKI, KENJI",Lakeview Imaging Center,10/25/2026,2026-11-18,72141,MRI cervical spine without contrast,"$1,222.50",1,Pt Kenji Kowalski tolerated session well.
+B739033,CLM-200268,"SZYMANSKI, HANNAH",St. Brendan Medical Center ER,2026-11-11,2026-11-18,99284,"Emergency department visit, high severity","$2,148.50",1,
+B713228,CLM-210902,"OYELARAN, OMAR",Cedar Valley Family Practice,11/16/2026,2026-11-18,99214,"Office visit, moderate complexity",$300.50,1,
+B718302, CLM-217351 ,James Alvarez,Lakeview Imaging Center,2026-11-02,2026-11-20,73721,MRI knee without contrast,2359.00,1,Pt Alvarez reports less pain today.
+B724680,CLM-233973,"FERREIRA, TOMASZ",St. Brendan Medical Center ER,10/24/2026,2026-11-20,99284,"Emergency department visit, high severity",1613,5,Patient reports headaches since accident.
+B774303,CLM-243820,Hannah Brannigan,Lakeview Imaging Center,11/07/2026,2026-11-26,72141,MRI cervical spine without contrast,"$2,582.00",1,
+B763496,CLM-222510,Aisha Whitfield,Harbor Spine & Joint,10/15/2026,2026-11-29,97140,"Manual therapy, 15 min",$76.00,1,Resent.
+B750975,clm-203873,Omar Lindqvist,St. Brendan Medical Center ER,05/28/2026,2026-11-21,99284,"Emergency department visit, high severity",1654.00,1,"Low back strain, improving."
+B733401,CLM-256578,Ethan Hollister,Harbor Spine & Joint,27 Oct 2026,2026-11-18,97110,"Therapeutic exercise (PT), 15 min",$126.00,3,Called Ethan Hollister to reschedule.
+B752612,CLM-205280,Aisha Valdivia,Cedar Valley Family Practice,21 Oct 2026,2026-11-27,99214,"Office visit, moderate complexity",$279.00,1,Aisha Valdivia requested itemized bill.
+B778373,CLM-231986,"OKAFOR, RAFAEL",Lakeview Imaging Center,23 Nov 2026,2026-11-29,73721,MRI knee without contrast,"$2,291.00",4,Patient reports headaches since accident.
+B754838,CLM-217112,Lucia Rasmussen,Harbor Spine & Joint,2026-03-26,2026-11-21,97140,"Manual therapy, 15 min",96.50,4,Patient reports headaches since accident.
+B782334,CLM-237821,"DELACROIX, LEILA",Northgate Orthopedics,11/08/2026,2026-11-23,99214,"Office visit, moderate complexity",286.50,1,"Delacroix, Leila seen for follow-up."
+B708016,clm-205628,James Ferreira,Pinecrest Behavioral Health,2026-11-13,2026-11-29,90837,"Psychotherapy, 60 min",$184.50,1,RESUBMITTED - no response to original.
+B705769, CLM-228214 ,Omar Kowalski,Lakeview Imaging Center,11/03/2026,2026-12-01,73721,MRI knee without contrast,"$1,761.00",1,Pt Omar Kowalski tolerated session well.
+B752646, CLM-204506 ,"KOWALSKI, SOFIA",Summit Chiropractic,2026-11-24,2026-12-01,98941,"Chiropractic adjustment, 3-4 regions",$52.50,1,Range of motion improved since last visit.
+B737579, CLM-232944 ,"LINDQVIST, SAMUEL",Summit Chiropractic,2026-11-16,2026-11-23,98941,"Chiropractic adjustment, 3-4 regions",120.00,2,
+B737093,CLM-214488,Leila Brannigan,Harbor Spine & Joint,2026-10-24,2026-11-22,97110,"Therapeutic exercise (PT), 15 min",$107.00,1,
+B756782,CLM-211548,Marcus Okafor,Lakeview Imaging Center,2026-10-21,2026-11-25,73721,MRI knee without contrast,1986.00,6,Pt Marcus Okafor tolerated session well.
+B777360,CLM-256578,Ethan Hollister,Pinecrest Behavioral Health,2026-10-30,2026-11-27,90837,"Psychotherapy, 60 min",186.00,1,
+B739943,CLM-203873,Omar Lindqvist,Lakeview Imaging Center,11/04/2026,2026-11-29,73721,MRI knee without contrast,1049,1,Resent.
+B786182,CLM-251714,Samuel Delacroix,Lakeview Imaging Center,6 Nov 2026,2026-11-21,73721,MRI knee without contrast,"$1,871.00",1,Pt Samuel Delacroix tolerated session well.
+B719838,CLM-220880,"NAKAMURA, RAFAEL",Riverside Physical Therapy,2026-11-26,2026-11-29,97110,"Therapeutic exercise (PT), 15 min",135.50,2,
+B752655, CLM-205632 ,Omar Dombrowski,St. Brendan Medical Center ER,23 Oct 2026,2026-11-25,99284,"Emergency department visit, high severity",728,7,
+B734865,CLM-200015,James Nakamura,St. Brendan Medical Center ER,2026-11-15,2026-11-27,99284,"Emergency department visit, high severity","$2,120.00",1,Pt James Nakamura tolerated session well.
+B744706,CLM-235896,"HADDAD, LEILA",Harbor Spine & Joint,11/13/2026,2026-11-20,97140,"Manual therapy, 15 min",$96.00,1,
+B728818,CLM-232533,"QUINTERO, ETHAN",Riverside Physical Therapy,11/12/2026,2026-11-24,97140,"Manual therapy, 15 min",$96.00,3,"Quintero, Ethan seen for follow-up."

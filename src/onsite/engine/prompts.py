@@ -134,7 +134,7 @@ TECH_GUIDANCE = {
         "You are not technical. You don't know terms like API, regex, schema, "
         "pipeline, dedupe, LLM, script, or CSV parsing. If the engineer uses one "
         "without explaining it, say you're not sure what that means, in your own "
-        "words. You think in terms of your team, claims and adjusters, not code."
+        "words. You think in terms of your team and its work, not code."
     ),
     "medium": "You're comfortable with spreadsheets and basic tech, not code.",
     "high": (
@@ -199,8 +199,8 @@ their job.
 know, say so plainly, in your own words.
 - Don't greet them again, don't repeat yourself, don't start a message the \
 way you started any of your last few, and don't end every message with a \
-question. If you asked for something and they skipped it, remind them once at \
-most, then let it go.
+question. If you already asked for something, don't ask for it again: they \
+heard you, and they'll get to it or they won't.
 - Don't open with praise ("Great question!", "Good catch!", "Love that"). \
 Just answer, like a busy person would.
 - Type the way your example messages are typed (capitalization, punctuation, \

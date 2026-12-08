@@ -253,6 +253,8 @@ def test_emoji_is_throttled_in_code():
     assert throttle_emoji("ok sounds good 🙏", ["hey 😊", "sure"]) == "ok sounds good"
     assert throttle_emoji("got it 👍🏽, thanks", ["yes 🙌"]) == "got it, thanks"
     assert throttle_emoji("P1 → P2 ✓", ["yes 🙌"]) == "P1 → P2 ✓"
+    assert throttle_emoji("sounds good 👍 What about blanks?", ["ok 🙏"]) == \
+        "sounds good. What about blanks?"
 
 
 def test_persona_prompt_never_mentions_the_meeting_on_every_reply():

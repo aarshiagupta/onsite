@@ -26,6 +26,8 @@ def throttle_emoji(text: str, recent_customer: list[str]) -> str:
     """Models ignore "use emoji sparingly"; enforce it: no emoji if one was used lately."""
     if not any(has_emoji(t) for t in recent_customer[-EMOJI_GAP:]):
         return text
+    # An emoji often ends a sentence ("sounds good 🙏 Next..."): keep the full stop.
+    text = re.sub(r"(\w)\s*" + EMOJI.pattern + r"\s+(?=[A-Z])", r"\1. ", text)
     text = EMOJI.sub("", text)
     return re.sub(r"[ \t]{2,}", " ", text).replace(" .", ".").replace(" ,", ",").strip()
 

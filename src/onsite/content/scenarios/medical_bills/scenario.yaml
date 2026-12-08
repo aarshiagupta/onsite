@@ -1,0 +1,136 @@
+id: medical-bills
+title: Medical Bill Review at Lumen Ridge Insurance
+difficulty_base: medium
+time_limit_minutes: 60
+scenario_date: "2026-12-02"           # "today" inside the simulation
+
+company:
+  name: Lumen Ridge Insurance          # fictional
+  industry: regional auto + home insurance
+  description: >
+    When someone is hurt in an accident, clinics bill Lumen Ridge directly for
+    their treatment. A small team reviews every medical bill by hand before
+    it's paid, and the queue is two weeks behind.
+
+opening_message_intent: >
+  Say hi. The medical bill queue for injury claims is two weeks behind and
+  clinics are calling. You want something that goes through the bills and
+  says which ones can just be paid and which need a person. Mention the
+  intake export is in data/bills.csv. Be vague about details.
+
+public_facts:                          # any persona may share these freely
+  - The intake export is data/bills.csv, every medical bill clinics sent this week. data/claims.csv lists our injury claims.
+  - Right now reviewers open every bill by hand in the order it arrived, so the queue is two weeks behind and clinics are calling about late payments.
+  - The copy of the export they have was pulled on 2026-12-02, so treat 2026-12-02 as today.
+  - When one bill's data is broken or unclear (a blank field, a value that makes no sense), the team would rather a person look at it than have the system guess.
+
+hidden_requirements:                   # see SPEC 6.2 for how reveal works
+  - id: output_format
+    topic: how the results will be used
+    reveal_when: >
+      The user asks what the output should look like, where results go, how
+      the team or the payments job will use them, or what the possible
+      decisions are.
+    detail: >
+      The nightly payments job picks up out/bill_decisions.csv. It must have
+      exactly these columns: bill_id, decision, reason. Every bill gets one
+      row. decision is PAY, REVIEW or DUPLICATE, and reason is one short
+      plain-English sentence for the reviewer.
+    weight: 2
+  - id: duplicate_bills
+    topic: bills that get sent more than once
+    reveal_when: >
+      The user asks about duplicate or repeated bills, clinics resending
+      bills, or paying the same thing twice.
+    detail: >
+      Clinics resend a bill with a new bill number when they haven't been
+      paid yet. Same claim, same provider, same date of service, same code
+      and same amount means it's the same bill, even if it's typed a bit
+      differently. The first one received is the real one; mark the later
+      copies DUPLICATE so nothing is paid twice.
+    weight: 2
+  - id: open_claims
+    topic: which bills can be paid at all
+    reveal_when: >
+      The user asks which bills are allowed to be paid, what the claims file
+      or claim status is for, or what to do when a bill's claim can't be
+      found.
+    detail: >
+      We only pay bills on claims that are still open. A bill on a closed
+      claim, or with a claim number that isn't in our claims list, goes to
+      REVIEW.
+    weight: 1
+  - id: review_limit
+    topic: what a person needs to sign off on
+    reveal_when: >
+      The user asks about limits, approval, how much can be paid
+      automatically, or which bills need a person to look at them.
+    detail: >
+      Anything over $5,000 needs a person to sign off, so it's REVIEW even if
+      it looks fine. Under that, a clean bill on an open claim should just be
+      paid: if everything goes to REVIEW, my team is no better off.
+    weight: 1
+  - id: svc_ct_meaning
+    topic: the svc_ct column
+    reveal_when: >
+      The user asks what svc_ct means, whether amount is the price per unit
+      or the whole bill, or how to work out a bill's total.
+    detail: >
+      amount is the price for one unit of the service, and svc_ct is how many
+      units were billed. The bill's total is amount times svc_ct, and the
+      total is what counts for the $5,000 limit.
+    weight: 1
+  - id: service_dates
+    topic: the dates on a bill
+    reveal_when: >
+      The user asks what the dates mean, what makes a bill suspicious or
+      wrong, how to tell a bill belongs to the accident, or about loss_date.
+    detail: >
+      A bill for treatment before the accident isn't ours. If the date of
+      service is before the claim's loss_date, it goes to REVIEW.
+    weight: 1
+
+curveballs:
+  - id: patient_privacy
+    topic: keeping patient details private
+    trigger: { type: time, at_minute: 22 }
+    message_intent: >
+      Urgent: compliance just said patient information can't be sent to any
+      outside service or AI tool, and the results file can't contain patient
+      names anywhere, including in the reason column.
+    detail: >
+      No patient details may leave our systems: don't send bill data to an
+      outside service or AI tool. The results must not contain patient names
+      anywhere, including the reason.
+  - id: tomorrows_file
+    topic: running it on tomorrow's intake
+    trigger: { type: event, event: demo_result, nth: 1 }
+    message_intent: >
+      After seeing the first demo: ask whether it'll work on tomorrow's
+      intake file too, since a new one comes in every night.
+    detail: >
+      It has to work on any night's intake file, not just this one: a new
+      file with different bills comes in every night.
+
+scope_creep:                           # only fired for personas with behaviors.scope_creep
+  - id: overbilling_flag
+    at_minute: 15
+    request: "can it also flag clinics that overbill us? finance keeps asking"
+  - id: cfo_summary
+    at_minute: 35
+    request: "can we get a weekly summary for the CFO too"
+
+design_challenges:                     # only fired for personas with behaviors.challenges_design
+  - at_minute: 20
+    challenge: "How do you know it won't pay the same bill twice?"
+  - at_minute: 40
+    challenge: "What happens when a clinic sends a procedure code you've never seen?"
+
+demo:
+  run: "make review INPUT={input}"     # run in the workspace (or a temp copy for holdout)
+  input: data/bills.csv
+  expected_output: out/bill_decisions.csv
+
+acceptance:
+  tests: acceptance/test_acceptance.py
+  holdout_input: acceptance/bills_holdout.csv
