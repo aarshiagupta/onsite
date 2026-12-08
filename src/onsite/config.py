@@ -27,9 +27,30 @@ def sessions_dir() -> Path:
     return onsite_home() / "sessions"
 
 
+def api_key_file() -> Path:
+    """A private alternative to exporting ANTHROPIC_API_KEY in every shell."""
+    return onsite_home() / "api_key"
+
+
+def api_key_source() -> str | None:
+    """Where the key comes from: 'env', 'file', or None if there isn't one."""
+    if os.environ.get("ANTHROPIC_API_KEY", "").strip():
+        return "env"
+    f = api_key_file()
+    if f.is_file() and f.read_text(encoding="utf-8").strip():
+        return "file"
+    return None
+
+
 def api_key() -> str | None:
+    """ANTHROPIC_API_KEY if set, else the contents of ~/.onsite/api_key."""
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
-    return key or None
+    if key:
+        return key
+    f = api_key_file()
+    if f.is_file():
+        return f.read_text(encoding="utf-8").strip() or None
+    return None
 
 
 def model_persona() -> str:

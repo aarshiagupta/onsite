@@ -6,6 +6,7 @@ import platform
 import shutil
 import sys
 from dataclasses import dataclass
+from pathlib import Path
 from typing import NoReturn
 
 import typer
@@ -94,13 +95,20 @@ def run_checks() -> list[Check]:
         )
     )
 
-    key = config.api_key()
+    source = config.api_key_source()
+    detail = {
+        "env": "set (environment)",
+        "file": f"set ({config.api_key_file().as_posix().replace(str(Path.home()), '~')})",
+    }.get(source or "", "not set")
     checks.append(
         Check(
-            name="ANTHROPIC_API_KEY",
-            ok=key is not None,
-            detail="set" if key else "not set",
-            fix="export ANTHROPIC_API_KEY=sk-ant-...  (get one at https://console.anthropic.com)",
+            name="API key",
+            ok=source is not None,
+            detail=detail,
+            fix=(
+                "get a key at https://console.anthropic.com, then save it to "
+                f"{config.api_key_file()} (chmod 600) or export ANTHROPIC_API_KEY"
+            ),
             required_for="onsite start, onsite chat",
         )
     )

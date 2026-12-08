@@ -7,6 +7,8 @@ requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Aarshia Gupta" }]
 dependencies = [
+    "anthropic>=2.18.0",
+    "filelock>=3.13",
     "pydantic>=2.6",
     "pytest>=8.0",
     "pyyaml>=6.0",

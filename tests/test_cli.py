@@ -16,13 +16,13 @@ def test_doctor_runs_without_api_key(monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     result = runner.invoke(app, ["doctor"])
     assert result.exit_code == 0
-    assert "ANTHROPIC_API_KEY" in result.stdout
+    assert "API key" in result.stdout
     assert "onsite replay --sample" in result.stdout
 
 
 def test_doctor_detects_api_key(monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test")
-    key_check = next(c for c in run_checks() if c.name == "ANTHROPIC_API_KEY")
+    key_check = next(c for c in run_checks() if c.name == "API key")
     assert key_check.ok
 
 
@@ -42,3 +42,23 @@ def test_doctor_detects_missing_tmux(monkeypatch):
 def test_list_runs():
     result = runner.invoke(app, ["list"])
     assert result.exit_code == 0
+
+
+def test_api_key_file_is_used_when_env_is_unset(isolated_onsite_home):
+    from onsite import config
+
+    assert config.api_key() is None and config.api_key_source() is None
+    isolated_onsite_home.mkdir(parents=True)
+    (isolated_onsite_home / "api_key").write_text("sk-ant-from-file\n")
+    assert config.api_key() == "sk-ant-from-file"
+    assert config.api_key_source() == "file"
+
+
+def test_env_key_wins_over_file(isolated_onsite_home, monkeypatch):
+    from onsite import config
+
+    isolated_onsite_home.mkdir(parents=True)
+    (isolated_onsite_home / "api_key").write_text("sk-ant-from-file")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-from-env")
+    assert config.api_key() == "sk-ant-from-env"
+    assert config.api_key_source() == "env"
