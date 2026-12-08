@@ -32,4 +32,11 @@ out="$(uv run onsite replay --sample --instant)"
 echo "$out"
 grep -q "SCORECARD" <<<"$out" || { echo "replay did not reach the scorecard"; exit 1; }
 
+step "the answer key is sealed"
+pkg="$(uv run python -c 'import onsite, os; print(os.path.dirname(onsite.__file__))')"
+leaks="$(find "$pkg/content" -type f ! -name '*.sealed' \( -name scenario.yaml -o -name generate_data.py \
+  -o -path '*/acceptance/*' -o -path '*/sample_sessions/*' \))"
+[[ -z "$leaks" ]] || { echo "plain answer-key files were installed:"; echo "$leaks"; exit 1; }
+echo "ok: $(find "$pkg/content" -name '*.sealed' | wc -l | tr -d ' ') sealed files, no plain ones"
+
 printf '\n\033[32m✓ install check passed\033[0m (%s)\n' "$repo"

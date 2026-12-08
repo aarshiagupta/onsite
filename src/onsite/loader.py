@@ -8,7 +8,7 @@ from typing import TypeVar
 import yaml
 from pydantic import BaseModel, ValidationError
 
-from onsite import config
+from onsite import config, sealed
 from onsite.models import Persona, Scenario
 
 M = TypeVar("M", bound=BaseModel)
@@ -20,7 +20,7 @@ class ContentError(Exception):
 
 def _read_yaml(path: Path) -> dict:
     try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = yaml.safe_load(sealed.read_text(path))
     except yaml.YAMLError as e:
         raise ContentError(f"{path}: invalid YAML: {e}") from e
     if not isinstance(data, dict):
@@ -62,7 +62,7 @@ def load_scenarios(scenarios_dir: Path | None = None) -> dict[str, Scenario]:
     scenarios_dir = scenarios_dir or config.SCENARIOS_DIR
     result: dict[str, Scenario] = {}
     for d in sorted(scenarios_dir.iterdir()) if scenarios_dir.is_dir() else []:
-        if not (d / "scenario.yaml").is_file():
+        if not sealed.exists(d / "scenario.yaml"):
             continue
         s = load_scenario_dir(d)
         if s.id in result:

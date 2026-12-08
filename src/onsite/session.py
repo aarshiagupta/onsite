@@ -12,6 +12,25 @@ from onsite.clock import Clock, SystemClock
 from onsite.models import Persona, Scenario, SessionState
 
 WORKSPACE = "workspace"
+
+# Written into every workspace so a coding agent in the shell pane stays in bounds.
+# AGENTS.md is read by most agents (Codex, Cursor, ...); CLAUDE.md by Claude Code.
+AGENT_RULES = """\
+# Practice session rules (onsite)
+
+This folder is an onsite practice session: an engineer is building a solution
+for a customer they talk to in another window. If you're a coding agent helping
+them:
+
+- Work only inside this folder.
+- Don't read, search or decode anything outside it: not the parent folder
+  (session logs), not ~/.onsite, and not the installed `onsite` package. Those
+  hold the exercise's answer key, and looking at them defeats the practice.
+- Requirements come only from the engineer, who gets them from the customer.
+  If something is unclear, tell the engineer what to ask the customer rather
+  than guessing.
+"""
+AGENT_RULE_FILES = ("AGENTS.md", "CLAUDE.md")
 GIT_IDENTITY = ["-c", "user.name=onsite", "-c", "user.email=onsite@localhost"]
 
 
@@ -65,6 +84,9 @@ def create_session(
     workspace = session_dir / WORKSPACE
     shutil.copytree(scenario.workspace_dir, workspace,
                     ignore=shutil.ignore_patterns("__pycache__", ".DS_Store"))
+    for name in AGENT_RULE_FILES:
+        if not (workspace / name).exists():
+            (workspace / name).write_text(AGENT_RULES, encoding="utf-8")
     has_git = _init_git(workspace)
 
     st = SessionState(

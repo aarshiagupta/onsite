@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import tempfile
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -13,7 +15,7 @@ from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
 
-from onsite import config, events
+from onsite import config, events, sealed
 from onsite.engine import mood as moods
 from onsite.engine.prompts import clock
 from onsite.models import Event, Persona, Scenario
@@ -34,7 +36,15 @@ class ReplayError(Exception):
 
 
 def sample_dir() -> Path:
+    """Where the sample ships (its files may be sealed: use open_sample to read it)."""
     return config.SAMPLE_SESSIONS_DIR / SAMPLE_NAME
+
+
+@contextmanager
+def open_sample() -> Iterator[Path]:
+    """The bundled sample as a readable session folder, for as long as it's needed."""
+    with tempfile.TemporaryDirectory(prefix="onsite-sample-") as tmp:
+        yield sealed.materialize(sample_dir(), Path(tmp) / SAMPLE_NAME)
 
 
 def _label(item_id: str) -> str:

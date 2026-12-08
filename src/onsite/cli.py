@@ -404,16 +404,25 @@ def replay(
     instant: bool = typer.Option(False, "--instant", help="Print the whole timeline at once."),
 ) -> None:
     """Play back a finished session: chat, curveballs, commits, mood and demos, then the score."""
+    from onsite import replay as replaying
+
+    if sample == (session_path is not None):
+        _fail("Give a session directory, or --sample for the bundled one.\n"
+              "  onsite replay --sample")
+    if sample:
+        with replaying.open_sample() as d:
+            _replay(d, speed, instant, sample=True)
+    else:
+        _replay(session_path.expanduser(), speed, instant, sample=False)
+
+
+def _replay(session_dir: Path, speed: float, instant: bool, sample: bool) -> None:
     import asyncio
 
     from onsite import events
     from onsite import replay as replaying
     from onsite.scoring import scorecard as scoring
 
-    if sample == (session_path is not None):
-        _fail("Give a session directory, or --sample for the bundled one.\n"
-              "  onsite replay --sample")
-    session_dir = replaying.sample_dir() if sample else session_path.expanduser()
     if not session_dir.is_dir():
         _fail(f"No session at {session_dir}")
     evs = events.read_all(session_dir)

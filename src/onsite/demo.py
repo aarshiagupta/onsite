@@ -18,6 +18,7 @@ import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from onsite import sealed
 from onsite.models import Scenario
 
 DEFAULT_TIMEOUT = 300
@@ -119,7 +120,7 @@ def prepare_holdout_copy(scenario: Scenario, workspace: Path, dest: Path) -> str
     shutil.copytree(workspace, dest, ignore=COPY_IGNORE, symlinks=True)
     holdout_rel = Path(scenario.demo.input).parent / scenario.holdout_input_path.name
     (dest / holdout_rel).parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(scenario.holdout_input_path, dest / holdout_rel)
+    sealed.copy_file(scenario.holdout_input_path, dest / holdout_rel)
     return holdout_rel.as_posix()
 
 
@@ -132,8 +133,7 @@ def run_acceptance(
 ) -> list[TestResult]:
     """Run the hidden tests from a scratch copy, so pytest never writes into the package."""
     src = scenario.acceptance_tests_path.parent
-    acc = scratch / "acceptance"
-    shutil.copytree(src, acc, ignore=COPY_IGNORE)
+    acc = sealed.materialize(src, scratch / "acceptance")
     (scratch / "pytest.ini").write_text("[pytest]\n", encoding="utf-8")
     results_json = scratch / "results.json"
     env = {
