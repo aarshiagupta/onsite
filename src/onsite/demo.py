@@ -185,3 +185,25 @@ def grade_workspace(
             timeout=timeout,
         )
         return Grade(main=main, holdout=holdout, results=results)
+
+
+def _tail(text: str, lines: int = 20) -> str:
+    return "\n".join(text.strip().splitlines()[-lines:])
+
+
+def result_data(grade: Grade) -> dict:
+    """The demo_result event payload (SPEC 7), plus run diagnostics."""
+    return {
+        "passed": grade.passed,
+        "failed": grade.failed,
+        "holdout_passed": grade.holdout_passed,
+        "run_ok": grade.main.ok,
+        "timed_out": grade.main.timed_out,
+        "output_exists": grade.main.output_exists,
+        "stderr_tail": _tail(grade.main.stderr),
+        "results": [
+            {"test": r.test, "requirement_id": r.requirement_id, "passed": r.passed,
+             "message": r.message, "holdout": r.holdout}
+            for r in grade.results
+        ],
+    }

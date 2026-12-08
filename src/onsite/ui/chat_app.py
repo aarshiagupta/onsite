@@ -194,6 +194,8 @@ class ChatApp(App):
             return
         elif e.type == "demo_started":
             await self.system(f"{self.conv.persona.first_name} is trying out your demo…")
+        elif e.type == "demo_result" and e.data.get("error"):
+            await self.system(f"The demo couldn't be checked: {e.data['error']}")
         elif e.type == "demo_result":
             try:
                 reply = await self.conv.react_to_demo(e.data)

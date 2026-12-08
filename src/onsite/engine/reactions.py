@@ -20,6 +20,8 @@ def demo_instruction(scenario: Scenario, state: SessionState, data: dict[str, An
     passed, failed = int(data.get("passed", 0)), int(data.get("failed", 0))
     total = passed + failed
     known = set(state.revealed) | set(state.fired_curveballs)
+    # A curveball that hasn't happened yet isn't on the customer's mind at all.
+    unfired = {c.id for c in scenario.curveballs} - set(state.fired_curveballs)
 
     lines = ["They just showed you a demo of what they've built, and you tried it out."]
     if data.get("timed_out"):
@@ -37,7 +39,7 @@ def demo_instruction(scenario: Scenario, state: SessionState, data: dict[str, An
         rid = r.get("requirement_id")
         if rid in known and r.get("message"):
             problems.append(r["message"])
-        elif rid:
+        elif rid and rid not in unfired:
             topic = scenario.topic_of(rid)
             if topic not in vague:
                 vague.append(topic)

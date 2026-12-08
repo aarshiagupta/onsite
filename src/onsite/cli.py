@@ -283,6 +283,58 @@ def start(
 
 
 @app.command()
+def demo() -> None:
+    """Run your solution and show it to the customer (run inside the workspace)."""
+    import time
+
+    from onsite import demo as demos
+    from onsite import events
+    from onsite import session as sessions
+
+    try:
+        s = sessions.find_current_session()
+        sc, p = loader.get_scenario(s.state.scenario_id), loader.get_persona(s.state.persona_id)
+    except (sessions.SessionError, loader.ContentError) as e:
+        _fail(str(e))
+    if sessions.is_ended(s):
+        _fail(f"That session has ended. See your scorecard with [bold]onsite score {s.dir}[/bold]")
+
+    events.log(s.dir, "demo_started", s.state.minutes_elapsed())
+    command = sc.demo.run.format(input=sc.demo.input)
+    started = time.monotonic()
+    try:
+        with console.status(f"Running [bold]{command}[/bold] and checking the results…"):
+            grade = demos.grade_workspace(sc, s.workspace)
+    except demos.DemoError as e:
+        events.log(s.dir, "demo_result", s.state.minutes_elapsed(), error=str(e))
+        _fail(f"Couldn't check the demo: {e}")
+    data = demos.result_data(grade)
+    events.log(s.dir, "demo_result", s.state.minutes_elapsed(), **data)
+    _print_demo(grade, command, time.monotonic() - started, p.first_name)
+
+
+def _print_demo(grade, command: str, seconds: float, name: str) -> None:
+    """Counts and generic problems only: test names would give requirements away."""
+    run = grade.main
+    if run.timed_out:
+        console.print(f"[red]✗[/red] {command} timed out")
+    elif not run.ok:
+        console.print(f"[red]✗[/red] {command} exited with code {run.returncode}")
+        tail = "\n".join(run.stderr.strip().splitlines()[-8:])
+        if tail:
+            console.print(f"[dim]{tail}[/dim]")
+    else:
+        console.print(f"[green]✓[/green] {command} ran in {seconds:.1f}s")
+    if run.ok and not run.output_exists:
+        console.print("[yellow]![/yellow] It ran, but no output file showed up where the "
+                      "customer's job looks for it.")
+    color = "green" if grade.failed == 0 else "yellow" if grade.pass_rate >= 0.5 else "red"
+    console.print(f"[{color}]{grade.passed}/{len(grade.results)} checks passed[/{color}]"
+                  + ("" if grade.failed == 0 else f" · {grade.failed} failed"))
+    console.print(f"[dim]{name} is looking at it now. Check the chat pane.[/dim]")
+
+
+@app.command()
 def end() -> None:
     """End the current session (from any pane). The chat pane then scores it."""
     from onsite import session as sessions

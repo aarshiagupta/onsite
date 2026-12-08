@@ -106,6 +106,7 @@ def test_demo_reaction_never_leaks_unrevealed_requirements():
     assert "212 closed claims are in the output" in text          # known: specific
     assert "resubmitted" not in text and "Spanish notes are not P1" not in text
     assert "duplicate claims" in text and "the notes field" in text  # unknown: topic only
+    assert "fresh export" not in text  # unfired curveball: not mentioned at all
     for r in conv.scenario.hidden_requirements:
         if r.id not in conv.state.revealed:
             assert r.detail.strip() not in text
