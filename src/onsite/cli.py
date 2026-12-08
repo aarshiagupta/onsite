@@ -183,6 +183,62 @@ def list_cmd() -> None:
         console.print(f"\nStart one with: [bold]onsite start {s_id} --persona {p_id}[/bold]")
 
 
+def _require_api_key() -> None:
+    if config.api_key() is None:
+        _fail(
+            "This needs an Anthropic API key, and none is set.\n"
+            "  Run [bold]onsite doctor[/bold] for setup steps.\n"
+            "  Or watch a recorded session with no key: [bold]onsite replay --sample[/bold]"
+        )
+
+
+@app.command()
+def chat(
+    session_path: Path = typer.Option(
+        None, "--session", help="Session directory (or its workspace) to chat in."),
+    headless: bool = typer.Option(
+        False, "--headless", help="Plain terminal REPL instead of the chat pane."),
+    scenario: str = typer.Option(
+        None, "--scenario", help="With --headless and no --session: start a new session."),
+    persona: str = typer.Option("dana", "--persona", help="Persona for a new session."),
+    minutes: int = typer.Option(None, "--minutes", help="Time limit for a new session."),
+    debug: bool = typer.Option(
+        False, "--debug", help="Show reveal/mood decisions after each message."),
+) -> None:
+    """Chat with the customer. `onsite start` runs this in the left pane."""
+    import asyncio
+
+    from onsite import session as sessions
+    from onsite.engine.conversation import Conversation
+    from onsite.llm import AnthropicLLM, LLMError
+
+    _require_api_key()
+    if not headless:
+        _fail("The chat pane isn't built yet. Use [bold]--headless[/bold] for now.")
+
+    try:
+        if session_path is not None:
+            s = sessions.load_session(session_path)
+        elif scenario is not None:
+            s = sessions.create_session(
+                loader.get_scenario(scenario), loader.get_persona(persona), minutes=minutes)
+        else:
+            _fail("Pass --session <dir>, or --scenario <id> [--persona <id>] to start fresh.")
+        sc = loader.get_scenario(s.state.scenario_id)
+        p = loader.get_persona(s.state.persona_id)
+        llm = AnthropicLLM()
+    except (loader.ContentError, sessions.SessionError, LLMError) as e:
+        _fail(str(e))
+
+    from onsite.ui import headless as headless_ui
+
+    conv = Conversation(s, sc, p, llm)
+    try:
+        asyncio.run(headless_ui.run(conv, console, debug=debug))
+    except KeyboardInterrupt:
+        console.print(f"\n[dim]Session saved in {s.dir}[/dim]")
+
+
 def _fail(message: str, code: int = 1) -> NoReturn:
     console.print(f"[red]✗[/red] {message}")
     raise typer.Exit(code)

@@ -62,3 +62,9 @@ def test_env_key_wins_over_file(isolated_onsite_home, monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-from-env")
     assert config.api_key() == "sk-ant-from-env"
     assert config.api_key_source() == "env"
+
+
+def test_chat_without_key_points_to_sample():
+    result = runner.invoke(app, ["chat", "--headless", "--scenario", "claims-triage"])
+    assert result.exit_code == 1
+    assert "onsite replay --sample" in result.stdout
