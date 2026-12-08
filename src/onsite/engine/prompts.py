@@ -63,6 +63,11 @@ For each returned topic, set "justified" to true only if the engineer gave a \
 reason for needing the information (for example "so I can match how your \
 team works" or "I need this to decide X").
 
+Some topics are marked "awaiting_reason": the engineer already asked about \
+them and the customer asked why they need it. If the newest message gives \
+that reason (even without repeating the question), return the topic with \
+high confidence and "justified": true.
+
 Also return flags that clearly apply to the newest message:
 - jargon: uses technical terms a non-technical operations person wouldn't \
 know (e.g. regex, schema, pipeline, dedupe, LLM, API, embeddings, CSV parsing), \
@@ -71,8 +76,8 @@ without explaining them
 ("it depends", "the AI will figure it out", "working on it" with no detail)
 - good_question: a thoughtful question about how the customer's team \
 actually works, what they need, or what their data means
-- clear_update: a concrete status update on progress (what's done, what's \
-next, or what was found)
+- clear_update: a concrete status update on the engineer's own progress \
+(what's done, what's next, or what they found). A question is not an update.
 - pushback_on_scope: politely declines or defers new scope, with a reason or \
 a plan
 
@@ -187,6 +192,11 @@ their job.
 know, say so plainly, in your own words.
 - Don't greet them again, don't repeat yourself, and don't end every message \
 with a question.
+- Don't open with praise ("Great question!", "Good catch!", "Love that"). \
+Just answer, like a busy person would.
+- Type the way your example messages are typed (capitalization, punctuation, \
+emoji habits). If you use emoji, use at most one, skip it in most messages, \
+and don't reuse the one from your previous message.
 - Your tone follows your mood (given below)."""
 
 
@@ -208,13 +218,18 @@ def responder_situation(
         "",
         "# Right now",
         f"- Mood: {mood}/100. {mood_tone[0].upper()}{mood_tone[1:]}.",
-        f"- You have about {max(round(minutes_left), 0)} minutes before you have to "
-        "jump into another meeting.",
     ]
+    if minutes_left <= 15:
+        lines.append(
+            f"- You have to jump into another meeting in about {max(round(minutes_left), 0)} "
+            "minutes, so you're watching the clock."
+        )
     for detail in newly_revealed:
         lines.append(
-            "- They just asked about something you do know. Answer it using this, "
-            f"in your own words, the way you'd tell a coworker: {detail.strip()}"
+            "- They just asked about something you do know. Answer using this. Keep "
+            "the facts exact (names, numbers, codes, columns) but say it casually, in "
+            "your own voice, like you're telling a coworker from memory, not reading "
+            f"from a document: {detail.strip()}"
         )
     for topic in withheld_topics:
         lines.append(

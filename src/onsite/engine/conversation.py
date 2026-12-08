@@ -137,7 +137,8 @@ class Conversation:
             st.last_user_message_minute = round(self.minute(), 2)
 
             unrevealed = [r for r in self.scenario.hidden_requirements if r.id not in st.revealed]
-            c = await self.classifier.classify(recent, text, unrevealed, self.persona.first_name)
+            c = await self.classifier.classify(recent, text, unrevealed, self.persona.first_name,
+                                               awaiting_reason=st.withheld)
             reveal, withheld = decide(c, self.persona.reveal_policy)
 
             for rid in reveal:

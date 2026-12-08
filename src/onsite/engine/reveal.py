@@ -75,10 +75,16 @@ class RevealClassifier:
         message: str,
         unrevealed: list[HiddenRequirement],
         customer_name: str,
+        awaiting_reason: list[str] | None = None,
     ) -> Classification:
         # Only id, topic and reveal_when go to the model. Never the detail.
-        topics = [{"id": r.id, "topic": r.topic, "asking_means": r.reveal_when.strip()}
-                  for r in unrevealed]
+        waiting = set(awaiting_reason or [])
+        topics = []
+        for r in unrevealed:
+            t = {"id": r.id, "topic": r.topic, "asking_means": r.reveal_when.strip()}
+            if r.id in waiting:
+                t["awaiting_reason"] = True
+            topics.append(t)
         ids = [r.id for r in unrevealed]
         try:
             result = await self.llm.complete(

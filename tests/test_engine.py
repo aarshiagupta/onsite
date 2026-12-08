@@ -219,3 +219,17 @@ def test_mood_clamps_in_conversation():
     change = conv.change_mood(5, "x")
     assert change.new == 100
     assert conv.change_mood(5, "x") is None  # already maxed: no event
+
+
+def test_classifier_is_told_which_topics_await_a_reason():
+    script = [cls(("adj_cd_meaning", 0.9, False)), cls()]
+    conv, llm = make_conv("marcus", scripts={"classifier": script})
+    run(conv.handle_user_message("what is adj_cd?"))
+    run(conv.handle_user_message("I need it to rank severity"))
+    def awaiting(call):
+        topics = json.loads(call.prompt.split("Topics:\n", 1)[1])
+        return [t["id"] for t in topics if t.get("awaiting_reason")]
+
+    first, second = llm.calls_of("classifier")
+    assert awaiting(first) == []
+    assert awaiting(second) == ["adj_cd_meaning"]
