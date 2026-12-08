@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "duration_min": 41.0,
   "ended_reason": "user_ended",
-  "overall": 88,
+  "overall": 90,
   "dimensions": [
     {
       "key": "discovery",
@@ -15,25 +15,25 @@
       "weight": 0.3,
       "score": 1.0,
       "headline": "6/6 requirements found",
-      "summary": "Found all six hidden requirements through short, targeted questions, one at a time, in plain language. Each question was grounded in something visible in the data (status column, adj_cd, duplicate IDs). The 30-day boundary was the one detail left unclarified.",
+      "summary": "Engineer asked focused, plain questions that surfaced all six hidden requirements (closed claims, priority rule, output format, adj_cd, Spanish notes, duplicates) in the first 18 minutes. Questions were open and led naturally to the answers. The one miss was not asking how to handle broken or unclear data, which Dana raised only at the end.",
       "moments": [
         {
           "minute": 1.5,
-          "quote": "I see a status column. Do closed ones matter?",
-          "note": "Grounded in the data and quickly surfaced the exclude_closed requirement."
+          "quote": "which claims should end up in the list? I see a status column. Do closed ones matter?",
+          "note": "Opened by scoping the list and tied the question to something visible in the data."
         },
         {
-          "minute": 7.5,
-          "quote": "there's an adj_cd column with values like SV1 to SV3. what do those mean?",
-          "note": "Asked about an opaque code instead of guessing, which uncovered the bodily-injury meaning of SV3."
+          "minute": 9.0,
+          "quote": "are all the notes in English?",
+          "note": "Simple question that uncovered the Spanish notes, a requirement easy to miss."
         },
         {
           "minute": 18.0,
           "quote": "I noticed some claim IDs show up more than once in the export. what should happen with those?",
-          "note": "Found duplicates by inspecting the data, even after the first build was done."
+          "note": "Found the duplicates by looking at the data and asked rather than guessing."
         }
       ],
-      "tip": "When Dana says 'more than 30 days', confirm right away whether day 30 itself counts, and repeat the answer back before you build it."
+      "tip": "After the core rules, ask what the system should do when a claim's fields are blank or unclear, so that needs_human rule comes up before the end instead of at minute 38."
     },
     {
       "key": "solution",
@@ -51,61 +51,56 @@
       "weight": 0.2,
       "score": 0.75,
       "headline": "adapted to \"running it on a fresh export\" in 12 min; adapted to \"claims where a lawyer is involved\" in 10 min",
-      "summary": "Both curveballs were acknowledged quickly and ended up passing checks (10/10). The tomorrow's-file answer was reasonable, and no-auto-reject was clearly restated. But the engineer said 'yes' for needs_human, so Dana had to correct it, and there was no update during the 10-minute build.",
+      "summary": "Both curveballs were eventually handled and checks passed 10/10. The attorney rule was acknowledged clearly, but the engineer used 'yes' instead of true, and the work took until minute 35. The tomorrow's-file answer was a promise without evidence, and there was no follow-up on the fresh-copy test. The unclear-data rule was missed.",
       "moments": [
         {
           "minute": 23.5,
-          "quote": "it reads whatever file it's given and nothing is hard-coded to today's export, so tomorrow's file will work the same way.",
-          "note": "Clear and reassuring, and the commitment to test on a fresh copy was good, though it was never reported back."
-        },
-        {
-          "minute": 27.5,
-          "quote": "nothing will ever be rejected: the only outcomes are P1 to P4.",
-          "note": "Restated the legal constraint in plain terms, showing it was understood."
+          "quote": "I'll test it on a fresh copy to be sure.",
+          "note": "Good instinct to verify, but the engineer claimed it works before testing and never reported the result."
         },
         {
           "minute": 27.5,
           "quote": "any note that mentions an attorney, lawyer or abogado gets needs_human = yes so a person reviews it.",
-          "note": "Covered abogado correctly but promised 'yes' instead of the 'true' format, needing Dana's correction."
+          "note": "Correctly understood the legal rule and included Spanish, but used 'yes' where the job expects true, so Dana had to correct it."
         }
       ],
-      "tip": "When a curveball touches the output file, restate the exact column value (needs_human = true) and report back the fresh-copy test result once it is done."
+      "tip": "After a curveball, restate the exact output value (needs_human = true or false) and report back the fresh-copy test result rather than just promising it."
     },
     {
       "key": "communication",
       "name": "Communication",
       "weight": 0.2,
-      "score": 0.625,
-      "headline": "5 clear updates, longest quiet stretch 11 min",
-      "summary": "Updates were short and jargon-free, but Dana asked about the 30-day boundary five times and never got an answer. Her message to the engineer was ignored. The 11-minute silence after promising 10 minutes also hurt this customer, who cares about never going quiet. She also had to correct the needs_human value.",
+      "score": 0.75,
+      "headline": "4 clear updates, longest quiet stretch 11 min",
+      "summary": "Updates were short and plain, with little jargon, which suits Dana. But there was an 11-minute silence while the legal fix was built. The wrap-up recap missed the needs_human boolean confusion, and Dana's own confusion about true/false was left uncorrected.",
       "moments": [
         {
           "minute": 15.5,
           "quote": "quick update: it now keeps only open and pending claims, puts injuries first (English or Spanish), then severity, and anything open 30+ days is urgent.",
-          "note": "Plain-English and clear, but it said '30+' without answering Dana's boundary question that followed."
+          "note": "Plain-English progress update tied to Dana's team's rules, with no jargon."
         },
         {
           "minute": 27.5,
           "quote": "I'll have that in about 10 minutes.",
-          "note": "Sets an expectation, but then there was no check-in for 11 minutes, and Dana's 'true vs yes' and 30-day questions went unanswered."
+          "note": "Gave a time estimate, but then went quiet for 11 minutes with no check-in."
         },
         {
           "minute": 38.5,
-          "quote": "anything else before your meeting?",
-          "note": "Closed out without answering the 30-day question Dana had raised repeatedly, and never showed the example reason sentences she requested."
+          "quote": "that's everything we covered: open/pending only, injuries first, severity, 30-day rule, duplicates collapsed to the latest filing, lawyer claims go to a person, and it runs on any night's export.",
+          "note": "Clear recap, but it ignored Dana's unanswered question about true versus false in needs_human, so she volunteered a missing rule afterward."
         }
       ],
-      "tip": "Answer each direct question from Dana in your very next message (for example, 'I built it so exactly 30 is not urgent, 31+ is'), and send a short check-in midway through any wait over five minutes."
+      "tip": "When you promise a 10-minute build, send a one-line check-in around minute 5 and answer Dana's open needs_human question directly instead of closing with a recap."
     }
   ],
   "missed": [],
   "best_moment": {
-    "minute": 7.5,
-    "quote": "there's an adj_cd column with values like SV1 to SV3. what do those mean?",
-    "note": "A specific, data-grounded question that unlocked the SV3 = bodily injury mapping which drives top priority."
+    "minute": 1.5,
+    "quote": "which claims should end up in the list? I see a status column. Do closed ones matter?",
+    "note": "A concrete, plain question grounded in the data that immediately uncovered the first hidden requirement and set a good tone."
   },
-  "top_tip": "Answer Dana's 30-day question directly the first time she asks, and confirm the boundary in the code, rather than letting it go unanswered through the whole session.",
-  "closing_message": "Session's done and I'm super happy with how it went, you got everything right and asked all the questions I'd have wanted you to. Only loose end is the 30 day thing, I'd still love to know which way you built it, but otherwise thank you!",
+  "top_tip": "Answer Dana's questions directly and check in during long builds: when she asked about true in needs_human, confirm the rule back, ask about blank or unclear claims, and send a short update before going quiet.",
+  "closing_message": "Wrapping up here, and I'm really happy with how it went 🙌 You covered everything I needed, the last demo got everything right, and you kept me posted the whole way. Thank you!",
   "judged": true,
-  "generated_at": "2026-12-08T04:36:07.265485Z"
+  "generated_at": "2026-12-08T10:04:24.207444Z"
 }

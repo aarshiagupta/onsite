@@ -125,6 +125,11 @@ def test_clean_demo_does_not_invite_made_up_complaints():
     text = reactions.demo_instruction(conv.scenario, conv.state, clean)
     assert "happy with it" in text and "bothers you" not in text
     assert "bothers you" in reactions.demo_instruction(conv.scenario, conv.state, DEMO)
+    # Failing only a check for a curveball that hasn't happened: nothing for her to see.
+    unfired = {"passed": 9, "failed": 1, "run_ok": True, "output_exists": True, "results": [
+        {"test": "t", "requirement_id": "no_auto_reject", "passed": False, "message": "x"}]}
+    text = reactions.demo_instruction(conv.scenario, conv.state, unfired)
+    assert "happy with it" in text and "9 of" not in text
 
 
 def test_react_to_demo_updates_state_then_curveball_follows():

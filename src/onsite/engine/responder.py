@@ -28,6 +28,7 @@ def throttle_emoji(text: str, recent_customer: list[str]) -> str:
         return text
     # An emoji often ends a sentence ("sounds good 🙏 Next..."): keep the full stop.
     text = re.sub(r"(\w)\s*" + EMOJI.pattern + r"\s+(?=[A-Z])", r"\1. ", text)
+    text = re.sub(r"(\w)\s*" + EMOJI.pattern + r"\s+(?=[a-z])", r"\1, ", text)
     text = EMOJI.sub("", text)
     return re.sub(r"[ \t]{2,}", " ", text).replace(" .", ".").replace(" ,", ",").strip()
 

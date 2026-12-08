@@ -44,7 +44,12 @@ def demo_instruction(scenario: Scenario, state: SessionState, data: dict[str, An
             if topic not in vague:
                 vague.append(topic)
 
-    if total and failed == 0:
+    broke = data.get("timed_out") or not data.get("run_ok", True) \
+        or not data.get("output_exists", True)
+    # Failures the customer can't know about yet (an unfired curveball) aren't
+    # hers to notice, so with nothing else wrong she's simply happy with it.
+    clean = bool(total) and not broke and not problems and not vague
+    if clean:
         lines.append("Everything you checked looks right to you.")
     elif total:
         lines.append(f"Roughly {passed} of the {total} things you care about look right.")
@@ -53,11 +58,11 @@ def demo_instruction(scenario: Scenario, state: SessionState, data: dict[str, An
     for topic in vague[: max(0, MAX_PROBLEMS - len(problems))]:
         lines.append(f"Something about {topic} doesn't look right to you, but you can't "
                      "say exactly what.")
-    clean = total and failed == 0 and not problems and not vague
     if clean:
         lines.append(
-            "React in character: you're happy with it, so say so briefly in plain words. "
-            "Don't invent problems or ask to see more of what already works."
+            "React in character to the demo itself: tell them briefly, in plain words, that "
+            "it looks right to you and you're happy with it. Don't bring up anything else, "
+            "invent problems, or ask to see more of what already works."
         )
     else:
         lines.append(
