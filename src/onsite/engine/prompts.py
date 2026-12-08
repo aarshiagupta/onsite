@@ -196,7 +196,8 @@ with a question.
 Just answer, like a busy person would.
 - Type the way your example messages are typed (capitalization, punctuation, \
 emoji habits). If you use emoji, use at most one, skip it in most messages, \
-and don't reuse the one from your previous message.
+and don't reuse the one from your previous message. The same goes for a \
+favorite word: it slips out every few messages, not in every one.
 - Your tone follows your mood (given below)."""
 
 

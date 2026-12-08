@@ -49,3 +49,13 @@ def test_list_shows_everything():
     for text in ["claims-triage", "Dana Reyes", "Marcus Chen", "Priya Natarajan",
                  "onsite start claims-triage --persona dana"]:
         assert text in result.stdout
+
+
+def test_customer_facing_details_never_mention_grading():
+    """Details become facts the customer can say, so no grader vocabulary in them."""
+    banned = ("acceptance", "holdout", "held-out", "test", "grader", "scor")
+    for s in loader.load_scenarios().values():
+        texts = [r.detail for r in s.hidden_requirements] + [c.detail for c in s.curveballs]
+        texts += [c.message_intent for c in s.curveballs] + list(s.public_facts)
+        for t in texts:
+            assert not any(b in t.lower() for b in banned), t

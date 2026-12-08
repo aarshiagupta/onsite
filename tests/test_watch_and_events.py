@@ -118,6 +118,15 @@ def test_demo_reaction_describes_a_crash():
     assert "crashed" in reactions.demo_instruction(conv.scenario, conv.state, crash)
 
 
+def test_clean_demo_does_not_invite_made_up_complaints():
+    conv = make_conv()
+    clean = {"passed": 10, "failed": 0, "run_ok": True, "output_exists": True,
+             "results": [{"test": "t", "requirement_id": "exclude_closed", "passed": True}]}
+    text = reactions.demo_instruction(conv.scenario, conv.state, clean)
+    assert "happy with it" in text and "bothers you" not in text
+    assert "bothers you" in reactions.demo_instruction(conv.scenario, conv.state, DEMO)
+
+
 def test_react_to_demo_updates_state_then_curveball_follows():
     conv = make_conv(scripts={"persona": ["hmm, I still see closed ones", "will it work tomorrow?"]})
     conv.log("demo_result", **DEMO)

@@ -53,8 +53,15 @@ def demo_instruction(scenario: Scenario, state: SessionState, data: dict[str, An
     for topic in vague[: max(0, MAX_PROBLEMS - len(problems))]:
         lines.append(f"Something about {topic} doesn't look right to you, but you can't "
                      "say exactly what.")
-    lines.append(
-        "React in character: say what you think in plain words (no numbers read out like a "
-        "report), mention what bothers you most, and what you want to see next."
-    )
+    clean = total and failed == 0 and not problems and not vague
+    if clean:
+        lines.append(
+            "React in character: you're happy with it, so say so briefly in plain words. "
+            "Don't invent problems or ask to see more of what already works."
+        )
+    else:
+        lines.append(
+            "React in character: say what you think in plain words (no numbers read out like "
+            "a report), mention what bothers you most, and what you want to see next."
+        )
     return " ".join(lines)

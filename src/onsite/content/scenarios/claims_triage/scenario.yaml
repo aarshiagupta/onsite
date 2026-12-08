@@ -97,8 +97,8 @@ curveballs:
       After seeing the first demo: ask whether it'll work on tomorrow's
       export too, since the file changes every night.
     detail: >
-      The solution must work on a new export it hasn't seen (acceptance
-      runs it on a held-out file).
+      It has to work on any night's export, not just this one: the file
+      is regenerated every night with different claims.
 
 scope_creep:                           # only fired for personas with behaviors.scope_creep
   - id: fraud_flag
