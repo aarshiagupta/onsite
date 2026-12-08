@@ -10,6 +10,7 @@ from pathlib import Path
 from rich.console import Console
 from rich.markup import escape
 from rich.panel import Panel
+from rich.table import Table
 from rich.text import Text
 
 from onsite import config, events
@@ -53,21 +54,21 @@ class Replayer:
 
     def line(self, e: Event) -> Text | None:
         """One event as a line of output, or None to show nothing."""
-        d, t = e.data, f"[dim]{clock(e.minute):>5}[/dim]  "
+        d = e.data
         p = self.persona
         if e.type in HIDDEN:
             return None
         if e.type == "session_started":
-            return Text.from_markup(t + f"[dim]session started · {d.get('time_limit_minutes')} "
+            return Text.from_markup(f"[dim]session started · {d.get('time_limit_minutes')} "
                                         "min on the clock[/dim]")
         if e.type == "user_message":
-            return Text.from_markup(t + f"[bold cyan]you[/]  {escape(d.get('text', ''))}")
+            return Text.from_markup(f"[bold cyan]you[/]  {escape(d.get('text', ''))}")
         if e.type == "customer_message":
-            return Text.from_markup(t + f"[bold magenta]{escape(p.first_name)}[/] "
+            return Text.from_markup(f"[bold magenta]{escape(p.first_name)}[/] "
                                         f"{moods.emoji(self.mood)}  {escape(d.get('text', ''))}")
         if e.type == "requirement_revealed":
             topic = self._topic(d.get("id", ""))
-            return Text.from_markup(t + f"[green]  ✓ found a hidden requirement:[/] "
+            return Text.from_markup(f"[green]  ✓ found a hidden requirement:[/] "
                                         f"[green]{escape(topic)}[/]")
         if e.type == "mood_changed":
             old, new = int(d.get("from", self.mood)), int(d.get("to", self.mood))
@@ -75,42 +76,42 @@ class Replayer:
             color = "green" if new > old else "red"
             sign = "+" if new >= old else ""
             return Text.from_markup(
-                t + f"[{color}]  mood {sign}{new - old} → {new} {moods.emoji(new)} "
+                f"[{color}]  mood {sign}{new - old} → {new} {moods.emoji(new)} "
                     f"({escape(d.get('reason', ''))})[/]")
         if e.type == "curveball_fired":
-            return Text.from_markup(t + f"[bold yellow]  ⚡ curveball: "
+            return Text.from_markup(f"[bold yellow]  ⚡ curveball: "
                                         f"{escape(self._topic(d.get('id', '')))}[/]")
         if e.type == "scope_creep_fired":
-            return Text.from_markup(t + f"[yellow]  ➕ scope creep: "
+            return Text.from_markup(f"[yellow]  ➕ scope creep: "
                                         f"{escape(_label(d.get('id', '')))}[/]")
         if e.type == "design_challenge_fired":
-            return Text.from_markup(t + "[yellow]  ? design challenge[/]")
+            return Text.from_markup("[yellow]  ? design challenge[/]")
         if e.type == "silence_ping":
-            return Text.from_markup(t + f"[dim red]  … quiet for "
+            return Text.from_markup(f"[dim red]  … quiet for "
                                         f"{int(d.get('minutes_quiet', 0))} min[/]")
         if e.type == "file_changed":
             path = d.get("path", "")
             if path in self._files_shown:
                 return None
             self._files_shown.add(path)
-            return Text.from_markup(t + f"[dim]  ✎ edited {escape(path)}[/dim]")
+            return Text.from_markup(f"[dim]  ✎ edited {escape(path)}[/dim]")
         if e.type == "git_commit":
-            return Text.from_markup(t + f"[blue]  ● commit {escape(d.get('sha', '')[:7])}[/] "
+            return Text.from_markup(f"[blue]  ● commit {escape(d.get('sha', '')[:7])}[/] "
                                         f"{escape(d.get('message', ''))}")
         if e.type == "demo_started":
-            return Text.from_markup(t + "[bold]  ▶ onsite demo[/bold]")
+            return Text.from_markup("[bold]  ▶ onsite demo[/bold]")
         if e.type == "demo_result":
             if d.get("error"):
-                return Text.from_markup(t + f"[red]  demo failed to run: "
+                return Text.from_markup(f"[red]  demo failed to run: "
                                             f"{escape(str(d['error']))}[/]")
             passed, failed = int(d.get("passed", 0)), int(d.get("failed", 0))
             total = passed + failed
             color = "green" if total and passed / total >= 0.7 else "yellow"
             hold = "✓" if d.get("holdout_passed") else "✗"
-            return Text.from_markup(t + f"[{color}]  demo: {passed}/{total} checks passed · "
+            return Text.from_markup(f"[{color}]  demo: {passed}/{total} checks passed · "
                                         f"held-out file {hold}[/]")
         if e.type == "session_ended":
-            return Text.from_markup(t + f"[dim]session ended "
+            return Text.from_markup(f"[dim]session ended "
                                         f"({_label(d.get('reason', ''))})[/dim]")
         return None
 
@@ -150,6 +151,10 @@ def play(
         if not instant and shown:
             sleep(gap_seconds(prev, e.minute, speed))
         prev = e.minute
-        console.print(text)
+        row = Table.grid(padding=(0, 2))
+        row.add_column(width=5, justify="right", style="dim", no_wrap=True)
+        row.add_column(overflow="fold")
+        row.add_row(clock(e.minute), text)
+        console.print(row)
         shown += 1
     return shown
