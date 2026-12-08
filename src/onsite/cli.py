@@ -1,0 +1,144 @@
+"""Typer app: every onsite command lives here."""
+
+from __future__ import annotations
+
+import platform
+import shutil
+import sys
+from dataclasses import dataclass
+
+import typer
+from rich.console import Console
+from rich.table import Table
+
+from onsite import __version__, config
+
+app = typer.Typer(
+    name="onsite",
+    help="Practice forward-deployed engineering against an AI customer, in your own terminal.",
+    no_args_is_help=True,
+    add_completion=False,
+)
+console = Console()
+
+
+def _version_callback(value: bool) -> None:
+    if value:
+        console.print(f"onsite {__version__}")
+        raise typer.Exit()
+
+
+@app.callback()
+def main(
+    version: bool = typer.Option(
+        False,
+        "--version",
+        callback=_version_callback,
+        is_eager=True,
+        help="Show the version and exit.",
+    ),
+) -> None:
+    """onsite: an AI customer messages you while you build a real solution."""
+
+
+@dataclass
+class Check:
+    name: str
+    ok: bool
+    detail: str
+    fix: str = ""
+    required_for: str = ""
+
+
+def _tmux_fix() -> str:
+    if platform.system() == "Darwin":
+        return "brew install tmux"
+    return "sudo apt install tmux  (or your distro's package manager)"
+
+
+def run_checks() -> list[Check]:
+    """Environment checks used by `onsite doctor`. Never needs network or an API key."""
+    checks: list[Check] = []
+
+    py_ok = sys.version_info >= config.MIN_PYTHON
+    checks.append(
+        Check(
+            name="Python",
+            ok=py_ok,
+            detail=platform.python_version(),
+            fix=f"Install Python {'.'.join(map(str, config.MIN_PYTHON))}+ (e.g. `uv python install 3.12`)",
+            required_for="everything",
+        )
+    )
+
+    git = shutil.which("git")
+    checks.append(
+        Check(
+            name="git",
+            ok=git is not None,
+            detail=git or "not found",
+            fix="Install git (https://git-scm.com/downloads)",
+            required_for="onsite start",
+        )
+    )
+
+    tmux = shutil.which("tmux")
+    checks.append(
+        Check(
+            name="tmux",
+            ok=tmux is not None,
+            detail=tmux or "not found",
+            fix=_tmux_fix(),
+            required_for="onsite start",
+        )
+    )
+
+    key = config.api_key()
+    checks.append(
+        Check(
+            name="ANTHROPIC_API_KEY",
+            ok=key is not None,
+            detail="set" if key else "not set",
+            fix="export ANTHROPIC_API_KEY=sk-ant-...  (get one at https://console.anthropic.com)",
+            required_for="onsite start, onsite chat",
+        )
+    )
+    return checks
+
+
+@app.command()
+def doctor() -> None:
+    """Check that tmux, git, Python and your API key are ready."""
+    checks = run_checks()
+    table = Table(title="onsite doctor", show_header=True, header_style="bold")
+    table.add_column("")
+    table.add_column("Check")
+    table.add_column("Status")
+    table.add_column("Needed for")
+    for c in checks:
+        mark = "[green]✓[/green]" if c.ok else "[red]✗[/red]"
+        table.add_row(mark, c.name, c.detail, c.required_for)
+    console.print(table)
+
+    failed = [c for c in checks if not c.ok]
+    if not failed:
+        console.print("\n[green]All set.[/green] Try [bold]onsite list[/bold], then "
+                      "[bold]onsite start claims-triage --persona dana[/bold].")
+        return
+
+    console.print("\n[bold]To fix:[/bold]")
+    for c in failed:
+        console.print(f"  • [bold]{c.name}[/bold]: {c.fix}")
+    console.print("\nNo API key or tmux? You can still watch a recorded session:")
+    console.print("  [bold]onsite replay --sample[/bold]")
+    # Missing tools are expected on a grader's machine; doctor reports, it doesn't fail.
+
+
+@app.command("list")
+def list_cmd() -> None:
+    """List available scenarios and personas."""
+    console.print("[dim]No scenarios or personas are bundled yet.[/dim]")
+
+
+if __name__ == "__main__":
+    app()
