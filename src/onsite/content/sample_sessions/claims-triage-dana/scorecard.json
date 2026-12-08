@@ -1,0 +1,111 @@
+{
+  "session_id": "20261201-010000-claims-triage-dana",
+  "scenario_id": "claims-triage",
+  "scenario_title": "Claims Triage at Lumen Ridge Insurance",
+  "persona_id": "dana",
+  "persona_name": "Dana Reyes",
+  "difficulty": "easy",
+  "duration_min": 41.0,
+  "ended_reason": "user_ended",
+  "overall": 88,
+  "dimensions": [
+    {
+      "key": "discovery",
+      "name": "Discovery",
+      "weight": 0.3,
+      "score": 1.0,
+      "headline": "6/6 requirements found",
+      "summary": "Found all six hidden requirements through short, targeted questions, one at a time, in plain language. Each question was grounded in something visible in the data (status column, adj_cd, duplicate IDs). The 30-day boundary was the one detail left unclarified.",
+      "moments": [
+        {
+          "minute": 1.5,
+          "quote": "I see a status column. Do closed ones matter?",
+          "note": "Grounded in the data and quickly surfaced the exclude_closed requirement."
+        },
+        {
+          "minute": 7.5,
+          "quote": "there's an adj_cd column with values like SV1 to SV3. what do those mean?",
+          "note": "Asked about an opaque code instead of guessing, which uncovered the bodily-injury meaning of SV3."
+        },
+        {
+          "minute": 18.0,
+          "quote": "I noticed some claim IDs show up more than once in the export. what should happen with those?",
+          "note": "Found duplicates by inspecting the data, even after the first build was done."
+        }
+      ],
+      "tip": "When Dana says 'more than 30 days', confirm right away whether day 30 itself counts, and repeat the answer back before you build it."
+    },
+    {
+      "key": "solution",
+      "name": "Solution",
+      "weight": 0.3,
+      "score": 1.0,
+      "headline": "10/10 checks passed · held-out file: ✓",
+      "summary": "",
+      "moments": [],
+      "tip": ""
+    },
+    {
+      "key": "curveball",
+      "name": "Curveball",
+      "weight": 0.2,
+      "score": 0.75,
+      "headline": "adapted to \"running it on a fresh export\" in 12 min; adapted to \"claims where a lawyer is involved\" in 10 min",
+      "summary": "Both curveballs were acknowledged quickly and ended up passing checks (10/10). The tomorrow's-file answer was reasonable, and no-auto-reject was clearly restated. But the engineer said 'yes' for needs_human, so Dana had to correct it, and there was no update during the 10-minute build.",
+      "moments": [
+        {
+          "minute": 23.5,
+          "quote": "it reads whatever file it's given and nothing is hard-coded to today's export, so tomorrow's file will work the same way.",
+          "note": "Clear and reassuring, and the commitment to test on a fresh copy was good, though it was never reported back."
+        },
+        {
+          "minute": 27.5,
+          "quote": "nothing will ever be rejected: the only outcomes are P1 to P4.",
+          "note": "Restated the legal constraint in plain terms, showing it was understood."
+        },
+        {
+          "minute": 27.5,
+          "quote": "any note that mentions an attorney, lawyer or abogado gets needs_human = yes so a person reviews it.",
+          "note": "Covered abogado correctly but promised 'yes' instead of the 'true' format, needing Dana's correction."
+        }
+      ],
+      "tip": "When a curveball touches the output file, restate the exact column value (needs_human = true) and report back the fresh-copy test result once it is done."
+    },
+    {
+      "key": "communication",
+      "name": "Communication",
+      "weight": 0.2,
+      "score": 0.625,
+      "headline": "5 clear updates, longest quiet stretch 11 min",
+      "summary": "Updates were short and jargon-free, but Dana asked about the 30-day boundary five times and never got an answer. Her message to the engineer was ignored. The 11-minute silence after promising 10 minutes also hurt this customer, who cares about never going quiet. She also had to correct the needs_human value.",
+      "moments": [
+        {
+          "minute": 15.5,
+          "quote": "quick update: it now keeps only open and pending claims, puts injuries first (English or Spanish), then severity, and anything open 30+ days is urgent.",
+          "note": "Plain-English and clear, but it said '30+' without answering Dana's boundary question that followed."
+        },
+        {
+          "minute": 27.5,
+          "quote": "I'll have that in about 10 minutes.",
+          "note": "Sets an expectation, but then there was no check-in for 11 minutes, and Dana's 'true vs yes' and 30-day questions went unanswered."
+        },
+        {
+          "minute": 38.5,
+          "quote": "anything else before your meeting?",
+          "note": "Closed out without answering the 30-day question Dana had raised repeatedly, and never showed the example reason sentences she requested."
+        }
+      ],
+      "tip": "Answer each direct question from Dana in your very next message (for example, 'I built it so exactly 30 is not urgent, 31+ is'), and send a short check-in midway through any wait over five minutes."
+    }
+  ],
+  "missed": [],
+  "best_moment": {
+    "minute": 7.5,
+    "quote": "there's an adj_cd column with values like SV1 to SV3. what do those mean?",
+    "note": "A specific, data-grounded question that unlocked the SV3 = bodily injury mapping which drives top priority."
+  },
+  "top_tip": "Answer Dana's 30-day question directly the first time she asks, and confirm the boundary in the code, rather than letting it go unanswered through the whole session.",
+  "closing_message": "Session's done and I'm super happy with how it went, you got everything right and asked all the questions I'd have wanted you to. Only loose end is the 30 day thing, I'd still love to know which way you built it, but otherwise thank you!",
+  "judged": true,
+  "generated_at": "2026-12-08T04:36:07.265485Z"
+}

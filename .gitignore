@@ -9,3 +9,5 @@ build/
 *.egg-info/
 .DS_Store
 .env
+# ...but the bundled sample session ships with the package
+!src/onsite/content/sample_sessions/**

@@ -393,6 +393,61 @@ def score(
     console.print(f"\n[dim]{s.dir / 'scorecard.md'}[/dim]")
 
 
+@app.command()
+def replay(
+    session_path: Path = typer.Argument(
+        None, help="Session directory to play back (see ~/.onsite/sessions/)."),
+    sample: bool = typer.Option(
+        False, "--sample", help="Replay the bundled sample session. No API key or tmux needed."),
+    speed: float = typer.Option(
+        30.0, "--speed", min=1.0, help="Playback speed: 30 means 30x real time."),
+    instant: bool = typer.Option(False, "--instant", help="Print the whole timeline at once."),
+) -> None:
+    """Play back a finished session: chat, curveballs, commits, mood and demos, then the score."""
+    import asyncio
+
+    from onsite import events
+    from onsite import replay as replaying
+    from onsite.scoring import scorecard as scoring
+
+    if sample == (session_path is not None):
+        _fail("Give a session directory, or --sample for the bundled one.\n"
+              "  onsite replay --sample")
+    session_dir = replaying.sample_dir() if sample else session_path.expanduser()
+    if not session_dir.is_dir():
+        _fail(f"No session at {session_dir}")
+    evs = events.read_all(session_dir)
+    started = next((e for e in evs if e.type == "session_started"), None)
+    if started is None:
+        _fail(f"{session_dir} has no session events to replay.")
+    try:
+        scn = loader.get_scenario(started.data["scenario"])
+        per = loader.get_persona(started.data["persona"])
+    except (KeyError, loader.ContentError) as e:
+        _fail(f"Can't replay {session_dir}: {e}")
+
+    try:
+        replaying.play(session_dir, scn, per, console, speed=speed, instant=instant)
+    except replaying.ReplayError as e:
+        _fail(str(e))
+    except KeyboardInterrupt:
+        console.print("\n[dim]Replay stopped.[/dim]")
+        raise typer.Exit(130)
+
+    card = scoring.load(session_dir)
+    if card is None and (session_dir / "state.json").is_file():
+        # Unscored session: show a metrics-only card without writing anything.
+        card = asyncio.run(scoring.build(session_dir, scn, per, None))
+    console.print()
+    if card is None:
+        console.print("[dim]No scorecard for this session yet.[/dim]")
+    else:
+        console.print(scoring.render(card, detail=False))
+    if sample:
+        console.print("\n[dim]Play it yourself: onsite start claims-triage --persona dana "
+                      "(needs tmux and ANTHROPIC_API_KEY).[/dim]")
+
+
 def _fail(message: str, code: int = 1) -> NoReturn:
     console.print(f"[red]✗[/red] {message}")
     raise typer.Exit(code)
