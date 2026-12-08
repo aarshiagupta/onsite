@@ -1,0 +1,401 @@
+claim_id,policy_no,date_filed,claim_type,est_amount,adj_cd,status,region,notes
+CLM-307889,lr-7622425,2026-11-07,home,1205.42,SV1,closed,south,ceiling leak from upstairs bathroom
+CLM-335822,LR-4330221,2026-10-09,home,9041,SV2,open,central,"kitchen fire, smoke damage throughout first floor. police report on file"
+CLM-380232,LR-7931160,2026-10-18,home,"$1,606.41",SV1,open,north,"kitchen fire, smoke damage throughout first floor. taken to ER after the incident. tow receipt submitted"
+CLM-380871,LR-8206433,2026-11-16,auto,,SV2,Open,south,hail dents on hood and roof of car. photos attached
+CLM-331313,LR-1178485,2026-11-06,auto,13274,SV2,open,south,car towed after collision at an intersection. police report on file
+CLM-324236,LR-4202177,2026-10-24,home,7474,sv2,Open,north,"kitchen fire, smoke damage throughout first floor"
+CLM-349672,LR-4225650,2026-11-16,auto,34175,sv3,Open,north,"vehicle stolen from driveway overnight. ambulance on scene, driver injured. waiting on repair estimate"
+CLM-341378,LR-2002208,2026-11-24,home,"$24,952.24",SV3,OPEN,central,hail damage to roof. insured hurt back moving debris
+CLM-363096,LR-4569746,2026-11-15,auto,$552.48,SV1,closed,south,le robaron el carro de la entrada
+clm-360712,LR-2126844,11/26/2026,home,410,SV1,open,central,water damage from burst pipe in kitchen. photos attached
+CLM-342411,LR-8725416,2026-10-02,auto,,SV2,open,north,sideswiped while merging onto the interstate
+CLM-339665,LR-2839240,2026-11-23,auto,8217.69,SV2,Open,north,parking lot fender bender at the grocery store
+CLM-344070,LR-2894497,24 Nov 2026,auto,"$9,922.66",SV2,pending,central,windshield cracked by road debris
+CLM-328846,LR-6584287,2026-11-19,auto,14215,SV2,closed,central,parking lot fender bender at the grocery store. customer called for an update
+CLM-355797,LR-1950125,10/07/2026,home,"$1,439.44",SV1,open,central,tree fell on garage during storm. customer called for an update
+CLM-336547,LR-4156894,2026-11-16,auto,"$27,295.11",SV3,Closed,north,hail dents on hood and roof of car. passenger taken to ER
+clm-330896,LR-6529215,2026-11-25,auto,"$2,221.73",SV1,closed,north,hit a deer on Hwy 9
+CLM-342072,LR-7751106,11/04/2026,home,12695,sv2,open,north,"kitchen fire, smoke damage throughout first floor. tow receipt submitted"
+CLM-357103,LR-4441802,2026-11-02,auto,2649,SV1,CLOSED,south,hit a deer on Hwy 9
+CLM-319888,LR-6842662,2026-09-25,home,"$1,730.27",SV1,Pending,north,ceiling leak from upstairs bathroom
+CLM-315874,LR-7601457,10/30/2026,auto,8437,sv2,open,central,vehicle stolen from driveway overnight. photos attached
+CLM-363464,LR-1212126,2026-11-22,AUTO,"$11,190.84",SV2,closed,north,car towed after collision at an intersection. police report on file
+CLM-305423,LR-4151908,10 Nov 2026,home,382,SV1,open,north,hail damage to roof
+CLM-323464,LR-6131428,11/07/2026,vehicle,"$1,255.13",SV1,open,central,hail dents on hood and roof of car. broken arm reported by passenger. police report on file
+CLM-324127,LR-2173238,11/15/2026,home,"$26,716.41",SV3,pending,central,"break-in, electronics stolen. nobody hurt"
+CLM-342411 ,LR-8725416,2026-10-06,auto,7783,SV2,Open,north,sideswiped while merging onto the interstate. resubmitted with photos
+CLM-369302,LR-1788082,2026-11-13,auto,13554.54,SV2,OPEN,central,"backed into a pole, bumper damage"
+CLM-320628,LR-4659308,27 Oct 2026,auto,1220,SV1,open,central,vehicle stolen from driveway overnight
+CLM-362987,LR-5944357,2026-10-18,home,"$40,689.28",SV3,open,central,water damage from burst pipe in kitchen. insured slipped on wet floor and hurt back. adjuster to inspect Tuesday
+CLM-379585,LR-1329088,11/30/2026,home,1172.41,,open,north,"kitchen fire, smoke damage throughout first floor. waiting on repair estimate"
+CLM-337789,LR-3722825,10/13/2026,auto,49646,SV3,OPEN,south,windshield cracked by road debris. no injuries reported. adjuster to inspect Tuesday
+CLM-341807,LR-3615203,09/20/2026,home,12162,SV2,open,north,water damage from burst pipe in kitchen. nobody hurt. waiting on repair estimate
+CLM-313342,LR-2523689,11/13/2026,home,59062,SV3,OPEN,central,"robo en la casa, se llevaron la televisión. el cliente llamó para pedir actualización"
+CLM-359805,LR-2331198,2026-11-05,auto,-926,SV3,open,north,parking lot fender bender at the grocery store. waiting on repair estimate
+CLM-366293,LR-3312849,2026-11-09,home,13603,SV2,open,south,water damage from burst pipe in kitchen. no injuries reported
+CLM-336059,LR-1017453,2026-11-02,home,,SV1,open,north,hail damage to roof. no injuries reported. adjuster to inspect Tuesday
+CLM-326212,LR-7818491,2026-11-13,auto,"$1,610.56",SV1,closed,central,sideswiped while merging onto the interstate
+CLM-329369,LR-9085287,2026-11-22,auto,"$2,438.64",SV1,OPEN,north,sideswiped while merging onto the interstate
+CLM-357438,LR-7774220,2026-10-08,auto,2884,SV3,open,central,parking lot fender bender at the grocery store. update: passenger taken to ER
+CLM-311671,LR-5037568,11/29/2026,AUTO,726,SV1,open,central,windshield cracked by road debris. tow receipt submitted
+CLM-374541,LR-7233346,15 Nov 2026,vehicle,"$5,926.44",SV2,open,south,parking lot fender bender at the grocery store. broken arm reported by passenger. photos attached
+CLM-369918,LR-2603186,2026-11-16,home,572,sv1,open,north,wind tore off siding on north wall. no injuries reported. tow receipt submitted
+clm-336821,LR-8945968,11/25/2026,home,9149.94,SV2,pending,south,water damage from burst pipe in kitchen. police report on file
+CLM-320160,LR-5250123,2026-11-16,auto,41354,SV3,open,south,"backed into a pole, bumper damage. insured was hospitalized overnight"
+CLM-313690,LR-4726703,2026-09-28,auto,2728.50,SV1,Open,central,vehicle stolen from driveway overnight. passenger taken to ER. adjuster to inspect Tuesday
+CLM-343052,LR-2016066,10/02/2026,home,"$5,398.99",SV2,Closed,north,wind tore off siding on north wall. waiting on repair estimate
+CLM-346941,LR-2223962,11 Nov 2026,auto,1456,SV1,open,central,car towed after collision at an intersection. adjuster to inspect Tuesday
+clm-318404,LR-2770286,09/22/2026,home,2557,SV1,PENDING,central,ceiling leak from upstairs bathroom. nobody hurt
+CLM-382977 ,LR-4737904,2026-11-16,auto,1652,SV1,closed,south,le robaron el carro de la entrada. nadie salió herido
+CLM-316900,LR-2947175,2026-11-26,auto,"$1,101.78",SV1,OPEN,central,hit a deer on Hwy 9. customer called for an update
+CLM-389500,LR-7300738,2026-11-25,home,12601,sv2,pending,central,hail damage to roof. insured hurt back moving debris
+CLM-380817,LR-1066442,11/13/2026,home,4008,SV2,OPEN,central,water damage from burst pipe in kitchen. adjuster to inspect Tuesday
+CLM-366185,LR-4393118,2026-11-02,HOME,3069,SV2,open,south,ceiling leak from upstairs bathroom. waiting on repair estimate
+CLM-329177,LR-4949602,2026-11-06,AUTO,7934.26,SV2,closed,north,rear-ended at a stoplight on Main St
+CLM-388092,LR-6495336,2026-10-01,auto,"$12,126.29",SV2,OPEN,south,"hit a deer on Hwy 9. possible concussion, driver hit head on window"
+CLM-363554,LR-8493117,2026-10-27,auto,12941.99,sv2,closed,north,car towed after collision at an intersection
+CLM-312546,LR-6924954,15 Nov 2026,auto,"$2,433.88",SV1,pending,south,parking lot fender bender at the grocery store
+CLM-314400,LR-8482880,2026-11-18,auto,9412,SV2,open,central,choque al cambiar de carril. reporte de policía adjunto
+CLM-351048,LR-7110463,21 Nov 2026,auto,2438,SV1,CLOSED,central,car towed after collision at an intersection. no injuries reported. photos attached
+CLM-387282,LR-2020834,17 Nov 2026,Home ,"$1,179.52",sv1,pending,north,hail damage to roof. received letter from claimant's attorney. customer called for an update
+CLM-318091,LR-7417515,2026-11-29,Home ,$694.99,SV1,pending,south,"break-in, electronics stolen"
+CLM-388589,LR-4102267,11/16/2026,auto,"$1,396.25",SV1,open,north,sideswiped while merging onto the interstate
+CLM-337613,LR-8601242,2026-11-25,auto,7868,SV2,open,north,vehicle stolen from driveway overnight. customer called for an update
+CLM-336402,LR-6055622,2026-10-18,home,12572,SV2,open,central,"break-in, electronics stolen. waiting on repair estimate"
+CLM-374594,LR-5981401,11/10/2026,auto,1864,SV1,Open,south,parabrisas roto por una piedra en la carretera. el cliente llamó para pedir actualización
+CLM-357255,LR-7435783,2026-10-22,home,"$8,152.40",sv2,open,south,"incendio en la cocina, daño por humo. reporte de policía adjunto"
+CLM-330632,LR-8166742,2026-09-27,auto,2336,sv1,closed,central,rear-ended at a stoplight on Main St. adjuster to inspect Tuesday
+CLM-383575 ,LR-6849883,21 Sep 2026,auto,2515,SV3,OPEN,north,windshield cracked by road debris. photos attached. update: insured was hospitalized overnight
+CLM-363501,LR-3506664,2026-11-03,home,"$57,707.95",SV3,Open,north,wind tore off siding on north wall. taken to ER after the incident
+CLM-310019,LR-8609887,2026-11-30,auto,"$1,568.75",SV1,closed,central,vehicle stolen from driveway overnight. broken arm reported by passenger
+CLM-310820,LR-9529289,2026-11-23,auto,1551,SV1,open,central,parking lot fender bender at the grocery store
+CLM-305329,LR-4636975,2026-11-03,home,787,SV1,open,south,water damage from burst pipe in kitchen
+CLM-316747,LR-3648701,2026-10-22,home,2178.98,SV1,OPEN,north,water damage from burst pipe in kitchen. police report on file
+CLM-344372,lr-8189796,11/16/2026,auto,2455.14,SV1,pending,central,sideswiped while merging onto the interstate. nobody hurt. claimant has retained an attorney. police report on file
+CLM-362635,LR-6441754,2026-11-12,auto,"$2,468.89",SV1,PENDING,central,"backed into a pole, bumper damage. no one was injured. customer called for an update"
+CLM-356907,LR-9315340,2026-11-28,auto,"$2,016.49",SV1,open,south,vehicle stolen from driveway overnight
+CLM-326777,LR-3201709,2026-11-27,home,,SV1,pending,north,ceiling leak from upstairs bathroom. waiting on repair estimate
+CLM-334534,LR-4647349,2026-11-28,auto,2767,SV1,open,north,hail dents on hood and roof of car. tow receipt submitted
+CLM-332213,LR-8581739,2026-11-21,home,"$10,448.22",sv2,OPEN,south,hail damage to roof. police report on file
+CLM-322973,LR-7986350,2026-11-23,auto,6779.11,SV2,Pending,north,"backed into a pole, bumper damage. waiting on repair estimate"
+CLM-321590,LR-3782037,2026-11-22,home,"$7,987.84",SV2,Open,north,ceiling leak from upstairs bathroom
+CLM-349669,LR-7926609,27 Nov 2026,AUTO,58763,sv3,open,south,el carro fue remolcado después del choque. la pasajera fue al hospital. el reclamante contrató un abogado. reporte de policía adjunto
+CLM-311243,LR-5799015,2026-11-26,auto,10522.44,SV3,open,south,choque por detrás en un semáforo. llegó la ambulancia por el conductor. el cliente llamó para pedir actualización
+CLM-353509,LR-6822525,2026-11-04,auto,1115.19,SV1,open,south,windshield cracked by road debris. waiting on repair estimate
+CLM-301129,LR-9643970,2026-11-18,home,7076,SV2,closed,south,"incendio en la cocina, daño por humo. nadie salió herido. esperando estimado de reparación"
+CLM-310182,LR-1352321,2026-11-07,auto,"$1,805.04",SV1,Open,north,"backed into a pole, bumper damage. adjuster to inspect Tuesday"
+CLM-300989,LR-9502836,11/04/2026,home,1664,SV1,open,south,"kitchen fire, smoke damage throughout first floor"
+CLM-303077,LR-6919358,2026-11-12,auto,2386,sv1,open,north,windshield cracked by road debris
+CLM-311056,LR-7525229,2026-11-02,home,12361,SV2,open,north,ceiling leak from upstairs bathroom. tow receipt submitted
+CLM-370342,LR-9260152,2026-11-19,home,13954.69,SV2,OPEN,central,basement flooded after heavy rain. no one was injured. adjuster to inspect Tuesday
+CLM-335815,LR-1760771,2026-11-15,home,"$1,427.40",SV1,OPEN,central,"break-in, electronics stolen"
+CLM-361495,LR-2823375,11/24/2026,auto,2782,SV1,closed,north,rear-ended at a stoplight on Main St. nobody hurt. waiting on repair estimate
+CLM-373828,LR-4555029,14 Nov 2026,home,2052.13,SV1,Open,north,water damage from burst pipe in kitchen
+CLM-349019 ,LR-3861098,13 Nov 2026,auto,2333,SV1,open,central,car towed after collision at an intersection
+CLM-331159,LR-1730553,2026-10-05,home,4235,SV2,open,south,inundación en el sótano después de la lluvia. nadie salió herido. reporte de policía adjunto
+clm-341809,LR-4879997,2026-10-27,home,"$13,106.62",SV2,open,central,"kitchen fire, smoke damage throughout first floor. no injuries reported"
+CLM-358875,LR-9777948,2026-11-08,auto,9750.92,SV2,closed,central,windshield cracked by road debris. photos attached
+CLM-335181,LR-1296561,11/20/2026,auto,3012,SV2,CLOSED,north,parking lot fender bender at the grocery store
+CLM-387670,LR-9013583,11/04/2026,home,14143,SV2,open,north,"kitchen fire, smoke damage throughout first floor. insured slipped on wet floor and hurt back. photos attached"
+clm-318131,LR-3877487,2026-10-08,home,"$1,002.24",SV1,closed,south,"kitchen fire, smoke damage throughout first floor. no injuries reported. resubmitted with photos"
+CLM-332017,LR-2998511,2026-11-21,AUTO,4490,SV2,pending,north,sideswiped while merging onto the interstate. waiting on repair estimate
+CLM-365863,LR-2852977,2026-10-25,auto,1231,SV1,Open,central,sideswiped while merging onto the interstate. no one was injured. adjuster to inspect Tuesday
+CLM-306931,LR-6112341,2026-11-07,home,8792,SV3,open,south,"kitchen fire, smoke damage throughout first floor"
+CLM-318621,LR-7882319,11/24/2026,home,9105,SV2,open,north,hail damage to roof
+CLM-362682,LR-7057258,2026-09-17,home,"$2,447.57",sv1,Open,central,tree fell on garage during storm. customer called for an update
+CLM-370924,LR-4948772,1 Oct 2026,auto,1615,SV1,closed,central,hit a deer on Hwy 9
+CLM-332528,LR-8070375,11/09/2026,auto,1220,SV1,open,south,le robaron el carro de la entrada. fotos adjuntas
+CLM-360753,LR-3254790,16 Nov 2026,home,26941,SV3,Open,south,"robo en la casa, se llevaron la televisión"
+CLM-352510,LR-1998265,2026-11-24,auto,6225.01,SV2,Pending,north,sideswiped while merging onto the interstate. no injuries reported. tow receipt submitted
+CLM-334063 ,LR-2328316,2026-11-25,auto,3604.36,SV2,closed,central,car towed after collision at an intersection. no injuries reported
+clm-389675,LR-3883761,11/11/2026,auto,2184.78,SV1,open,south,choque por detrás en un semáforo
+CLM-322471,LR-5401399,2026-11-08,home,"$1,176.03",SV1,pending,north,ceiling leak from upstairs bathroom
+CLM-308327,LR-8064441,11/08/2026,auto,1665.24,SV1,open,south,car towed after collision at an intersection
+clm-314597,LR-5246621,09/16/2026,home,14942,SV2,open,south,"break-in, electronics stolen. insured hurt back moving debris. claimant has retained an attorney. police report on file"
+CLM-317665,LR-9431103,11/22/2026,Home ,"$6,615.15",,Closed,north,ceiling leak from upstairs bathroom. tow receipt submitted
+CLM-317440,LR-3434871,2026-11-09,home,$601.58,SV1,OPEN,north,basement flooded after heavy rain
+CLM-381343,LR-9070651,10/20/2026,auto,,SV2,OPEN,south,choque al cambiar de carril. nadie salió herido
+CLM-314583,LR-5034175,2026-11-11,auto,49839,SV3,pending,central,parking lot fender bender at the grocery store. claimant has whiplash. police report on file
+CLM-318708,LR-7383365,10/05/2026,auto,"$9,594.18",SV2,open,south,parking lot fender bender at the grocery store. nobody hurt. waiting on repair estimate
+CLM-365621,lr-1295903,2026-11-16,home,6012.28,SV2,pending,south,"incendio en la cocina, daño por humo"
+CLM-345435,LR-7711237,11/12/2026,home,785,SV1,Closed,central,"daño por agua, se rompió una tubería en la cocina"
+CLM-383575,LR-6849883,09/18/2026,auto,"$13,560.09",SV2,OPEN,north,windshield cracked by road debris. photos attached
+CLM-344100,LR-6212057,2026-11-17,auto,825,SV1,OPEN,south,hit a deer on Hwy 9. broken arm reported by passenger. tow receipt submitted
+CLM-329655,LR-3525704,22 Nov 2026,auto,"$5,571.03",,open,central,rear-ended at a stoplight on Main St
+CLM-335617,LR-4299616,2026-09-29,auto,"$2,463.72",sv1,pending,north,windshield cracked by road debris. customer called for an update
+CLM-321286,LR-8244396,2026-11-08,home,"$4,984.57",SV2,closed,south,"kitchen fire, smoke damage throughout first floor. photos attached"
+CLM-307526 ,LR-7236484,2026-11-25,auto,"$6,555.79",sv2,OPEN,south,windshield cracked by road debris. photos attached
+CLM-348887,LR-6491302,2026-10-01,auto,1937,,open,south,rear-ended at a stoplight on Main St. customer called for an update
+CLM-311543,LR-6592539,2026-11-19,auto,2005,SV1,open,south,sideswiped while merging onto the interstate
+CLM-363757,LR-6257408,,auto,13365,sv2,OPEN,north,vehicle stolen from driveway overnight. photos attached
+CLM-335121,LR-3181387,10/17/2026,auto,3598,sv2,Pending,south,parabrisas roto por una piedra en la carretera
+CLM-312603,LR-9848379,2026-11-11,auto,"$2,074.22",SV1,Open,south,parabrisas roto por una piedra en la carretera
+CLM-326061,LR-8064137,14 Nov 2026,auto,40730,SV3,closed,south,parabrisas roto por una piedra en la carretera
+CLM-361646,LR-4318443,2026-11-27,home,819,sv1,pending,south,"robo en la casa, se llevaron la televisión. fotos adjuntas"
+CLM-376105,LR-8061644,2026-10-11,auto,428,SV1,pending,south,le robaron el carro de la entrada. reporte de policía adjunto
+CLM-358236,LR-3218607,2026-10-06,auto,5714.53,SV2,open,central,sideswiped while merging onto the interstate. adjuster to inspect Tuesday
+CLM-364814,LR-4338003,11/06/2026,home,"$1,923.54",SV1,pending,north,wind tore off siding on north wall
+CLM-361135,LR-8551589,2026-11-02,auto,9001,sv2,OPEN,north,rear-ended at a stoplight on Main St. driver complained of neck pain
+CLM-362927,LR-1626670,2026-11-07,AUTO,2771,SV1,pending,north,hit a deer on Hwy 9
+CLM-326868,LR-2224368,11/16/2026,home,8203,SV2,Closed,south,tree fell on garage during storm. customer called for an update
+CLM-317012,LR-5256319,2026-10-06,auto,"$3,424.42",,open,south,car towed after collision at an intersection
+CLM-375208,LR-3487026,09/20/2026,home,1771,SV1,Open,north,basement flooded after heavy rain. customer called for an update
+CLM-315715,LR-6276253,2026-11-02,auto,"$12,750.77",SV3,closed,south,rear-ended at a stoplight on Main St. photos attached
+CLM-342283,LR-4898516,28 Nov 2026,auto,2539,SV1,open,north,hail dents on hood and roof of car. driver complained of neck pain
+CLM-355354,LR-3414452,2026-11-03,home,$961.96,SV1,open,north,ceiling leak from upstairs bathroom. photos attached
+CLM-377279,LR-9730898,2026-11-02,Home ,1086,SV1,closed,north,"break-in, electronics stolen"
+CLM-329245,LR-7769002,2026-11-09,home,6242.01,SV2,open,central,"robo en la casa, se llevaron la televisión. no hubo lesionados"
+CLM-319472,lr-7721084,2026-09-18,auto,36982,SV3,pending,south,hail dents on hood and roof of car
+CLM-300667,LR-5561709,11/13/2026,auto,2793,SV1,open,north,"backed into a pole, bumper damage"
+clm-335950,LR-8274439,2026-10-29,auto,"$6,689.24",SV2,pending,central,vehicle stolen from driveway overnight
+CLM-360970,LR-5693293,2026-11-23,auto,11618,SV2,pending,central,hail dents on hood and roof of car
+CLM-334522,LR-7842431,2026-11-27,auto,$612.15,SV1,pending,south,choque al cambiar de carril
+CLM-385616,LR-2693259,20 Nov 2026,home,26194.70,SV3,open,north,hail damage to roof. insured slipped on wet floor and hurt back. adjuster to inspect Tuesday
+CLM-374151 ,LR-9223501,2026-11-25,auto,$988.15,sv1,CLOSED,south,vehicle stolen from driveway overnight
+clm-302848,LR-4907804,2026-10-20,auto,1484,SV1,open,north,rear-ended at a stoplight on Main St
+CLM-342628,LR-7099655,24 Nov 2026,auto,$507.46,SV1,pending,north,rear-ended at a stoplight on Main St. no injuries reported
+CLM-317266,LR-8301212,10/04/2026,auto,$968.29,SV1,open,north,"car towed after collision at an intersection. ambulance on scene, driver injured. adjuster to inspect Tuesday"
+CLM-367730,LR-8999323,27 Nov 2026,auto,"$4,756.03",SV2,PENDING,central,vehicle stolen from driveway overnight. adjuster to inspect Tuesday
+CLM-328338,LR-4498120,2026-11-26,Home ,26712,,closed,north,basement flooded after heavy rain. taken to ER after the incident
+clm-374667,LR-4056664,2026-11-24,auto,-455,SV1,open,south,golpe en el estacionamiento del supermercado
+CLM-365553,LR-5068614,2026-11-25,auto,"$1,880.47",SV1,open,north,hail dents on hood and roof of car. adjuster to inspect Tuesday
+CLM-341171,LR-7489585,11/23/2026,auto,"$15,724.17",SV3,open,south,choque al cambiar de carril. esperando estimado de reparación
+CLM-375898,LR-4420146,2026-10-08,HOME,10005,SV2,closed,south,"daño por agua, se rompió una tubería en la cocina"
+CLM-383683,LR-7519397,2026-11-20,home,"$14,074.93",SV2,open,south,basement flooded after heavy rain. customer called for an update
+CLM-323571,LR-6591070,7 Nov 2026,auto,8268,SV3,closed,south,golpe en el estacionamiento del supermercado. el cliente llamó para pedir actualización
+CLM-385603,LR-8293237,7 Nov 2026,auto,2680,SV1,open,central,hail dents on hood and roof of car
+CLM-315887,LR-9672434,2026-09-23,auto,"$12,435.75",SV2,OPEN,south,hit a deer on Hwy 9. waiting on repair estimate
+CLM-333094,LR-3783384,2026-11-03,auto,8130.18,SV2,closed,south,choque al cambiar de carril. fotos adjuntas
+CLM-383898 ,LR-6781030,2026-11-17,home,2643,SV1,OPEN,south,el viento arrancó parte del techo
+CLM-360234,LR-9064527,2026-11-04,auto,31567,SV3,closed,north,"backed into a pole, bumper damage. adjuster to inspect Tuesday"
+CLM-313633,LR-8227711,2026-11-27,home,"$1,269.24",SV1,open,north,hail damage to roof. photos attached
+CLM-302089,LR-6507291,2026-11-03,auto,48321,SV3,pending,south,le robaron el carro de la entrada. dolor de cuello después del choque
+CLM-301816,LR-4903782,2026-10-13,auto,"$8,977.88",SV2,open,north,parking lot fender bender at the grocery store. waiting on repair estimate
+CLM-380081,LR-9516782,2026-10-02,home,"$1,596.86",SV1,closed,central,"kitchen fire, smoke damage throughout first floor. customer called for an update"
+CLM-355489,LR-8721497,2026-11-17,auto,11154,SV2,Pending,south,golpe en el estacionamiento del supermercado. no hubo lesionados
+CLM-303137,LR-9543758,2026-11-06,home,484,SV1,open,north,"break-in, electronics stolen. no injuries reported. waiting on repair estimate"
+CLM-354379,LR-1233595,2026-10-29,home,"$2,378.64",SV1,open,north,tree fell on garage during storm
+CLM-357941,LR-5428416,2026-11-26,auto,11165,sv2,Open,south,choque por detrás en un semáforo. su abogado llamó a la oficina
+CLM-369747,LR-7895610,10/05/2026,auto,$525.14,SV1,closed,south,choque por detrás en un semáforo. fotos adjuntas
+CLM-379197,LR-7493138,2026-11-11,auto,14828,SV2,OPEN,north,"backed into a pole, bumper damage. claimant has whiplash"
+CLM-316626,LR-1784475,11/27/2026,AUTO,"$1,048.41",SV1,OPEN,south,choque por detrás en un semáforo. reporte de policía adjunto
+CLM-358896,LR-9952918,,auto,9458,SV3,pending,north,"sideswiped while merging onto the interstate. possible concussion, driver hit head on window. tow receipt submitted"
+CLM-375674,LR-5850700,11/23/2026,auto,10173,SV2,open,central,vehicle stolen from driveway overnight. insured was hospitalized overnight
+CLM-316089,LR-5743521,13 Nov 2026,auto,14113,SV2,open,central,vehicle stolen from driveway overnight. waiting on repair estimate
+clm-334291,LR-1714424,2026-11-27,vehicle,521,SV1,pending,south,hail dents on hood and roof of car. police report on file
+CLM-358401,LR-9077532,18 Sep 2026,auto,5710,sv2,pending,north,hit a deer on Hwy 9. no injuries reported
+CLM-320424,LR-2098708,2026-11-17,AUTO,"$2,533.50",SV1,open,north,hit a deer on Hwy 9. police report on file
+CLM-374151,LR-9223501,11/27/2026,auto,597,SV3,OPEN,south,"vehicle stolen from driveway overnight. update: possible concussion, driver hit head on window"
+CLM-323178,LR-8906341,2026-09-25,auto,1628.70,SV1,open,south,le robaron el carro de la entrada. llegó la ambulancia por el conductor
+CLM-311067,LR-3217719,2026-11-30,home,"$1,222.15",SV1,open,north,basement flooded after heavy rain
+CLM-329992,LR-6708436,2026-11-29,home,35979,SV3,open,central,water damage from burst pipe in kitchen. homeowner injured during cleanup. photos attached
+CLM-366699,LR-1710096,2026-11-21,home,1284,SV1,open,north,wind tore off siding on north wall. no injuries reported
+CLM-371608,LR-2547434,2026-11-05,vehicle,1270.38,SV1,open,north,car towed after collision at an intersection
+CLM-328952,LR-1274608,10 Nov 2026,HOME,340.75,SV1,closed,central,"kitchen fire, smoke damage throughout first floor"
+CLM-333117,LR-8680693,11/26/2026,home,1565,sv1,open,central,"incendio en la cocina, daño por humo. esperando estimado de reparación"
+CLM-389677,LR-6048546,2026-09-22,home,"$2,186.85",SV1,open,south,"break-in, electronics stolen. waiting on repair estimate"
+CLM-355206 ,LR-8759465,2026-11-19,home,"$7,644.21",SV2,open,north,wind tore off siding on north wall. waiting on repair estimate
+CLM-389812,LR-2079292,2026-11-08,auto,19505,sv3,open,north,car towed after collision at an intersection. photos attached
+CLM-356047,LR-1379841,2026-11-03,auto,1768,SV1,open,north,hit a deer on Hwy 9. broken arm reported by passenger. police report on file
+CLM-388313,LR-6027413,2026-11-30,auto,$705.02,SV1,open,north,rear-ended at a stoplight on Main St. police report on file
+CLM-344157,LR-8476899,11/06/2026,home,"$1,249.69",SV1,OPEN,south,"robo en la casa, se llevaron la televisión. fotos adjuntas"
+CLM-340575,LR-7311824,2026-10-28,auto,1859,SV1,open,north,rear-ended at a stoplight on Main St
+CLM-358573,LR-5326718,2026-11-11,Home ,11546.36,SV2,open,south,granizo dañó el techo
+CLM-358383,LR-1086997,2026-11-07,auto,"$1,986.37",SV1,open,south,hit a deer on Hwy 9. police report on file
+CLM-365257,LR-9526068,2026-09-23,AUTO,1118,SV1,closed,central,sideswiped while merging onto the interstate
+CLM-359088,LR-2958285,11/20/2026,auto,"$2,554.22",SV1,Open,central,parking lot fender bender at the grocery store. no one was injured
+CLM-344526,LR-5625195,11/20/2026,home,3911,,open,south,water damage from burst pipe in kitchen
+CLM-369337,LR-1344413,2026-11-17,home,"$18,688.41",SV3,open,north,"break-in, electronics stolen. police report on file"
+CLM-339311,LR-3395629,09/18/2026,home,41596,sv3,OPEN,south,"kitchen fire, smoke damage throughout first floor"
+CLM-335583,LR-9021484,11/06/2026,auto,"$13,340.49",SV3,open,central,"hit a deer on Hwy 9. ambulance on scene, driver injured. adjuster to inspect Tuesday"
+CLM-303229,LR-3661473,2026-11-24,auto,8754.56,SV2,Open,south,choque por detrás en un semáforo
+CLM-315692,LR-6268329,2026-11-26,auto,"$6,385.77",SV2,closed,central,vehicle stolen from driveway overnight
+CLM-309419,LR-9959199,2026-11-30,home,11633,SV2,open,south,ceiling leak from upstairs bathroom. insured hurt back moving debris
+CLM-369441,LR-7041958,18 Nov 2026,Home ,1744,SV1,Closed,central,basement flooded after heavy rain. tow receipt submitted
+CLM-349533,LR-8617096,2026-11-05,auto,713.55,SV1,pending,south,golpe en el estacionamiento del supermercado. el conductor está lesionado. esperando estimado de reparación
+CLM-303535,LR-3177329,2026-10-29,auto,7440,SV2,open,south,le robaron el carro de la entrada. el cliente llamó para pedir actualización
+CLM-388350,LR-7643966,16 Nov 2026,auto,"$1,950.74",SV1,Open,north,parking lot fender bender at the grocery store. waiting on repair estimate
+CLM-375800,LR-7631787,14 Nov 2026,auto,"$10,141.95",SV3,open,south,windshield cracked by road debris. claimant has whiplash
+CLM-360328,LR-8199524,09/23/2026,Home ,"$7,506.97",SV3,open,south,hail damage to roof. update: homeowner injured during cleanup
+CLM-340320,LR-3868274,2026-11-17,home,,SV1,pending,north,granizo dañó el techo. esperando estimado de reparación
+CLM-310321,LR-3939698,11/16/2026,home,2961,sv1,PENDING,south,"break-in, electronics stolen. tow receipt submitted"
+CLM-358696,LR-1218801,11/20/2026,home,4314.61,SV2,open,south,"kitchen fire, smoke damage throughout first floor. customer called for an update"
+CLM-389917,LR-9381475,2026-11-21,Home ,$855.44,SV1,pending,north,tree fell on garage during storm
+clm-361870,LR-2250567,10/06/2026,auto,558,,open,south,el carro fue remolcado después del choque. esperando estimado de reparación. reenviado con fotos
+clm-331193,LR-6246211,09/30/2026,auto,10633,SV2,open,north,windshield cracked by road debris. resubmitted with photos
+CLM-301854,LR-9085467,2026-11-21,auto,444,SV1,pending,central,hail dents on hood and roof of car
+CLM-356420,LR-3206877,2026-10-11,home,7926,SV2,PENDING,south,"robo en la casa, se llevaron la televisión. fue al hospital después del incidente"
+CLM-365260,LR-6516544,2026-11-27,home,"$1,244.16",SV1,open,north,hail damage to roof. photos attached
+CLM-355406,LR-4104167,2026-11-03,auto,"$2,344.03",SV1,open,north,choque por detrás en un semáforo. reporte de policía adjunto
+CLM-328177,LR-3957114,2026-11-09,home,2990,SV1,open,south,tree fell on garage during storm. tow receipt submitted
+CLM-324387,LR-4006243,2026-10-07,auto,$385.68,SV1,Open,north,"backed into a pole, bumper damage"
+CLM-312049,LR-5809765,11/14/2026,auto,"$1,281.90",SV1,open,north,windshield cracked by road debris. police report on file
+CLM-346603,LR-5801211,2026-11-21,auto,"$5,698.90",SV2,Open,south,hail dents on hood and roof of car. adjuster to inspect Tuesday
+CLM-321767,LR-5788910,11/13/2026,auto,"$30,416.93",SV3,pending,south,parking lot fender bender at the grocery store. claimant has whiplash. photos attached
+CLM-386553,LR-6933114,2026-11-14,home,1317,SV1,open,south,granizo dañó el techo. nadie salió herido
+CLM-323888,LR-8188992,2026-10-23,home,12141.65,SV3,PENDING,central,granizo dañó el techo
+CLM-313301,LR-5568792,2026-11-25,home,1803,SV1,Closed,central,ceiling leak from upstairs bathroom. customer called for an update
+CLM-310890,LR-5378739,11/06/2026,home,52206,SV3,Pending,south,ceiling leak from upstairs bathroom. insured hurt back moving debris
+CLM-335114,LR-7239926,2026-11-19,home,10140,SV2,pending,central,ceiling leak from upstairs bathroom. waiting on repair estimate
+CLM-387558,LR-3608762,2026-11-22,auto,1462,,Open,south,el carro fue remolcado después del choque
+CLM-388070,LR-5121407,30 Sep 2026,auto,301,SV1,open,central,sideswiped while merging onto the interstate. nobody hurt. waiting on repair estimate
+CLM-373649,LR-1757147,2026-11-25,home,48667,SV3,open,north,basement flooded after heavy rain
+CLM-380808,LR-3880224,11/19/2026,home,13750,SV2,OPEN,north,ceiling leak from upstairs bathroom
+CLM-331234,LR-9060538,11/13/2026,home,2545,SV1,pending,south,"robo en la casa, se llevaron la televisión"
+CLM-356338,LR-9673154,2026-10-13,auto,"$1,041.65",SV1,open,south,el carro fue remolcado después del choque. esperando estimado de reparación
+CLM-328496,LR-1640469,10/03/2026,home,9827,SV2,open,south,"daño por agua, se rompió una tubería en la cocina. esperando estimado de reparación"
+CLM-303392,LR-2347080,11/10/2026,home,"$2,078.03",sv1,closed,south,"break-in, electronics stolen"
+CLM-315519,LR-3633000,27 Nov 2026,home,58643,sv3,open,central,"kitchen fire, smoke damage throughout first floor. no one was injured. tow receipt submitted"
+CLM-358013,LR-9659961,2026-11-25,home,9267,SV2,open,north,hail damage to roof. waiting on repair estimate
+CLM-370612,LR-8304069,2026-11-29,auto,"$6,132.69",SV2,open,south,hail dents on hood and roof of car. waiting on repair estimate
+CLM-359961,LR-4035079,2026-11-29,home,11317.91,SV2,open,south,hail damage to roof. nobody hurt. customer called for an update
+CLM-357756,LR-3109207,11/19/2026,vehicle,"$46,563.26",SV3,OPEN,central,vehicle stolen from driveway overnight. insured was hospitalized overnight. adjuster to inspect Tuesday
+CLM-303091,LR-9230764,17 Nov 2026,home,"$4,140.45",SV2,open,south,water damage from burst pipe in kitchen. nobody hurt. tow receipt submitted
+CLM-371202,LR-4201540,2026-11-18,auto,"$10,160.95",SV2,pending,south,parking lot fender bender at the grocery store. tow receipt submitted
+CLM-323087,LR-3022526,2026-11-06,auto,2903.34,SV1,Open,south,parking lot fender bender at the grocery store. tow receipt submitted
+CLM-356243,LR-6497370,11/14/2026,home,1718,SV1,open,north,water damage from burst pipe in kitchen
+CLM-335336,LR-3310769,11/11/2026,AUTO,344,SV1,open,south,golpe en el estacionamiento del supermercado. la pasajera salió herida. el reclamante contrató un abogado. esperando estimado de reparación
+CLM-363640,LR-4095713,2026-10-28,auto,1629,SV1,pending,south,windshield cracked by road debris
+CLM-386020,LR-2270902,2026-11-18,auto,8116,SV2,closed,central,car towed after collision at an intersection. no injuries reported. waiting on repair estimate
+CLM-367580,LR-6438038,11/23/2026,auto,2491.46,SV1,open,north,vehicle stolen from driveway overnight. waiting on repair estimate
+CLM-389047,LR-5408277,2026-11-09,auto,4811,SV2,open,south,parking lot fender bender at the grocery store. no one was injured
+CLM-331533,LR-9357255,11/17/2026,home,9829.08,SV2,open,north,ceiling leak from upstairs bathroom. nobody hurt. photos attached
+CLM-343518,LR-7141076,2026-11-21,HOME,583,SV1,open,central,"kitchen fire, smoke damage throughout first floor. homeowner injured during cleanup. tow receipt submitted"
+CLM-375197,LR-1816302,09/19/2026,home,11760.97,sv2,closed,north,wind tore off siding on north wall
+CLM-326721,LR-6917712,11/15/2026,vehicle,13011,SV2,Pending,central,"backed into a pole, bumper damage"
+CLM-311914,LR-3928211,2026-10-03,home,2683,SV1,pending,south,inundación en el sótano después de la lluvia
+CLM-327214,LR-3242158,11/24/2026,home,2324.57,SV1,open,south,ceiling leak from upstairs bathroom. waiting on repair estimate
+CLM-309709,LR-1763839,10/14/2026,AUTO,7327,SV2,pending,south,hit a deer on Hwy 9
+CLM-313276,LR-8925348,2026-11-14,home,1928,SV1,OPEN,north,basement flooded after heavy rain. nobody hurt. customer called for an update
+CLM-339430 ,LR-5938069,2026-11-18,home,"$6,944.41",SV2,Pending,south,"break-in, electronics stolen. tow receipt submitted"
+CLM-301191,LR-7900254,09/22/2026,auto,1065,SV1,open,north,sideswiped while merging onto the interstate. police report on file
+CLM-357438 ,LR-7774220,6 Oct 2026,auto,9543,SV2,OPEN,central,parking lot fender bender at the grocery store
+CLM-356100,LR-9995510,2026-09-22,auto,981,SV1,open,north,rear-ended at a stoplight on Main St. adjuster to inspect Tuesday
+clm-349496,LR-9304256,2026-11-28,home,5256,sv2,pending,central,basement flooded after heavy rain. resubmitted with photos
+CLM-348471,LR-7031779,2026-11-05,home,6425,sv2,open,south,ceiling leak from upstairs bathroom. insured slipped on wet floor and hurt back
+CLM-326251,LR-4003750,2026-09-19,home,2059.52,SV1,OPEN,south,el viento arrancó parte del techo. fotos adjuntas
+CLM-352836,LR-2081501,2026-11-19,auto,"$2,446.01",SV1,closed,central,car towed after collision at an intersection
+CLM-346628,LR-4708688,2026-10-27,vehicle,2359,SV1,open,central,"backed into a pole, bumper damage"
+CLM-375633,LR-4291500,2026-11-09,home,"$2,222.51",sv1,open,south,tree fell on garage during storm. customer called for an update
+CLM-331193,LR-6246211,2026-09-25,auto,"$10,632.83",SV2,Open,north,windshield cracked by road debris
+CLM-352160,LR-1682205,11/18/2026,home,12690,SV2,Pending,central,wind tore off siding on north wall
+CLM-302345 ,LR-6318428,11/17/2026,AUTO,"$1,759.46",SV3,open,central,"hail dents on hood and roof of car. update: possible concussion, driver hit head on window"
+CLM-388629,LR-8366120,2026-10-14,auto,5999,SV2,PENDING,central,sideswiped while merging onto the interstate. waiting on repair estimate
+CLM-300530,LR-9020244,2026-11-03,HOME,43427.81,SV3,open,south,wind tore off siding on north wall. homeowner injured during cleanup
+CLM-347879,LR-8420363,15 Nov 2026,auto,"$1,865.31",SV1,open,south,vehicle stolen from driveway overnight
+CLM-307389,LR-4403504,2026-11-10,home,34933,sv3,PENDING,south,wind tore off siding on north wall. insured slipped on wet floor and hurt back. waiting on repair estimate
+CLM-360328 ,LR-8199524,09/20/2026,Home ,11135,SV2,open,south,hail damage to roof
+CLM-364960,LR-8277487,2026-10-29,home,"$1,800.91",SV1,pending,south,"kitchen fire, smoke damage throughout first floor. lawyer for the other driver called twice"
+CLM-371299,LR-3277110,2026-11-18,auto,2922,SV1,open,north,hail dents on hood and roof of car. adjuster to inspect Tuesday
+CLM-376849,LR-9816253,2026-10-26,auto,1968,SV1,PENDING,central,"hail dents on hood and roof of car. ambulance on scene, driver injured. adjuster to inspect Tuesday"
+CLM-342050,LR-9132105,2026-11-05,home,"$1,464.46",SV1,open,central,basement flooded after heavy rain. waiting on repair estimate
+CLM-346126,LR-2169932,,home,"$28,147.17",SV3,PENDING,central,tree fell on garage during storm. homeowner injured during cleanup
+CLM-340692,LR-6021448,2026-10-15,auto,"$3,149.23",SV2,pending,north,hit a deer on Hwy 9. tow receipt submitted
+CLM-328899,LR-5747687,10/11/2026,auto,19020,SV3,closed,central,rear-ended at a stoplight on Main St
+CLM-346154,LR-8818675,2026-11-05,home,3065,SV2,open,south,water damage from burst pipe in kitchen. tow receipt submitted
+CLM-321895,LR-8460498,2026-11-16,Home ,"$7,725.99",SV2,open,north,inundación en el sótano después de la lluvia. nadie salió herido
+CLM-313304,LR-5251425,11/04/2026,home,"$1,273.02",SV1,closed,south,inundación en el sótano después de la lluvia
+CLM-303329,LR-4464623,10/25/2026,home,"$12,833.07",SV2,pending,south,"incendio en la cocina, daño por humo. la dueña salió herida"
+CLM-351152,LR-5690565,11/29/2026,AUTO,8773,SV2,closed,south,hail dents on hood and roof of car
+CLM-372756,LR-6571649,11/15/2026,home,"$2,928.66",sv1,open,north,wind tore off siding on north wall
+CLM-369034,LR-7931775,2026-11-05,auto,4846,SV2,PENDING,south,choque al cambiar de carril. esperando estimado de reparación
+CLM-328333,LR-4680244,10/24/2026,Home ,675.98,SV1,pending,central,water damage from burst pipe in kitchen
+CLM-301310,LR-4690268,2026-09-26,auto,549.03,sv1,Open,north,windshield cracked by road debris
+CLM-338880,LR-5179363,2026-11-17,auto,"$24,385.84",SV3,closed,north,"backed into a pole, bumper damage. no one was injured"
+CLM-364706,LR-6452528,10/22/2026,AUTO,$650.27,SV1,open,south,vehicle stolen from driveway overnight
+CLM-316616,LR-8686390,11/11/2026,auto,3777,SV2,open,north,"backed into a pole, bumper damage"
+CLM-321067,LR-3115397,2026-11-17,home,1326.42,SV1,Open,central,tree fell on garage during storm
+CLM-355505,LR-2706236,2026-11-30,auto,"$2,081.52",SV1,pending,north,parking lot fender bender at the grocery store. adjuster to inspect Tuesday
+CLM-300623,LR-2864155,2026-10-03,auto,2599.11,SV1,Closed,north,hit a deer on Hwy 9
+CLM-325110,LR-9498996,28 Sep 2026,home,,sv2,pending,south,water damage from burst pipe in kitchen. customer called for an update
+CLM-375824,LR-1993834,2026-09-29,auto,11958,SV2,closed,north,windshield cracked by road debris. adjuster to inspect Tuesday
+CLM-352458,LR-1510738,11/29/2026,AUTO,811,SV1,open,south,rear-ended at a stoplight on Main St
+CLM-350165,LR-4144823,2026-10-03,auto,977,SV1,Open,north,windshield cracked by road debris
+CLM-332330,LR-2104859,2026-11-26,home,45143,SV3,pending,central,"kitchen fire, smoke damage throughout first floor. no one was injured"
+CLM-373368,LR-9105691,2026-11-03,auto,877,SV1,open,central,hail dents on hood and roof of car. customer called for an update
+CLM-321988,LR-1759590,2026-11-07,home,5657,SV2,OPEN,south,"kitchen fire, smoke damage throughout first floor. no injuries reported. adjuster to inspect Tuesday"
+CLM-341229,LR-2802326,21 Nov 2026,auto,"$1,578.61",SV1,open,south,parabrisas roto por una piedra en la carretera
+CLM-320021,LR-2057104,2026-10-16,home,857.78,SV1,open,south,el viento arrancó parte del techo. nadie salió herido. fotos adjuntas
+CLM-348365,LR-7131040,29 Nov 2026,auto,,SV2,CLOSED,south,choque al cambiar de carril
+CLM-337824,LR-1411566,2026-11-24,auto,2185,SV1,open,south,rear-ended at a stoplight on Main St. broken arm reported by passenger. tow receipt submitted
+CLM-328473,LR-1732365,10/21/2026,home,1278,SV1,OPEN,south,hail damage to roof. insured slipped on wet floor and hurt back. lawyer for the other driver called twice
+CLM-314597,LR-5246621,2026-09-17,home,14942,SV2,open,south,"break-in, electronics stolen. insured hurt back moving debris. claimant has retained an attorney. police report on file. resubmitted with photos"
+CLM-360712,LR-2126844,11/27/2026,home,$409.69,SV1,open,central,water damage from burst pipe in kitchen. photos attached. resubmitted with photos
+CLM-385042,LR-3489918,2026-11-06,home,980,SV1,Open,south,"kitchen fire, smoke damage throughout first floor. tow receipt submitted"
+CLM-318131,LR-3877487,2026-10-04,Home ,1002,SV1,closed,south,"kitchen fire, smoke damage throughout first floor. no injuries reported"
+CLM-302345,LR-6318428,2026-11-16,auto,$442.51,SV1,closed,central,hail dents on hood and roof of car
+CLM-361077,LR-7061133,2026-11-03,auto,2706.74,SV1,pending,north,hail dents on hood and roof of car. nobody hurt. police report on file
+CLM-349496,LR-9304256,2026-11-23,home,"$5,256.28",SV2,pending,central,basement flooded after heavy rain
+CLM-304892,LR-8915666,2026-11-27,home,5463,SV2,Pending,south,"kitchen fire, smoke damage throughout first floor. police report on file"
+CLM-333632,LR-9605603,11/14/2026,home,2692,SV1,open,north,tree fell on garage during storm. adjuster to inspect Tuesday
+CLM-362446,LR-5808559,2026-10-21,auto,"$23,812.32",SV3,open,south,windshield cracked by road debris. tow receipt submitted
+CLM-318344,LR-1961316,2026-11-06,AUTO,1997,SV1,open,central,vehicle stolen from driveway overnight. nobody hurt
+CLM-367573,LR-5319878,11/26/2026,home,5040,SV2,Open,south,ceiling leak from upstairs bathroom
+CLM-348913,LR-6364949,2026-09-21,home,2839,SV1,pending,south,el viento arrancó parte del techo. reporte de policía adjunto
+CLM-336915,LR-5685028,2026-11-20,auto,1397,SV1,PENDING,north,parking lot fender bender at the grocery store
+CLM-354485,LR-2881065,2026-11-03,home,1962,SV1,open,south,tree fell on garage during storm. adjuster to inspect Tuesday
+CLM-361870,LR-2250567,10/05/2026,AUTO,558,,open,south,el carro fue remolcado después del choque. esperando estimado de reparación
+CLM-353519,LR-2264456,11/05/2026,home,1358,SV1,pending,north,"kitchen fire, smoke damage throughout first floor. tow receipt submitted"
+CLM-318576,LR-4108261,2026-10-01,auto,913,SV1,open,central,windshield cracked by road debris. customer called for an update
+CLM-307389 ,LR-4403504,11/12/2026,home,34932.59,SV3,pending,south,wind tore off siding on north wall. insured slipped on wet floor and hurt back. waiting on repair estimate. resubmitted with photos
+CLM-367894,LR-9600953,2026-10-02,auto,540,SV1,open,north,vehicle stolen from driveway overnight. lawyer for the other driver called twice
+CLM-387602,LR-7764730,2026-11-28,auto,2226,SV1,pending,central,"backed into a pole, bumper damage"
+CLM-324356,LR-8797653,2026-11-06,auto,28014.28,SV3,closed,central,vehicle stolen from driveway overnight. passenger taken to ER. customer called for an update
+CLM-360103,LR-4342775,2026-11-16,auto,"$8,548.63",SV2,open,north,rear-ended at a stoplight on Main St. tow receipt submitted
+CLM-345136,LR-2477260,11/04/2026,auto,"$12,953.41",SV2,open,north,car towed after collision at an intersection
+CLM-303009,LR-9016431,2026-09-30,auto,13875,SV2,open,central,hail dents on hood and roof of car. police report on file
+CLM-380120,LR-2613347,10/22/2026,AUTO,2385.98,SV1,open,north,hail dents on hood and roof of car. tow receipt submitted
+CLM-332119,LR-2911444,2026-09-22,home,7085,SV2,closed,north,water damage from burst pipe in kitchen
+CLM-345942,LR-6071644,13 Oct 2026,auto,7337.51,SV2,Closed,south,golpe en el estacionamiento del supermercado
+CLM-313712,LR-8865343,2026-11-14,home,"$2,201.32",sv1,open,south,hail damage to roof. insured says their lawyer will be in touch
+CLM-307923,LR-4092442,5 Oct 2026,auto,3050,SV2,Open,north,"hail dents on hood and roof of car. possible concussion, driver hit head on window. adjuster to inspect Tuesday"
+CLM-373163,LR-8803217,30 Nov 2026,auto,5405.02,SV2,pending,south,golpe en el estacionamiento del supermercado
+CLM-339430,LR-5938069,2026-11-24,home,2171,SV3,Pending,south,"break-in, electronics stolen. tow receipt submitted. update: insured slipped on wet floor and hurt back"
+CLM-340239,LR-5711329,2026-10-08,auto,3628,SV2,closed,north,sideswiped while merging onto the interstate
+CLM-342072 ,LR-7751106,2026-11-10,home,14868,SV3,OPEN,north,"kitchen fire, smoke damage throughout first floor. tow receipt submitted. update: homeowner injured during cleanup"
+CLM-344717,LR-8282249,11/27/2026,auto,"$3,616.26",SV2,OPEN,south,parking lot fender bender at the grocery store
+CLM-306493,LR-3296268,,auto,"$7,499.14",SV2,open,north,sideswiped while merging onto the interstate. waiting on repair estimate
+CLM-322363,LR-1358611,7 Nov 2026,AUTO,53037,sv3,open,south,golpe en el estacionamiento del supermercado. llegó la ambulancia por el conductor
+clm-351808,LR-5782598,2026-11-19,auto,34893,SV3,open,south,golpe en el estacionamiento del supermercado. la pasajera salió herida. reporte de policía adjunto
+CLM-340244,LR-6168409,11/02/2026,auto,9968,SV2,closed,south,parking lot fender bender at the grocery store. lawyer for the other driver called twice. adjuster to inspect Tuesday
+CLM-372781,LR-1524166,11/14/2026,auto,12858,SV2,closed,south,"backed into a pole, bumper damage. adjuster to inspect Tuesday"
+CLM-358558,LR-9777998,2026-11-21,auto,2441,SV1,open,central,car towed after collision at an intersection. tow receipt submitted
+CLM-313642,LR-8513471,11/28/2026,auto,13936,SV2,pending,north,rear-ended at a stoplight on Main St
+CLM-329662,LR-9264342,2026-10-24,home,7397,,closed,central,"daño por agua, se rompió una tubería en la cocina"
+CLM-322534,LR-2009477,27 Nov 2026,auto,10147,SV2,closed,north,rear-ended at a stoplight on Main St. customer called for an update
+CLM-317269,LR-9147283,2026-11-02,home,7906,SV2,open,south,"kitchen fire, smoke damage throughout first floor"
+CLM-335745,LR-5097409,2026-10-11,auto,9712,SV2,Pending,south,le robaron el carro de la entrada
+CLM-300711,LR-6550104,18 Sep 2026,home,18000,SV3,OPEN,south,ceiling leak from upstairs bathroom
+CLM-382473,LR-3387139,2026-11-15,home,"$10,881.35",SV2,open,north,wind tore off siding on north wall
+CLM-357494,LR-6297057,2026-11-16,home,1614.46,SV1,pending,south,"daño por agua, se rompió una tubería en la cocina"
+CLM-332842,LR-6491516,2026-11-04,auto,11744,SV2,OPEN,central,parking lot fender bender at the grocery store. nobody hurt. photos attached
+CLM-378816,LR-4001902,2026-11-07,HOME,4869,SV2,Open,north,tree fell on garage during storm. waiting on repair estimate
+CLM-319014,LR-6102458,2026-11-13,home,2725,SV1,closed,central,"robo en la casa, se llevaron la televisión. esperando estimado de reparación"
+CLM-387225,LR-8165211,2026-11-08,auto,2374,SV1,open,central,hit a deer on Hwy 9
+CLM-351711,LR-7893682,2026-09-28,auto,13435,SV2,open,south,parking lot fender bender at the grocery store. photos attached
+CLM-314130,LR-4735501,2026-11-16,auto,1588.86,SV1,open,north,windshield cracked by road debris. adjuster to inspect Tuesday
+CLM-302982,LR-4250095,11/30/2026,auto,"$2,324.39",SV1,Open,north,hit a deer on Hwy 9
+CLM-361383,LR-7547758,2026-10-25,HOME,2205,,PENDING,north,"kitchen fire, smoke damage throughout first floor. tow receipt submitted"
+CLM-329030,LR-4624014,2026-10-26,auto,1700,SV1,CLOSED,central,sideswiped while merging onto the interstate
+CLM-370051,LR-5779465,2026-11-12,home,"$2,962.86",sv1,closed,south,wind tore off siding on north wall. nobody hurt. tow receipt submitted
+CLM-329262,LR-4498381,09/17/2026,home,34014.52,SV3,open,north,basement flooded after heavy rain. adjuster to inspect Tuesday
+CLM-347836,LR-7729213,2026-09-19,auto,1209,SV1,open,north,windshield cracked by road debris. police report on file
+CLM-388344,LR-4069189,11/02/2026,home,6689,SV2,pending,north,"robo en la casa, se llevaron la televisión. no hubo lesionados. reporte de policía adjunto"
+CLM-308000,LR-3911544,2026-11-24,home,,SV2,open,south,"incendio en la cocina, daño por humo. nadie salió herido"
+CLM-322050,LR-9884794,28 Nov 2026,home,30877,SV3,Open,south,"break-in, electronics stolen"
+clm-387592,LR-9261288,10/22/2026,auto,$873.81,SV1,open,south,hail dents on hood and roof of car. no one was injured. photos attached
+CLM-324081,LR-3291618,10/02/2026,auto,1815,SV1,OPEN,central,"backed into a pole, bumper damage. police report on file"
+CLM-364703,LR-6756161,10/22/2026,AUTO,2108,SV1,Open,central,"backed into a pole, bumper damage. customer called for an update"
+CLM-325058,LR-3761308,2026-10-15,home,11212,SV2,Pending,central,"break-in, electronics stolen. insured hurt back moving debris. adjuster to inspect Tuesday"
+CLM-378249,LR-9396576,2026-11-20,AUTO,10515,SV2,PENDING,north,hit a deer on Hwy 9. tow receipt submitted
+CLM-324623 ,LR-7063929,11/30/2026,home,3349.99,SV2,open,central,ceiling leak from upstairs bathroom
+CLM-352904,LR-6469058,2026-11-28,auto,1542,SV1,Open,south,parking lot fender bender at the grocery store
+CLM-384588,LR-6232257,2026-11-08,Home ,57667,sv3,Open,north,"break-in, electronics stolen. insured hurt back moving debris. photos attached"
+CLM-368718,LR-9060832,10 Nov 2026,vehicle,1649,SV1,PENDING,north,"backed into a pole, bumper damage"
+CLM-336193,LR-9734281,11/26/2026,AUTO,1972,SV1,OPEN,south,sideswiped while merging onto the interstate. waiting on repair estimate
+CLM-360180,LR-7233483,10/25/2026,auto,4188,SV2,CLOSED,north,parking lot fender bender at the grocery store. nobody hurt
+CLM-303729,LR-5373404,2026-09-22,auto,$381.45,SV1,Pending,north,hail dents on hood and roof of car. adjuster to inspect Tuesday
+CLM-386313,LR-8003593,11/11/2026,home,"$12,791.41",SV2,open,south,water damage from burst pipe in kitchen. police report on file
+CLM-313205,LR-6894744,2 Nov 2026,home,,SV1,closed,south,ceiling leak from upstairs bathroom. insured slipped on wet floor and hurt back
+CLM-368850,LR-5464905,10/19/2026,auto,729,SV1,Open,south,car towed after collision at an intersection. no injuries reported. adjuster to inspect Tuesday

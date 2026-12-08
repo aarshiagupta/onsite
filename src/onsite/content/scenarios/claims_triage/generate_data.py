@@ -1,0 +1,415 @@
+"""Generate the messy claims exports for the claims-triage scenario.
+
+Seeded and standard-library only, so the output is byte-for-byte reproducible:
+
+    python generate_data.py                 # writes next to this file
+    python generate_data.py --out-root DIR  # writes the same tree under DIR
+
+Writes:
+    workspace/data/claims.csv        ~1,500 rows: the customer's export
+    acceptance/claims_holdout.csv    ~400 rows: "tomorrow's" export, same quirks
+    acceptance/ground_truth.csv      one row per real claim in both files
+
+The mess is planted on purpose (see SPEC section 10.1): duplicate resubmissions
+with inconsistently formatted IDs, three date formats, sloppy categoricals,
+dollar strings, closed claims, Spanish notes, injuries that only show up in
+the notes, and the occasional attorney.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import random
+from dataclasses import dataclass, replace
+from datetime import date, timedelta
+from pathlib import Path
+
+SCENARIO_DATE = date(2026, 12, 1)
+HERE = Path(__file__).resolve().parent
+
+MAIN = dict(name="main", seed=42, n_claims=1442, id_lo=100_000)
+HOLDOUT = dict(name="holdout", seed=4242, n_claims=385, id_lo=300_000)
+
+COLUMNS = [
+    "claim_id", "policy_no", "date_filed", "claim_type", "est_amount",
+    "adj_cd", "status", "region", "notes",
+]
+GT_COLUMNS = [
+    "dataset", "claim_id", "is_open", "has_injury", "injury_in_spanish_only",
+    "is_attorney", "adj_cd", "filed_date_normalized", "days_open",
+    "is_duplicate", "dup_upgraded", "canonical_row",
+]
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+          "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+# --------------------------------------------------------------------------- phrases
+
+INCIDENTS = {
+    ("en", "auto"): [
+        "rear-ended at a stoplight on Main St",
+        "hit a deer on Hwy 9",
+        "parking lot fender bender at the grocery store",
+        "windshield cracked by road debris",
+        "vehicle stolen from driveway overnight",
+        "sideswiped while merging onto the interstate",
+        "car towed after collision at an intersection",
+        "backed into a pole, bumper damage",
+        "hail dents on hood and roof of car",
+    ],
+    ("en", "home"): [
+        "water damage from burst pipe in kitchen",
+        "hail damage to roof",
+        "tree fell on garage during storm",
+        "basement flooded after heavy rain",
+        "kitchen fire, smoke damage throughout first floor",
+        "break-in, electronics stolen",
+        "wind tore off siding on north wall",
+        "ceiling leak from upstairs bathroom",
+    ],
+    ("es", "auto"): [
+        "choque por detrás en un semáforo",
+        "le robaron el carro de la entrada",
+        "golpe en el estacionamiento del supermercado",
+        "parabrisas roto por una piedra en la carretera",
+        "choque al cambiar de carril",
+        "el carro fue remolcado después del choque",
+    ],
+    ("es", "home"): [
+        "daño por agua, se rompió una tubería en la cocina",
+        "granizo dañó el techo",
+        "inundación en el sótano después de la lluvia",
+        "incendio en la cocina, daño por humo",
+        "robo en la casa, se llevaron la televisión",
+        "el viento arrancó parte del techo",
+    ],
+}
+
+INJURIES = {
+    ("en", "auto"): [
+        "driver complained of neck pain",
+        "passenger taken to ER",
+        "claimant has whiplash",
+        "insured was hospitalized overnight",
+        "ambulance on scene, driver injured",
+        "broken arm reported by passenger",
+        "possible concussion, driver hit head on window",
+    ],
+    ("en", "home"): [
+        "insured slipped on wet floor and hurt back",
+        "homeowner injured during cleanup",
+        "insured hurt back moving debris",
+        "taken to ER after the incident",
+    ],
+    ("es", "auto"): [
+        "el conductor está lesionado",
+        "la pasajera fue al hospital",
+        "dolor de cuello después del choque",
+        "la pasajera salió herida",
+        "llegó la ambulancia por el conductor",
+        "el conductor tiene el brazo roto",
+    ],
+    ("es", "home"): [
+        "se lastimó la espalda al resbalar",
+        "fue al hospital después del incidente",
+        "la dueña salió herida",
+    ],
+}
+
+# Look like injuries to a naive keyword search, but aren't.
+NOT_INJURED = {
+    "en": ["no injuries reported", "nobody hurt", "no one was injured"],
+    "es": ["no hubo lesionados", "nadie salió herido"],
+}
+
+ATTORNEY = {
+    "en": [
+        "claimant has retained an attorney",
+        "lawyer for the other driver called twice",
+        "received letter from claimant's attorney",
+        "insured says their lawyer will be in touch",
+    ],
+    "es": [
+        "su abogado llamó a la oficina",
+        "el reclamante contrató un abogado",
+    ],
+}
+
+EXTRAS = {
+    "en": [
+        "photos attached", "waiting on repair estimate", "adjuster to inspect Tuesday",
+        "customer called for an update", "tow receipt submitted", "police report on file",
+    ],
+    "es": [
+        "fotos adjuntas", "esperando estimado de reparación",
+        "el cliente llamó para pedir actualización", "reporte de policía adjunto",
+    ],
+}
+
+RESUBMITTED = {"en": "resubmitted with photos", "es": "reenviado con fotos"}
+UPDATE = {"en": "update: ", "es": "actualización: "}
+
+# --------------------------------------------------------------------------- model
+
+
+@dataclass(frozen=True)
+class Claim:
+    num: int
+    policy_no: str
+    claim_type: str        # auto | home
+    region: str            # north | central | south
+    lang: str              # en | es
+    status: str            # open | pending | closed
+    days_open: int | None  # None = blank date in the export
+    adj_cd: str            # SV1 | SV2 | SV3 | "" (blank)
+    has_injury: bool
+    is_attorney: bool
+    amount: float
+    notes: str
+
+    @property
+    def canonical_id(self) -> str:
+        return f"CLM-{self.num}"
+
+    @property
+    def filed(self) -> date | None:
+        return None if self.days_open is None else SCENARIO_DATE - timedelta(days=self.days_open)
+
+
+def _notes(rng: random.Random, lang: str, ctype: str, injury: bool, attorney: bool) -> str:
+    parts = [rng.choice(INCIDENTS[lang, ctype])]
+    if injury:
+        parts.append(rng.choice(INJURIES[lang, ctype]))
+    elif rng.random() < 0.15:
+        parts.append(rng.choice(NOT_INJURED[lang]))
+    if attorney:
+        parts.append(rng.choice(ATTORNEY[lang]))
+    if rng.random() < 0.5:
+        parts.append(rng.choice(EXTRAS[lang]))
+    return ". ".join(parts)
+
+
+def _amount(rng: random.Random, adj: str, injury: bool) -> float:
+    lo, hi = {"SV1": (300, 3_000), "SV2": (3_000, 15_000), "SV3": (8_000, 60_000)}.get(
+        adj, (8_000, 40_000) if injury else (500, 8_000)
+    )
+    return round(rng.uniform(lo, hi), 2)
+
+
+def _make_claim(rng: random.Random, num: int) -> Claim:
+    ctype = "auto" if rng.random() < 0.55 else "home"
+    region = rng.choices(["north", "central", "south"], [0.30, 0.30, 0.40])[0]
+    lang = "es" if rng.random() < {"north": 0.03, "central": 0.10, "south": 0.40}[region] else "en"
+    status = rng.choices(["open", "pending", "closed"], [0.65, 0.20, 0.15])[0]
+    # Never 30 or 31 days, so "open more than 30 days" has no off-by-one ambiguity.
+    days = rng.randint(1, 29) if rng.random() < 0.70 else rng.randint(32, 75)
+    if rng.random() < 0.01:
+        days = None
+
+    injury = rng.random() < 0.22
+    if injury:
+        adj = "SV3" if rng.random() < 0.60 else rng.choice(["SV1", "SV2"])
+    else:
+        adj = "SV1" if rng.random() < 0.55 else "SV2"
+    # SV3 already says "injury"; the note may or may not repeat it.
+    injury_in_notes = injury and (adj != "SV3" or rng.random() < 0.5)
+    if rng.random() < 0.03:
+        if adj == "SV3":
+            injury_in_notes = True  # with the code blank, the note is the only signal
+        adj = ""
+
+    attorney = rng.random() < 0.03
+    return Claim(
+        num=num,
+        policy_no=f"LR-{rng.randint(1_000_000, 9_999_999)}",
+        claim_type=ctype,
+        region=region,
+        lang=lang,
+        status=status,
+        days_open=days,
+        adj_cd=adj,
+        has_injury=injury,
+        is_attorney=attorney,
+        amount=_amount(rng, adj, injury),
+        notes=_notes(rng, lang, ctype, injury_in_notes, attorney),
+    )
+
+
+def _older_version(rng: random.Random, c: Claim, upgraded: bool) -> tuple[Claim, Claim]:
+    """Return (older, newer) versions of a resubmitted claim. newer is canonical."""
+    assert c.days_open is not None
+    # Keep both versions on the same side of the 30-day line.
+    max_gap = 6 if c.days_open >= 32 else min(6, 29 - c.days_open)
+    gap = rng.randint(1, max_gap)
+    if upgraded:
+        # First filing looked minor; the resubmission reports an injury.
+        old_adj = rng.choice(["SV1", "SV2"])
+        old_notes = _notes(rng, c.lang, c.claim_type, injury=False, attorney=c.is_attorney)
+        older = replace(c, days_open=c.days_open + gap, adj_cd=old_adj, has_injury=False,
+                        amount=_amount(rng, old_adj, False), notes=old_notes)
+        newer = replace(c, adj_cd="SV3", has_injury=True,
+                        status="open" if c.status == "closed" else c.status,
+                        notes=old_notes + ". " + UPDATE[c.lang]
+                        + rng.choice(INJURIES[c.lang, c.claim_type]))
+    else:
+        older = replace(c, days_open=c.days_open + gap)
+        newer = replace(c, notes=c.notes + ". " + RESUBMITTED[c.lang])
+    return older, newer
+
+
+# --------------------------------------------------------------------------- rendering
+
+
+def _fmt_id(rng: random.Random, c: Claim, style: str | None = None) -> str:
+    style = style or rng.choices(["clean", "lower", "space"], [0.94, 0.03, 0.03])[0]
+    return {"clean": c.canonical_id, "lower": c.canonical_id.lower(),
+            "space": c.canonical_id + " "}[style]
+
+
+def _fmt_date(rng: random.Random, d: date | None) -> str:
+    if d is None:
+        return ""
+    r = rng.random()
+    if r < 0.60:
+        return d.isoformat()
+    if r < 0.85:
+        return f"{d.month:02d}/{d.day:02d}/{d.year}"
+    return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
+
+
+def _fmt_type(rng: random.Random, t: str) -> str:
+    r = rng.random()
+    if t == "auto":
+        return "AUTO" if r < 0.10 else "vehicle" if r < 0.15 else "auto"
+    return "Home " if r < 0.10 else "HOME" if r < 0.13 else "home"
+
+
+def _fmt_amount(rng: random.Random, amount: float) -> str:
+    r = rng.random()
+    if r < 0.04:
+        return ""
+    if r < 0.05:
+        return f"-{int(amount) % 900 + 100}"  # data-entry error
+    if r < 0.35:
+        return f"${amount:,.2f}"
+    if r < 0.85:
+        return str(int(round(amount)))
+    return f"{amount:.2f}"
+
+
+def _fmt_case(rng: random.Random, s: str, p_upper: float, p_title: float) -> str:
+    r = rng.random()
+    return s.upper() if r < p_upper else s.title() if r < p_upper + p_title else s
+
+
+def _render(rng: random.Random, c: Claim, id_style: str | None = None) -> dict[str, str]:
+    policy = c.policy_no.lower() if rng.random() < 0.01 else c.policy_no
+    return {
+        "claim_id": _fmt_id(rng, c, id_style),
+        "policy_no": policy,
+        "date_filed": _fmt_date(rng, c.filed),
+        "claim_type": _fmt_type(rng, c.claim_type),
+        "est_amount": _fmt_amount(rng, c.amount),
+        "adj_cd": c.adj_cd.lower() if rng.random() < 0.10 else c.adj_cd,
+        "status": _fmt_case(rng, c.status, 0.15, 0.15),
+        "region": c.region,
+        "notes": c.notes,
+    }
+
+
+# --------------------------------------------------------------------------- dataset
+
+
+def make_dataset(name: str, seed: int, n_claims: int, id_lo: int):
+    """Return (export_rows, ground_truth_rows) for one export."""
+    rng = random.Random(seed)
+    nums = rng.sample(range(id_lo, id_lo + 90_000), n_claims)
+    claims = [_make_claim(rng, n) for n in nums]
+
+    # ~4% of rows are resubmissions of another claim.
+    eligible = [i for i, c in enumerate(claims)
+                if c.days_open is not None and (c.days_open <= 23 or c.days_open >= 32)]
+    n_dups = round(n_claims * 0.04)
+    dup_idx = set(rng.sample(eligible, n_dups))
+
+    # entries: (claim, is_canonical, id_style)
+    entries: list[tuple[Claim, bool, str | None]] = []
+    upgraded: set[int] = set()
+    for i, c in enumerate(claims):
+        if i not in dup_idx:
+            entries.append((c, True, None))
+            continue
+        is_up = rng.random() < 0.5
+        older, newer = _older_version(rng, c, is_up)
+        claims[i] = newer
+        if is_up:
+            upgraded.add(newer.num)
+        # Make the two versions' IDs differ in formatting, so a naive
+        # drop_duplicates on the raw string misses them.
+        odd = rng.choice(["lower", "space"])
+        styles = ("clean", odd) if rng.random() < 0.5 else (odd, "clean")
+        entries.append((older, False, styles[0]))
+        entries.append((newer, True, styles[1]))
+
+    rng.shuffle(entries)
+    rows: list[dict[str, str]] = []
+    canonical_row: dict[int, int] = {}
+    for c, is_canonical, style in entries:
+        if is_canonical:
+            canonical_row[c.num] = len(rows)
+        rows.append(_render(rng, c, style))
+
+    dup_nums = {claims[i].num for i in dup_idx}
+    truth = []
+    for c in sorted(claims, key=lambda c: c.num):
+        truth.append({
+            "dataset": name,
+            "claim_id": c.canonical_id,
+            "is_open": c.status != "closed",
+            "has_injury": c.has_injury,
+            "injury_in_spanish_only": c.has_injury and c.adj_cd != "SV3" and c.lang == "es",
+            "is_attorney": c.is_attorney,
+            "adj_cd": c.adj_cd,
+            "filed_date_normalized": c.filed.isoformat() if c.filed else "",
+            "days_open": "" if c.days_open is None else c.days_open,
+            "is_duplicate": c.num in dup_nums,
+            "dup_upgraded": c.num in upgraded,
+            "canonical_row": canonical_row[c.num],
+        })
+    return rows, truth
+
+
+def _write_csv(path: Path, columns: list[str], rows: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=columns, lineterminator="\n")
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: (str(v).lower() if isinstance(v, bool) else v) for k, v in r.items()})
+
+
+def generate(out_root: Path = HERE) -> list[Path]:
+    main_rows, main_truth = make_dataset(**MAIN)
+    hold_rows, hold_truth = make_dataset(**HOLDOUT)
+    paths = [
+        out_root / "workspace" / "data" / "claims.csv",
+        out_root / "acceptance" / "claims_holdout.csv",
+        out_root / "acceptance" / "ground_truth.csv",
+    ]
+    _write_csv(paths[0], COLUMNS, main_rows)
+    _write_csv(paths[1], COLUMNS, hold_rows)
+    _write_csv(paths[2], GT_COLUMNS, main_truth + hold_truth)
+    return paths
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--out-root", type=Path, default=HERE,
+                    help="directory to write workspace/ and acceptance/ into")
+    args = ap.parse_args()
+    for p in generate(args.out_root):
+        print(f"wrote {p}")
+
+
+if __name__ == "__main__":
+    main()
