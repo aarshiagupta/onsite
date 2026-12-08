@@ -19,7 +19,8 @@ Or install it as a standalone tool (then run `onsite ...` directly):
 uv tool install "git+https://github.com/aarshiagupta/onsite.git"
 ```
 
-Watch a recorded session first. This needs no API key and no tmux:
+Watch a recorded session first. This needs no API key and no tmux (it plays a
+full claims-triage session, so it gives that scenario's answers away):
 
 ```
 onsite replay --sample           # play back a full sample session, ending with its scorecard
@@ -39,6 +40,7 @@ Play a session. `start` needs tmux and an Anthropic API key, either
 ```
 onsite start claims-triage --persona dana        # open tmux: customer chat on the left, your shell on the right
 onsite start claims-triage --persona marcus -m 45 # a harder customer, with a 45-minute clock
+onsite start medical-bills --persona priya       # the second scenario, with the hardest customer
 ```
 
 In the right pane, build the solution however you like (by hand or with your own

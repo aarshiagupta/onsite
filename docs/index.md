@@ -26,7 +26,9 @@ uv run onsite replay --sample
 ```
 
 The replay shows the chat, hidden requirements being found, mood changes,
-curveballs, commits and demos in order, sped up 30×, and ends with the scorecard:
+curveballs, commits and demos in order, sped up 30×, and ends with the scorecard.
+It's a full claims-triage session, so it gives that scenario's answers away;
+play `medical-bills` if you want to go in fresh.
 
 ![onsite replay --sample: the second half of a session, ending with its scorecard](img/replay.svg)
 
@@ -56,7 +58,8 @@ output against hidden acceptance tests, including a held-out export your code ha
 never seen. The customer then reacts in the chat pane (the screenshot above shows
 a 10/10 demo and her reply). She describes failures in her own words and never
 reads out the test names, and she only mentions specific problems with things
-you've already discussed.
+you've already discussed. Your solution is scored on your last demo, so if you
+haven't run one by halfway, onsite reminds you in the chat pane.
 
 **The scorecard.** When time runs out or you run `onsite end`, an LLM judge reads
 the whole session, combines its view with hard metrics (requirements found, checks
@@ -67,6 +70,16 @@ moments back to you:
 
 Each session also saves `scorecard.md` and `transcript.md`, and
 `onsite replay <session>` plays it back later.
+
+## Two scenarios
+
+Both are set at Lumen Ridge Insurance, a fictional regional insurer, so any of
+the three customers below can run either one.
+
+| Scenario | The job | What's hidden |
+|---|---|---|
+| `claims-triage` | Sort the adjusters' claims queue so urgent claims come first, with a priority, reason and needs-a-human flag for each. | Which claims count, the priority rules, a cryptic severity code, Spanish-language notes, resubmitted duplicates, and the exact output format. Curveballs: legal bans auto-rejects and sends lawyer claims to a person; it must work on tomorrow's export. |
+| `medical-bills` | Decide which medical bills from clinics can be paid, which need a reviewer, and which are duplicates. | Resent bills typed differently, paying only on open claims, a $5,000 sign-off limit, a units column that turns per-unit prices into totals, treatment dated before the accident, and the exact output format. Curveballs: patient details must stay private and out of the results; it must work on tomorrow's intake. |
 
 ## Three customers, three skills
 
@@ -118,6 +131,15 @@ requirement you haven't discovered, the customer can only say something feels
 off about that topic. There's nothing in context to leak, and tests check this for both the
 replies and the demo reactions.
 
+The same idea extends to your coding agent, which runs on the same machine.
+Each workspace has an `AGENTS.md` and a `CLAUDE.md` asking agents to stay in
+that folder, and the installed package holds the answer key sealed: the hidden
+requirements, acceptance tests, held-out data and sample session are
+compressed behind a "don't decode this" header and only unpacked in memory, or
+in a temp folder while grading. That stops an agent from stumbling on the
+answers. It isn't encryption, and someone who decodes it on purpose only
+spoils their own practice.
+
 ## Full usage reference
 
 Install with `uv add "git+https://github.com/aarshiagupta/onsite.git"` (then
@@ -131,6 +153,7 @@ tmux and an Anthropic API key, either in `ANTHROPIC_API_KEY` or saved to
 | `onsite list` | Lists scenarios and personas. |
 | `onsite replay --sample` | Plays the bundled sample session. Add `--instant` to print it all at once. |
 | `onsite start claims-triage --persona dana` | Starts a session in tmux. `-p marcus` or `-p priya` picks another customer, `-m 45` sets a 45-minute clock, and `--no-attach` creates it without attaching. |
+| `onsite start medical-bills --persona marcus` | The same for the second scenario, with a different customer. |
 | `onsite demo` | Run in your shell pane: runs your solution and the hidden checks, and the customer reacts. |
 | `onsite end` | Ends the session early. The scorecard appears in the chat pane. |
 | `onsite score` | Prints the scorecard for your latest session (or `onsite score <session-dir>`; `--rescore` recomputes it). |
