@@ -8,6 +8,7 @@ from pathlib import Path
 from pydantic import BaseModel, Field
 from rich.console import Group
 from rich.markup import escape
+from rich.table import Table
 from rich.text import Text
 
 from onsite import events, state
@@ -229,20 +230,29 @@ def render(sc: Scorecard, detail: bool = True) -> Group:
     t.append(Text.from_markup(
         f"[bold]SCORECARD[/bold] · {sc.scenario_id} · {sc.first_name} ({sc.difficulty}) · "
         f"{sc.duration_min:.0f} min"))
-    t.append(Text(""))
+    rows = Table.grid(padding=(0, 2))
+    rows.add_column(no_wrap=True)
+    rows.add_column(no_wrap=True)
+    rows.add_column()
     for d in sc.dimensions:
         color = "dim" if d.score is None else \
             "green" if d.score >= 0.75 else "yellow" if d.score >= 0.45 else "red"
-        t.append(Text.from_markup(f"{d.name:<14} [{color}]{bar(d.score)}[/{color}]  "
-                                  f"{escape(d.headline)}"))
+        rows.add_row(d.name, Text(bar(d.score), style=color), Text(d.headline))
     color = "green" if sc.overall >= 75 else "yellow" if sc.overall >= 50 else "red"
-    t.append(Text.from_markup(f"{'Overall':<14} [bold {color}]{sc.overall}/100[/]"))
+    rows.add_row("Overall", Text(f"{sc.overall}/100", style=f"bold {color}"), "")
     t.append(Text(""))
+    t.append(rows)
+    notes = Table.grid(padding=(0, 2))
+    notes.add_column(no_wrap=True, min_width=12)
+    notes.add_column()
     if sc.best_moment:
-        t.append(Text.from_markup(f"{'Best moment':<14}{clock(sc.best_moment.minute)} "
-                                  f'"{escape(sc.best_moment.quote)}"'))
+        notes.add_row("Best moment",
+                      Text(f'{clock(sc.best_moment.minute)} "{sc.best_moment.quote}"'))
     if sc.top_tip:
-        t.append(Text.from_markup(f"{'Tip':<14}{escape(sc.top_tip)}"))
+        notes.add_row("Tip", Text(sc.top_tip))
+    if notes.row_count:
+        t.append(Text(""))
+        t.append(notes)
     if sc.closing_message:
         t.append(Text(""))
         t.append(Text.from_markup(f'[bold magenta]{sc.first_name}:[/] '

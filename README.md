@@ -7,22 +7,52 @@ own coding agent, then it tests your work and gives you a scorecard.
 
 ## Usage
 
-Install into a uv project:
+Install it into a uv project (then run commands with `uv run onsite ...`):
 
 ```
 uv add "git+https://github.com/aarshiagupta/onsite.git"
-uv run onsite --help
 ```
 
-Or install it as a standalone tool:
+Or install it as a standalone tool (then run `onsite ...` directly):
 
 ```
 uv tool install "git+https://github.com/aarshiagupta/onsite.git"
 ```
 
+Watch a recorded session first. This needs no API key and no tmux:
+
 ```
-onsite doctor    # check that tmux, git, Python and ANTHROPIC_API_KEY are ready
-onsite list      # list scenarios and personas
+onsite replay --sample           # play back a full sample session, ending with its scorecard
+onsite replay --sample --instant # print the whole timeline at once
 ```
 
-More commands (`start`, `demo`, `end`, `score`, `replay`) are on the way.
+Check your setup and see what's available:
+
+```
+onsite doctor   # check Python, git, tmux and your API key, with fixes for anything missing
+onsite list     # list the scenarios and the customer personas you can practice with
+```
+
+Play a session. `start` needs tmux and an Anthropic API key, either
+`export ANTHROPIC_API_KEY=...` or saved to `~/.onsite/api_key`:
+
+```
+onsite start claims-triage --persona dana        # open tmux: customer chat on the left, your shell on the right
+onsite start claims-triage --persona marcus -m 45 # a harder customer, with a 45-minute clock
+```
+
+In the right pane, build the solution however you like (by hand or with your own
+coding agent), commit as you go, and use:
+
+```
+onsite demo   # run your solution and the hidden acceptance checks; the customer reacts in chat
+onsite end    # end the session early; the scorecard appears in the chat pane
+```
+
+Afterwards:
+
+```
+onsite score                                      # print the scorecard for your latest session
+onsite replay ~/.onsite/sessions/<session-id>     # play back one of your own sessions (30x by default)
+onsite replay ~/.onsite/sessions/<session-id> --speed 60
+```
