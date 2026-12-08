@@ -199,7 +199,7 @@ def chat(
     headless: bool = typer.Option(
         False, "--headless", help="Plain terminal REPL instead of the chat pane."),
     scenario: str = typer.Option(
-        None, "--scenario", help="With --headless and no --session: start a new session."),
+        None, "--scenario", help="Start a new session for this scenario (no tmux)."),
     persona: str = typer.Option("dana", "--persona", help="Persona for a new session."),
     minutes: int = typer.Option(None, "--minutes", help="Time limit for a new session."),
     debug: bool = typer.Option(
@@ -213,9 +213,6 @@ def chat(
     from onsite.llm import AnthropicLLM, LLMError
 
     _require_api_key()
-    if not headless:
-        _fail("The chat pane isn't built yet. Use [bold]--headless[/bold] for now.")
-
     try:
         if session_path is not None:
             s = sessions.load_session(session_path)
@@ -223,16 +220,23 @@ def chat(
             s = sessions.create_session(
                 loader.get_scenario(scenario), loader.get_persona(persona), minutes=minutes)
         else:
-            _fail("Pass --session <dir>, or --scenario <id> [--persona <id>] to start fresh.")
+            s = sessions.find_current_session()
         sc = loader.get_scenario(s.state.scenario_id)
         p = loader.get_persona(s.state.persona_id)
         llm = AnthropicLLM()
     except (loader.ContentError, sessions.SessionError, LLMError) as e:
         _fail(str(e))
 
+    conv = Conversation(s, sc, p, llm)
+    if not headless:
+        from onsite.ui.chat_app import ChatApp
+
+        ChatApp(conv).run()
+        console.print(f"[dim]Left the chat. Session saved in {s.dir}[/dim]")
+        return
+
     from onsite.ui import headless as headless_ui
 
-    conv = Conversation(s, sc, p, llm)
     try:
         asyncio.run(headless_ui.run(conv, console, debug=debug))
     except KeyboardInterrupt:

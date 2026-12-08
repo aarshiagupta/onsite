@@ -1,0 +1,146 @@
+"""The Slack-style chat pane (Textual). `onsite start` runs it in the left tmux pane."""
+
+from __future__ import annotations
+
+from rich.markup import escape
+from textual.app import App, ComposeResult
+from textual.containers import VerticalScroll
+from textual.widgets import Input, Static
+
+from onsite.engine import mood
+from onsite.engine.conversation import Conversation
+from onsite.engine.director import Director
+from onsite.engine.prompts import clock
+from onsite.llm import LLMError
+
+TICK_SECONDS = 5
+
+
+def countdown(minutes_left: float) -> str:
+    secs = max(int(minutes_left * 60), 0)
+    return f"{secs // 60}:{secs % 60:02d}"
+
+
+class Message(Static):
+    """One chat message: name and time on top, text below."""
+
+    def __init__(self, who: str, text: str, minute: float, kind: str):
+        color = {"customer": "magenta", "user": "cyan", "system": "yellow"}[kind]
+        body = escape(text)
+        super().__init__(
+            f"[bold {color}]{escape(who)}[/] [dim]{clock(minute)}[/]\n{body}",
+            classes=f"msg {kind}",
+        )
+
+
+class ChatApp(App):
+    CSS = """
+    Screen { layout: vertical; }
+    #header { height: 2; padding: 0 1; background: $boost; }
+    #messages { height: 1fr; padding: 1 1 0 1; }
+    .msg { margin: 0 0 1 0; }
+    .system { color: $text-muted; }
+    #typing { height: 1; padding: 0 1; color: $text-muted; }
+    #input { margin: 0 0; }
+    """
+    TITLE = "onsite"
+    BINDINGS = [("ctrl+q", "quit", "Leave chat (session keeps going)")]
+
+    def __init__(self, conv: Conversation, director: Director | None = None,
+                 tick_seconds: float = TICK_SECONDS):
+        super().__init__()
+        self.conv = conv
+        self.director = director or Director(conv)
+        self.tick_seconds = tick_seconds
+        self._ticking = False
+        conv.on_typing = self._set_typing
+
+    # ------------------------------------------------------------------ layout
+
+    def compose(self) -> ComposeResult:
+        yield Static(id="header")
+        yield VerticalScroll(id="messages")
+        yield Static("", id="typing")
+        yield Input(placeholder=f"Message {self.conv.persona.first_name}…", id="input")
+
+    async def on_mount(self) -> None:
+        self.refresh_header()
+        self.set_interval(1, self.refresh_header)
+        for t in self.conv.transcript:  # resuming
+            await self._add(t.speaker, t.text, t.minute)
+        self.query_one("#input", Input).focus()
+        self.run_worker(self._start(), exclusive=False)
+
+    async def _start(self) -> None:
+        try:
+            text = await self.conv.opening()
+        except LLMError as e:
+            await self._add("system", f"✗ {e}", self.conv.minute())
+            return
+        if text:
+            await self._add("customer", text, self.conv.minute())
+        self.set_interval(self.tick_seconds, self._tick)
+
+    # ------------------------------------------------------------------ rendering
+
+    def refresh_header(self) -> None:
+        conv, p = self.conv, self.conv.persona
+        total = len(conv.scenario.hidden_requirements)
+        left = conv.minutes_left()
+        timer = f"⏱ {countdown(left)}" if left > 0 else "⏱ time's up"
+        self.query_one("#header", Static).update(
+            f"[b]💬 {escape(p.name)}[/b] · {escape(p.role)}\n"
+            f"{timer} · found {conv.found}/{total} · {mood.emoji(conv.state.mood)}"
+        )
+
+    def _set_typing(self, typing: bool) -> None:
+        if not self.is_running:
+            return
+        text = f"{self.conv.persona.first_name} is typing…" if typing else ""
+        self.query_one("#typing", Static).update(text)
+
+    async def _add(self, kind: str, text: str, minute: float) -> None:
+        who = {"customer": self.conv.persona.first_name, "user": "you", "system": "onsite"}[kind]
+        box = self.query_one("#messages", VerticalScroll)
+        await box.mount(Message(who, text, minute, kind))
+        box.scroll_end(animate=False)
+        self.refresh_header()
+
+    async def system(self, text: str) -> None:
+        await self._add("system", text, self.conv.minute())
+
+    # ------------------------------------------------------------------ input
+
+    async def on_input_submitted(self, event: Input.Submitted) -> None:
+        text = event.value.strip()
+        event.input.clear()
+        if not text:
+            return
+        if text in ("/quit", "/exit"):
+            self.exit()
+            return
+        await self._add("user", text, self.conv.minute())
+        self.run_worker(self._reply(text), exclusive=False)
+
+    async def _reply(self, text: str) -> None:
+        try:
+            result = await self.conv.handle_user_message(text)
+        except LLMError as e:
+            await self.system(f"✗ {e}")
+            return
+        await self._add("customer", result.reply, self.conv.minute())
+
+    # ------------------------------------------------------------------ director
+
+    async def _tick(self) -> None:
+        if self._ticking:  # a slow tick is still generating; skip this one
+            return
+        self._ticking = True
+        try:
+            fired = await self.director.tick()
+            if fired is not None:
+                await self._add("customer", fired.reply, self.conv.minute())
+        except LLMError as e:
+            await self.system(f"✗ {e}")
+        finally:
+            self._ticking = False

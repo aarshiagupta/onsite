@@ -68,6 +68,8 @@ class Conversation:
         self.transcript: list[Turn] = self._load_transcript()
         # One customer message at a time, whether replying or proactive.
         self.lock = asyncio.Lock()
+        # UI hook: called with True when the customer starts "typing", False when done.
+        self.on_typing: Callable[[bool], None] = lambda typing: None
 
     # ------------------------------------------------------------------ state
 
@@ -118,9 +120,13 @@ class Conversation:
     # ------------------------------------------------------------------ turns
 
     async def _say(self, reply_coro, proactive: bool, reason: str, started: float) -> str:
-        reply = await reply_coro
-        # Generating the reply already took a while; only wait out the rest.
-        await self.sleep(max(0.0, typing_delay(reply) - (time.monotonic() - started)))
+        self.on_typing(True)
+        try:
+            reply = await reply_coro
+            # Generating the reply already took a while; only wait out the rest.
+            await self.sleep(max(0.0, typing_delay(reply) - (time.monotonic() - started)))
+        finally:
+            self.on_typing(False)
         self.transcript.append(Turn("customer", reply, self.minute()))
         self.log("customer_message", text=reply, proactive=proactive, reason=reason)
         if proactive:
