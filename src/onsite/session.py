@@ -97,7 +97,7 @@ def find_current_session(cwd: Path | None = None) -> Session:
     for candidate in [cwd, *cwd.parents]:
         if candidate.name == WORKSPACE and (candidate.parent / state.STATE_FILE).is_file():
             return Session(candidate.parent, state.load(candidate.parent))
-    active = [s for s in list_sessions() if s.state.status == "active"]
+    active = [s for s in list_sessions() if not is_ended(s)]
     if not active:
         raise SessionError(
             "No active onsite session found. Start one with "
@@ -119,3 +119,18 @@ def list_sessions() -> list[Session]:
             except ValueError:
                 continue
     return sorted(found, key=lambda s: s.state.started_at, reverse=True)
+
+
+def is_ended(s: Session) -> bool:
+    """Ended per state.json, or per the log (`onsite end` only writes the event)."""
+    if s.state.status == "ended":
+        return True
+    return any(e.type == "session_ended" for e in events.read_all(s.dir))
+
+
+def end_session(s: Session, reason: str, minute: float) -> bool:
+    """Write session_ended once. Returns False if it had already ended."""
+    if is_ended(s):
+        return False
+    events.log(s.dir, "session_ended", minute, reason=reason)
+    return True

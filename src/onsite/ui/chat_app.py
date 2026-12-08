@@ -7,6 +7,7 @@ from textual.app import App, ComposeResult
 from textual.containers import VerticalScroll
 from textual.widgets import Input, Static
 
+from onsite import session as sessions
 from onsite.engine import mood
 from onsite.engine.conversation import Conversation
 from onsite.engine.director import Director
@@ -53,6 +54,7 @@ class ChatApp(App):
         self.director = director or Director(conv)
         self.tick_seconds = tick_seconds
         self._ticking = False
+        self.ended = conv.state.status == "ended"
         conv.on_typing = self._set_typing
 
     # ------------------------------------------------------------------ layout
@@ -119,6 +121,13 @@ class ChatApp(App):
         if text in ("/quit", "/exit"):
             self.exit()
             return
+        if text == "/end":
+            sessions.end_session(self.conv.session, "user_ended", self.conv.minute())
+            await self.finish("user_ended")
+            return
+        if self.ended:
+            await self.system("This session is over. /quit to leave.")
+            return
         await self._add("user", text, self.conv.minute())
         self.run_worker(self._reply(text), exclusive=False)
 
@@ -132,8 +141,18 @@ class ChatApp(App):
 
     # ------------------------------------------------------------------ director
 
+    async def finish(self, reason: str) -> None:
+        """The session ended (here, via `onsite end`, or time ran out)."""
+        if self.ended:
+            return
+        self.ended = True
+        st = self.conv.state
+        st.status, st.ended_reason = "ended", reason
+        self.conv.session.save()
+        await self.system("Session over. Your scorecard will appear here. /quit to leave.")
+
     async def _tick(self) -> None:
-        if self._ticking:  # a slow tick is still generating; skip this one
+        if self._ticking or self.ended:  # skip while a slow tick is still generating
             return
         self._ticking = True
         try:

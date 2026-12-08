@@ -243,6 +243,63 @@ def chat(
         console.print(f"\n[dim]Session saved in {s.dir}[/dim]")
 
 
+@app.command()
+def start(
+    scenario: str = typer.Argument(..., help="Scenario id, e.g. claims-triage."),
+    persona: str = typer.Option("dana", "--persona", "-p", help="dana, marcus or priya."),
+    minutes: int = typer.Option(None, "--minutes", "-m", help="Time limit (default: scenario's)."),
+    attach: bool = typer.Option(True, "--attach/--no-attach", help="Attach to tmux after setup."),
+) -> None:
+    """Start a session: chat on the left, your shell in the customer's repo on the right."""
+    from onsite import session as sessions
+    from onsite import tmux
+
+    _require_api_key()
+    if not tmux.available():
+        _fail(f"onsite start needs tmux. Install it with: [bold]{_tmux_fix()}[/bold]\n"
+              "  Or watch a recorded session: [bold]onsite replay --sample[/bold]")
+    if shutil.which("git") is None:
+        console.print("[yellow]![/yellow] git isn't installed, so your commits won't be tracked.")
+    try:
+        sc, p = loader.get_scenario(scenario), loader.get_persona(persona)
+    except loader.ContentError as e:
+        _fail(str(e))
+
+    s = sessions.create_session(sc, p, minutes=minutes)
+    console.print(f"[green]✓[/green] {sc.title} with [bold]{p.name}[/bold] ({p.role}), "
+                  f"{s.state.time_limit_minutes} minutes.")
+    console.print(f"  Session: [dim]{s.dir}[/dim]")
+    console.print("  [bold]Left pane[/bold]: chat with the customer. "
+                  "[bold]Right pane[/bold]: your shell in their repo. "
+                  "Use your coding agent there.")
+    console.print("  Run [bold]onsite demo[/bold] in the right pane to show your work, "
+                  "and [bold]onsite end[/bold] when you're done.")
+    try:
+        name = tmux.launch(s.dir, s.workspace, f"💬 {p.name} · {p.role}", attach=attach)
+    except tmux.TmuxError as e:
+        _fail(f"Couldn't set up tmux: {e}")
+    if not attach:
+        console.print(f"  Attach with: [bold]tmux attach -t {name}[/bold]")
+
+
+@app.command()
+def end() -> None:
+    """End the current session (from any pane). The chat pane then scores it."""
+    from onsite import session as sessions
+
+    try:
+        s = sessions.find_current_session()
+    except sessions.SessionError as e:
+        _fail(str(e))
+    minute = s.state.minutes_elapsed()
+    if not sessions.end_session(s, "user_ended", minute):
+        console.print(f"That session already ended. See it with "
+                      f"[bold]onsite score {s.dir}[/bold]")
+        return
+    console.print(f"[green]✓[/green] Session ended at {int(minute)} min. "
+                  "Your scorecard is coming up in the chat pane.")
+
+
 def _fail(message: str, code: int = 1) -> NoReturn:
     console.print(f"[red]✗[/red] {message}")
     raise typer.Exit(code)
