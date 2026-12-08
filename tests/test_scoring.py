@@ -123,7 +123,7 @@ def test_scorecard_without_judge():
     heads = {d.key: d.headline for d in card.dimensions}
     assert heads["discovery"].startswith("2/6 requirements found (missed: output format")
     assert heads["solution"] == "7/10 checks passed · held-out file: ✗"
-    assert heads["curveball"] == 'adapted to "no auto reject" in 12 min'
+    assert heads["curveball"] == 'adapted to "claims where a lawyer is involved" in 12 min'
     assert heads["communication"].startswith("went quiet for 23 min at 0:10")
     assert 0 < card.overall < 100 and not card.judged and card.top_tip
     assert {mi.id for mi in card.missed} == {"output_format", "adj_cd_meaning",

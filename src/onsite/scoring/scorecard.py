@@ -312,7 +312,7 @@ def transcript_markdown(evs: list[Event], scenario: Scenario, persona: Persona) 
         elif e.type == "customer_message":
             lines.append(f"**{persona.first_name}** `{t}`: {d.get('text', '')}  ")
         elif e.type == "curveball_fired":
-            lines.append(f"*`{t}` curveball: {_label(d['id'])}*  ")
+            lines.append(f"*`{t}` curveball: {scenario.topic_of(d['id'])}*  ")
         elif e.type == "git_commit":
             lines.append(f"*`{t}` commit {d.get('sha', '')[:7]}: {d.get('message', '')}*  ")
         elif e.type == "demo_result" and not d.get("error"):

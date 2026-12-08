@@ -95,7 +95,7 @@ def compute(events: list[Event], scenario: Scenario, persona: Persona) -> Metric
         if e.type != "curveball_fired":
             continue
         cb_id = e.data["id"]
-        out = CurveballOutcome(cb_id, cb_id.replace("_", " "), e.minute)
+        out = CurveballOutcome(cb_id, scenario.topic_of(cb_id), e.minute)
         out.first_commit_minute = next((c.minute for c in commits if c.minute >= e.minute), None)
         out.first_reply_minute = next((u.minute for u in user_msgs if u.minute >= e.minute), None)
         later = [d for d in demos if d.minute >= e.minute]
