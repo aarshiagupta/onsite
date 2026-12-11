@@ -59,6 +59,12 @@
   .hero h1 { font-size: clamp(36px, 5vw, 56px); letter-spacing: -0.02em; max-width: 880px; }
   .hero h1 em { font-style: normal; color: var(--cyan); }
   .hero p.lede { margin-top: 20px; }
+  .whatwhy { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 28px 0 32px; max-width: 1040px; }
+  .whatwhy p { margin: 0; color: var(--muted); font-size: 16.5px; }
+  .whatwhy strong { color: var(--text); }
+  .ww-label { font: 600 12px var(--mono); letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 8px; }
+  @media (max-width: 820px) { .whatwhy { grid-template-columns: 1fr; gap: 20px; } }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 40px; }
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px;
     font-weight: 600; font-size: 15px; border: 1px solid var(--border); color: var(--text);
@@ -245,14 +251,25 @@
   <div class="wrap">
     <div class="eyebrow">A Python CLI · practice for forward-deployed engineering</div>
     <h1>An AI customer with <em>hidden requirements</em>, next to your real shell.</h1>
-    <p class="lede">
-      Forward-deployed engineering interviews test discovery, building under ambiguity,
-      handling scope changes and keeping a non-technical customer in the loop. Chat-only
-      mock interviews can't test the building. <strong>onsite</strong> puts the customer in a
-      terminal pane beside your shell: you build a real solution with your own tools and
-      coding agent while she withholds details until you ask, changes the rules mid-session,
-      reacts to your demos, and scores you at the end.
-    </p>
+    <div class="whatwhy">
+      <div>
+        <div class="ww-label">What it is</div>
+        <p><strong>onsite</strong> is a Python command-line tool for practicing forward-deployed
+        engineering. One command opens two terminal panes: an AI customer chats on the left
+        while you build a real solution in your own shell on the right, by hand or with your
+        coding agent. She keeps requirements to herself until you ask the right questions,
+        changes the rules mid-session, reacts when you demo your work, and her hidden checks
+        grade it. You finish with a scorecard that quotes what you said.</p>
+      </div>
+      <div>
+        <div class="ww-label">The problem it solves</div>
+        <p>Forward-deployed engineering jobs, and their interviews, test whether you can talk to
+        a non-technical customer and build at the same time: uncover what they didn't say,
+        handle a change of plans, and keep them informed. Mock interviews practice the talking
+        and coding exercises practice the building, but nothing practices both together.
+        onsite does, alone, in your own terminal, as many times as you like.</p>
+      </div>
+    </div>
     <div class="cta">
       <a class="btn primary" href="#try">Try it in 30 seconds</a>
       <a class="btn" href="https://github.com/aarshiagupta/onsite">View on GitHub ↗</a>
@@ -284,7 +301,7 @@
 
 <section id="problem">
   <div class="wrap">
-    <div class="eyebrow">The problem</div>
+    <div class="eyebrow">What you practice</div>
     <h2>The job is talking <em style="font-style:normal;color:var(--cyan)">and</em> building. Practice should be too.</h2>
     <p class="lede">Real customers don't hand you a spec. The requirements that matter are the ones nobody mentions, and they change halfway through.</p>
     <div class="grid g3">
