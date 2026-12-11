@@ -19,9 +19,11 @@ SCENARIOS = {
     "claims-triage": ("triage.py", FIXTURES / "reference_triage.py", 10),
     "medical-bills": ("review.py", FIXTURES / "reference_review.py", 11),
     "claim-assignment": ("assign.py", FIXTURES / "reference_assign.py", 11),
+    "storm-fast-track": ("fast_track.py", FIXTURES / "reference_fast_track.py", 11),
 }
 # The renamed column in each scenario's main input.
-COLUMN = {"claims-triage": "sev_col", "medical-bills": "units_col", "claim-assignment": None}
+COLUMN = {"claims-triage": "sev_col", "medical-bills": "units_col", "claim-assignment": None,
+          "storm-fast-track": None}
 SEEDS = [1001, 4242, 7777]
 
 

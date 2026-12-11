@@ -1,0 +1,14 @@
+{
+  "storm_start": "2026-11-28",
+  "storm_end": "2026-11-29",
+  "storm_day": "November 28",
+  "limit": 15000,
+  "limit_text": "$15,000",
+  "ded_col": "wh_ded",
+  "fast": "FAST_TRACK",
+  "inspect": "INSPECT",
+  "output_file": "fast_track.csv",
+  "flagged_1": "Apex Roofing",
+  "flagged_2": "Summit Storm Restoration",
+  "chaser_minute": 26
+}

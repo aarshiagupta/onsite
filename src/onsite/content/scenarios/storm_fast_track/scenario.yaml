@@ -1,0 +1,143 @@
+# Values in {{double braces}} come from the variant in generate_data.py: the
+# original by default, or a random one with `onsite start --remix`.
+id: storm-fast-track
+title: Storm Fast-Track at Lumen Ridge Insurance
+difficulty_base: hard
+time_limit_minutes: 60
+scenario_date: "2026-12-04"           # "today" inside the simulation
+
+company:
+  name: Lumen Ridge Insurance          # fictional
+  industry: regional auto + home insurance
+  description: >
+    A hailstorm hit the Denver suburbs and hundreds of roof claims came in
+    within days. Adjusters can't inspect every roof, so the catastrophe desk
+    pays simple claims quickly without an inspection ("fast-track") and sends
+    the rest to the field.
+
+opening_message_intent: >
+  Say hi. The hailstorm buried the team in roof claims and customers are
+  waiting weeks. You want something that picks which claims can be paid right
+  away without sending an adjuster out, and how much to pay. Mention the
+  claims are in data/storm_claims.csv. Be vague about details.
+
+public_facts:                          # any persona may share these freely
+  - Claims since the storm are in data/storm_claims.csv. data/policies.csv has the matching policy details, and data/storm_zips.txt is the list of ZIP codes from the weather service report.
+  - Right now an adjuster has to look at every claim before anything is paid, so customers with holes in their roofs are waiting weeks.
+  - The copy of the export they have was pulled on 2026-12-04, so treat 2026-12-04 as today.
+  - When a claim's data is broken or unclear, the team would rather an adjuster look at it than have the system guess.
+
+hidden_requirements:                   # see SPEC 6.2 for how reveal works
+  - id: output_format
+    topic: how the results get to payments
+    reveal_when: >
+      The user asks what the output should look like, where results go, how
+      payments will use them, or what the possible decisions are.
+    detail: >
+      The payments system loads out/{{output_file}}. It must have exactly
+      these columns: claim_id, decision, payout, reason. Every claim gets one
+      row. decision is one of the two words payments knows: {{fast}} or
+      {{inspect}}.
+      payout is the dollar amount to pay as a plain number like 1234.50, and
+      0 for claims going to inspection. reason is one short plain-English
+      sentence.
+    weight: 2
+  - id: storm_zone
+    topic: where the storm hit
+    reveal_when: >
+      The user asks which claims count as storm claims, about locations or
+      ZIP codes, or what storm_zips.txt is for.
+    detail: >
+      Only homes in the hail path can be fast-tracked, and that's the ZIP
+      codes in storm_zips.txt. Anything outside it goes to inspection. The
+      ZIP on a claim is sometimes written with the extra four digits, but
+      it's the first five that matter.
+    weight: 1
+  - id: storm_dates
+    topic: when the damage happened
+    reveal_when: >
+      The user asks about loss dates, when the storm was, or whether older
+      damage counts.
+    detail: >
+      The storm hit on {{storm_day}} and the hail kept going into the next
+      day, so only damage dated {{storm_start}} or {{storm_end}} counts.
+      Anything dated before that is older damage people are trying to sneak
+      in, and anything after isn't from this storm: both go to inspection.
+    weight: 1
+  - id: policy_in_force
+    topic: whether the customer was covered
+    reveal_when: >
+      The user asks about the policies file, eff_date or exp_date, whether
+      policies can be expired, or what to do if a policy can't be found.
+    detail: >
+      The policy has to have been in force on the day of the damage:
+      eff_date on or before the loss date, and exp_date on or after it. Some
+      lapsed before the storm and some people bought a policy right after
+      it. Those, and claims whose policy we can't find, go to inspection.
+    weight: 1
+  - id: deductible
+    topic: the {{ded_col}} column
+    reveal_when: >
+      The user asks how much to pay, about deductibles, what {{ded_col}}
+      means, or why some values have a percent sign.
+    detail: >
+      {{ded_col}} is the wind and hail deductible. A percentage means that
+      percent of the home's dwelling limit (cov_a), so 2% on a $400,000 home
+      is $8,000. A plain number is a flat dollar deductible. The payout is
+      the estimate minus the deductible, and never below zero: if the damage
+      is under the deductible, it's still fast-tracked with a payout of 0 so
+      the customer hears back quickly.
+    weight: 2
+  - id: fast_track_limit
+    topic: how big a claim can be fast-tracked
+    reveal_when: >
+      The user asks about limits, large claims, how much can be paid
+      without an adjuster, or what makes a claim too big.
+    detail: >
+      Only estimates up to {{limit_text}} can be fast-tracked. Anything
+      bigger needs an adjuster to look at the roof first.
+    weight: 1
+
+curveballs:
+  - id: storm_chasers
+    topic: some of the roofing contractors
+    trigger: { type: time, at_minute: {{chaser_minute}} }
+    message_intent: >
+      Urgent: the fraud team just flagged two roofing contractors who are
+      going door to door inflating estimates, {{flagged_1}} and {{flagged_2}}.
+      Any claim where either one is the contractor can't be fast-tracked.
+    detail: >
+      Claims where the contractor is {{flagged_1}} or {{flagged_2}} (however
+      it's written) must go to inspection, never fast-track.
+  - id: tomorrows_file
+    topic: running it on tomorrow's export
+    trigger: { type: event, event: demo_result, nth: 1 }
+    message_intent: >
+      After seeing the first demo: ask whether it'll work on tomorrow's
+      export too, since more claims come in every night.
+    detail: >
+      It has to work on any night's export, not just this one: more claims
+      come in every night.
+
+scope_creep:                           # only fired for personas with behaviors.scope_creep
+  - id: cat_dashboard
+    at_minute: 15
+    request: "can it also show how much the storm is costing us so far? the board will ask"
+  - id: customer_texts
+    at_minute: 35
+    request: "can it text the customers when their claim is approved"
+
+design_challenges:                     # only fired for personas with behaviors.challenges_design
+  - at_minute: 20
+    challenge: "How do you know the payouts are right? Show me one worked out."
+  - at_minute: 40
+    challenge: "What happens when a policy has a deductible format you've never seen?"
+
+demo:
+  run: "make fast-track INPUT={input}" # run in the workspace (or a temp copy for holdout)
+  input: data/storm_claims.csv
+  expected_output: out/{{output_file}}
+
+acceptance:
+  tests: acceptance/test_acceptance.py
+  holdout_input: acceptance/storm_claims_holdout.csv
