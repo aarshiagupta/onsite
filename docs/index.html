@@ -230,6 +230,7 @@
   <div class="wrap">
     <a class="logo" href="#top"><span>$</span> onsite</a>
     <div class="links">
+      <a href="#customers">Customers</a>
       <a href="#try">Try it</a>
       <a href="#session">A session</a>
       <a href="#scenarios">Scenarios</a>
@@ -297,6 +298,40 @@
   </div>
 </section>
 
+<section id="customers">
+  <div class="wrap">
+    <div class="eyebrow">The customers</div>
+    <h2>Three customers, three skills</h2>
+    <p class="lede">Any customer can run any scenario. Each one trains something different.</p>
+    <div class="grid g3">
+      <div class="card">
+        <div class="persona-top"><div class="avatar" style="background:var(--magenta)">DR</div>
+          <div><h3 style="margin:0">Dana Reyes</h3><div class="role">Claims Operations Lead</div></div>
+          <div class="level" title="easy"><i class="on"></i><i></i><i></i></div></div>
+        <div class="skill">practices: discovery</div>
+        <p>Friendly and non-technical. She answers what you ask and never volunteers anything, so your score depends on the questions you think to ask. Jargon confuses her.</p>
+        <div class="quote">"hey!! super quick q, is this gonna work with what my team already uses?"</div>
+      </div>
+      <div class="card">
+        <div class="persona-top"><div class="avatar" style="background:var(--cyan)">MC</div>
+          <div><h3 style="margin:0">Marcus Chen</h3><div class="role">Senior Engineer, Internal Tools</div></div>
+          <div class="level" title="medium"><i class="on"></i><i class="on"></i><i></i></div></div>
+        <div class="skill">practices: technical credibility</div>
+        <p>Blunt and protective of his pipeline. He only shares details once you explain why you need them, and he pushes on how you'll validate things.</p>
+        <div class="quote">"What happens when the model is wrong?"</div>
+      </div>
+      <div class="card">
+        <div class="persona-top"><div class="avatar" style="background:var(--amber)">PN</div>
+          <div><h3 style="margin:0">Priya Natarajan</h3><div class="role">VP of Claims</div></div>
+          <div class="level" title="hard"><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+        <div class="skill">practices: scope management</div>
+        <p>Busy and impatient, typing from her phone. She adds scope mid-session, wants a demo early, and hates "it depends".</p>
+        <div class="quote">"can it also flag likely fraud? the board will ask about fraud"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="try">
   <div class="wrap split">
     <div>
@@ -312,7 +347,7 @@ uv init try-onsite &amp;&amp; cd try-onsite
 uv add "git+https://github.com/aarshiagupta/onsite.git"
 uv run onsite replay --sample</pre>
       </div>
-      <p class="note">Then play one yourself: <code>uv run onsite start medical-bills --persona dana</code> (needs tmux and an Anthropic API key). The sample gives claims-triage's answers away, so medical-bills is the one to play fresh.</p>
+      <p class="note">Then play one yourself: <code>uv run onsite start medical-bills --persona dana</code> (needs tmux and an Anthropic API key). The sample gives claims-triage's answers away, so start with one of the other three.</p>
     </div>
     <figure>
       <a href="img/replay.svg"><img src="img/replay.svg" alt="onsite replay --sample output: timestamped chat lines, two curveballs, commits, two demos (9/10 then 10/10), and the final scorecard at 90/100" loading="lazy"></a>
@@ -349,8 +384,8 @@ uv run onsite replay --sample</pre>
           <figcaption>A real tmux capture, mid-session.</figcaption></figure>
       </div>
       <div class="walk-item">
-        <div class="txt"><span class="label" style="color:var(--amber)">Curveball</span><h3>The rules change at 0:25</h3>
-          <p>Legal has just told her the system may never reject a claim on its own, and anything mentioning a lawyer must go to a person. The scorecard tracks how quickly you respond and commit the fix.</p></div>
+        <div class="txt"><span class="label" style="color:var(--amber)">Curveball</span><h3>The rules change mid-session</h3>
+          <p>Here, at 0:25, legal has just told her the system may never reject a claim on its own, and anything mentioning a lawyer must go to a person. Curveballs land at a different minute every session. The scorecard tracks how quickly you respond and commit the fix.</p></div>
         <figure><a href="img/curveball.svg"><img src="img/curveball.svg" alt="The chat pane at 0:25: Dana announces that legal forbids auto-rejecting claims and that lawyer mentions must go to a human" loading="lazy"></a>
           <figcaption>The chat pane as the curveball arrives.</figcaption></figure>
       </div>
@@ -367,61 +402,39 @@ uv run onsite replay --sample</pre>
 <section id="scenarios">
   <div class="wrap">
     <div class="eyebrow">Scenarios</div>
-    <h2>Two jobs at Lumen Ridge Insurance</h2>
-    <p class="lede">A fictional regional insurer, so any of the three customers can run either scenario. Each ships messy data, a stub to replace, hidden acceptance tests and a held-out file.</p>
-    <div class="grid g3">
+    <h2>Four jobs at Lumen Ridge Insurance</h2>
+    <p class="lede">A fictional regional insurer. Each job ships a repo with messy data, a contractor's half-finished script, hidden checks and a file you never see. What's hidden is for you to find.</p>
+    <div class="grid g2">
       <div class="card">
         <h3><code>claims-triage</code></h3>
-        <p class="job">Sort the adjusters' claims queue so urgent claims come first: a priority, a reason and a needs-a-human flag for each.</p>
-        <div class="tags"><span>which claims count</span><span>priority rules</span><span>cryptic severity code</span><span>Spanish notes</span><span>resubmitted duplicates</span><span>exact output format</span>
-          <span class="cb">⚡ no auto-rejects; lawyers go to a person</span><span class="cb">⚡ tomorrow's export</span></div>
+        <p class="job">Sort the adjusters' claims queue so the urgent ones get worked first.</p>
+        <div class="tags"><span>medium</span><span>6 hidden requirements</span><span class="cb">⚡ 2 curveballs</span><span>held-out file</span><span>in the sample</span></div>
       </div>
       <div class="card">
         <h3><code>medical-bills</code></h3>
-        <p class="job">Decide which clinic bills to pay, which need a reviewer, and which are resent duplicates.</p>
-        <div class="tags"><span>resent bills, retyped</span><span>open claims only</span><span>$5,000 sign-off</span><span>per-unit amounts</span><span>treatment before the accident</span><span>exact output format</span>
-          <span class="cb">⚡ patient privacy</span><span class="cb">⚡ tomorrow's intake</span></div>
+        <p class="job">Decide which clinic bills can just be paid and which need a person.</p>
+        <div class="tags"><span>medium</span><span>6 hidden requirements</span><span class="cb">⚡ 2 curveballs</span><span>held-out file</span></div>
+      </div>
+      <div class="card">
+        <h3><code>claim-assignment</code></h3>
+        <p class="job">Hand each morning's new claims to the right adjuster, instead of the round-robin script supervisors keep fixing.</p>
+        <div class="tags"><span>medium</span><span>6 hidden requirements</span><span class="cb">⚡ 2 curveballs</span><span>held-out file</span></div>
+      </div>
+      <div class="card">
+        <h3><code>storm-fast-track</code></h3>
+        <p class="job">After a hailstorm, pick which roof claims can be paid without sending an adjuster out, and how much to pay.</p>
+        <div class="tags"><span>hard</span><span>6 hidden requirements</span><span class="cb">⚡ 2 curveballs</span><span>held-out file</span></div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <span class="k">--remix</span>
+        <h3>Played it before? Remix it.</h3>
+        <p><code>onsite start claims-triage --remix</code> keeps the same kinds of traps but changes the details you might remember, so you have to ask again. Curveballs land at a different minute every session either way. <code>--seed</code> plays a remix again.</p>
       </div>
       <div class="card soon">
         <h3>Unknown mode <span class="soon-badge">planned</span></h3>
         <p class="job">A scenario generated for you: a domain you haven't seen, assembled from a library of tested trap types, validated automatically, and sealed so even its author can't peek.</p>
-        <div class="tags"><span>new every time</span><span>self-checking</span></div>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top:16px">
-      <span class="k">--remix</span>
-      <h3>Played it before? Remix it.</h3>
-      <p>Knowing a scenario's answers ruins it, and the sample session gives claims-triage's away. <code>onsite start claims-triage --remix</code> keeps the same kinds of traps but changes everything you could memorize: the age threshold, which column holds the severity code and which code means an injury (sometimes the order runs backwards), the closed status, the output file and flag column, the priority labels, the sign-off limit, the decision labels and when the curveball lands. The customer's answers, the data and the hidden tests all come from one seed, so <code>--seed 4242</code> plays the same remix again.</p>
-      <div class="tags"><span>30 or 45 days?</span><span>SV3 or A or 1?</span><span>PAY or APPROVE?</span><span>$3,000 or $7,500?</span></div>
-    </div>
-
-    <h2 style="margin-top:64px">Three customers, three skills</h2>
-    <p class="lede">Same scenario, a different person on the other end.</p>
-    <div class="grid g3">
-      <div class="card">
-        <div class="persona-top"><div class="avatar" style="background:var(--magenta)">DR</div>
-          <div><h3 style="margin:0">Dana Reyes</h3><div class="role">Claims Operations Lead</div></div>
-          <div class="level" title="easy"><i class="on"></i><i></i><i></i></div></div>
-        <div class="skill">practices: discovery</div>
-        <p>Friendly and non-technical. She answers what you ask and never volunteers anything, so your score depends on the questions you think to ask. Jargon confuses her.</p>
-        <div class="quote">"hey!! super quick q, is this gonna work with what my team already uses?"</div>
-      </div>
-      <div class="card">
-        <div class="persona-top"><div class="avatar" style="background:var(--cyan)">MC</div>
-          <div><h3 style="margin:0">Marcus Chen</h3><div class="role">Senior Engineer, Internal Tools</div></div>
-          <div class="level" title="medium"><i class="on"></i><i class="on"></i><i></i></div></div>
-        <div class="skill">practices: technical credibility</div>
-        <p>Blunt and protective of his pipeline. He only shares details once you explain why you need them, and he pushes on how you'll validate things.</p>
-        <div class="quote">"What happens when the model is wrong?"</div>
-      </div>
-      <div class="card">
-        <div class="persona-top"><div class="avatar" style="background:var(--amber)">PN</div>
-          <div><h3 style="margin:0">Priya Natarajan</h3><div class="role">VP of Claims</div></div>
-          <div class="level" title="hard"><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
-        <div class="skill">practices: scope management</div>
-        <p>Busy and impatient, typing from her phone. She adds scope mid-session, wants a demo early, and hates "it depends".</p>
-        <div class="quote">"can it also flag likely fraud? the board will ask about fraud"</div>
       </div>
     </div>
   </div>
@@ -438,7 +451,7 @@ uv run onsite replay --sample</pre>
       <div class="card"><h3><span class="ico">02</span>Persona</h3>
         <p>Writes the reply in character, from only what she's allowed to know. Style rules (short Slack messages, no recaps, sparse emoji) are partly enforced in code, because prompts alone drift.</p></div>
       <div class="card"><h3><span class="ico">03</span>Director</h3>
-        <p>Runs on a timer: fires time- and event-based curveballs, scope creep and design challenges, pings you when you go quiet, warns you as time runs out, and reminds you to demo.</p></div>
+        <p>Runs on a timer: fires curveballs (at a different minute each session), scope creep and design challenges, pings you when you go quiet, warns you as time runs out, and reminds you to demo.</p></div>
       <div class="card"><h3><span class="ico">04</span>Hidden tests and judge</h3>
         <p><code>onsite demo</code> runs your code on the export and a held-out file, then a pytest suite grades the output. At the end, a judge scores against the persona's rubric, blended with deterministic metrics.</p></div>
     </div>
@@ -480,8 +493,8 @@ uv run onsite replay --sample</pre>
         <tr><td><code>onsite list</code> <span class="badge">no key</span></td><td>Lists scenarios and personas.</td></tr>
         <tr><td><code>onsite replay --sample</code> <span class="badge">no key</span></td><td>Plays the bundled sample session. Add <code>--instant</code> to print it all at once.</td></tr>
         <tr><td><code>onsite start claims-triage --persona dana</code></td><td>Starts a session in tmux. <code>-p marcus</code> or <code>-p priya</code> picks another customer, <code>-m 45</code> sets a 45-minute clock, <code>--no-attach</code> creates it without attaching.</td></tr>
-        <tr><td><code>onsite start medical-bills --persona marcus</code></td><td>The second scenario, with a different customer.</td></tr>
-        <tr><td><code>onsite start claims-triage --remix</code></td><td>Same traps, new names, codes, thresholds and timing. The seed is printed at the start.</td></tr>
+        <tr><td><code>onsite start storm-fast-track --persona marcus</code></td><td>Another scenario, with a different customer. <code>onsite list</code> shows all four.</td></tr>
+        <tr><td><code>onsite start claims-triage --remix</code></td><td>Same kinds of traps, different details. The seed is printed at the start.</td></tr>
         <tr><td><code>onsite start claims-triage --seed 4242</code></td><td>Plays a specific remix again.</td></tr>
         <tr><td><code>onsite demo</code></td><td>Run in your shell pane: runs your solution and the hidden checks, and the customer reacts.</td></tr>
         <tr><td><code>onsite end</code></td><td>Ends the session early. The scorecard appears in the chat pane.</td></tr>
@@ -509,7 +522,7 @@ uv run onsite replay --sample</pre>
     <details><summary>What does a session cost?</summary>
       <p>A live session uses your own Anthropic API key: a fast model classifies each message, a larger one writes the customer's replies and the final judgment. Replaying a session, <code>list</code> and <code>doctor</code> cost nothing.</p></details>
     <details><summary>Doesn't the sample spoil a scenario?</summary>
-      <p>It spoils claims-triage, since it's a complete session. Play medical-bills fresh, or play claims-triage with <code>--remix</code>, which changes the answers you just watched.</p></details>
+      <p>It spoils claims-triage, since it's a complete session. The other three are fresh, and <code>--remix</code> changes the answers you just watched.</p></details>
   </div>
 </section>
 

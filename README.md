@@ -40,8 +40,8 @@ Play a session. `start` needs tmux and an Anthropic API key, either
 ```
 onsite start claims-triage --persona dana        # open tmux: customer chat on the left, your shell on the right
 onsite start claims-triage --persona marcus -m 45 # a harder customer, with a 45-minute clock
-onsite start medical-bills --persona priya       # the second scenario, with the hardest customer
-onsite start claims-triage --remix               # same traps, new names, codes and thresholds (good after the sample)
+onsite start medical-bills --persona priya       # another scenario, with the hardest customer (`onsite list` shows all four)
+onsite start claims-triage --remix               # same kinds of traps, different details (good after the sample)
 onsite start claims-triage --seed 4242           # play a specific remix again
 ```
 
