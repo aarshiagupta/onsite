@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import random
 import shutil
 import subprocess
 from dataclasses import dataclass
@@ -32,6 +33,22 @@ them:
 """
 AGENT_RULE_FILES = ("AGENTS.md", "CLAUDE.md")
 GIT_IDENTITY = ["-c", "user.name=onsite", "-c", "user.email=onsite@localhost"]
+TIMING_SHIFT = 7          # minutes either way
+EARLIEST, LATEST = 6, 0.75  # fire after minute 6 and before 75% of the clock
+
+
+def plan_schedule(scenario: Scenario, time_limit: int, rng: random.Random) -> dict[str, float]:
+    """Shift every timed event by up to TIMING_SHIFT minutes, keeping each one
+    early enough in the session to respond to."""
+    def shift(minute: float) -> float:
+        m = minute + rng.randint(-TIMING_SHIFT, TIMING_SHIFT)
+        return float(max(EARLIEST, min(m, int(time_limit * LATEST))))
+
+    plan = {f"curveball:{c.id}": shift(c.trigger.at_minute)
+            for c in scenario.curveballs if c.trigger.type == "time"}
+    plan |= {f"scope:{s.id}": shift(s.at_minute) for s in scenario.scope_creep}
+    plan |= {f"challenge:{i}": shift(d.at_minute) for i, d in enumerate(scenario.design_challenges)}
+    return plan
 
 
 class SessionError(Exception):
@@ -70,7 +87,10 @@ def create_session(
     persona: Persona,
     minutes: int | None = None,
     clock: Clock | None = None,
+    vary_timing: bool = False,
 ) -> Session:
+    """vary_timing shifts curveballs, scope creep and design challenges to
+    random minutes (the CLI turns it on; tests keep the scenario's minutes)."""
     clock = clock or SystemClock()
     now = clock.now()
     base = f"{now.astimezone():%Y%m%d-%H%M%S}-{scenario.id}-{persona.id}"
@@ -92,13 +112,16 @@ def create_session(
                                    workspace)
     has_git = _init_git(workspace)
 
+    time_limit = minutes or scenario.time_limit_minutes
+    schedule = plan_schedule(scenario, time_limit, random.Random()) if vary_timing else {}
     st = SessionState(
         session_id=session_dir.name,
         scenario_id=scenario.id,
         persona_id=persona.id,
         started_at=now,
-        time_limit_minutes=minutes or scenario.time_limit_minutes,
+        time_limit_minutes=time_limit,
         remix_seed=scenario.remix_seed,
+        schedule=schedule,
         mood=persona.mood_start,
     )
     session = Session(session_dir, st)

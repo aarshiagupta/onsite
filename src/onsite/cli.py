@@ -224,7 +224,8 @@ def chat(
         elif scenario is not None:
             seed = remixing.new_seed() if remix else None
             s = sessions.create_session(
-                loader.get_scenario(scenario, seed), loader.get_persona(persona), minutes=minutes)
+                loader.get_scenario(scenario, seed), loader.get_persona(persona), minutes=minutes,
+                vary_timing=True)
         else:
             s = sessions.find_current_session()
         sc = loader.scenario_for(s.state)
@@ -279,7 +280,7 @@ def start(
     except loader.ContentError as e:
         _fail(str(e))
 
-    s = sessions.create_session(sc, p, minutes=minutes)
+    s = sessions.create_session(sc, p, minutes=minutes, vary_timing=True)
     console.print(f"[green]✓[/green] {sc.label} with [bold]{p.name}[/bold] ({p.role}), "
                   f"{s.state.time_limit_minutes} minutes.")
     if seed is not None:

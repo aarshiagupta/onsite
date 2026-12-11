@@ -169,3 +169,33 @@ def test_no_demo_hint_once_they_have_demoed():
     conv.state.demos_run = 1
     at(clock, conv, 55)
     assert d.hint() is None
+
+
+def test_session_schedule_moves_the_curveball():
+    d, conv, clock, _ = setup()
+    conv.state.schedule = {"curveball:no_auto_reject": 12.0}
+    for m in (5, 10):
+        at(clock, conv, m)
+        talk(conv)
+    at(clock, conv, 11.9)
+    assert tick(d) is None
+    at(clock, conv, 12)
+    assert tick(d).action.key == "curveball:no_auto_reject"
+
+
+def test_planned_schedules_vary_and_stay_in_bounds():
+    import random
+
+    sc = loader.get_scenario("claims-triage")
+    plans = [session.plan_schedule(sc, 45, random.Random(i)) for i in range(40)]
+    assert set(plans[0]) == {"curveball:no_auto_reject", "scope:fraud_flag",
+                             "scope:board_dashboard", "challenge:0", "challenge:1"}
+    lawyer = {p["curveball:no_auto_reject"] for p in plans}
+    assert len(lawyer) > 5
+    assert all(session.EARLIEST <= m <= 45 * session.LATEST for p in plans for m in p.values())
+
+
+def test_cli_sessions_vary_timing_and_save_it():
+    sc, p = loader.get_scenario("claims-triage"), loader.get_persona("priya")
+    s = session.create_session(sc, p, clock=FakeClock(), vary_timing=True)
+    assert "curveball:no_auto_reject" in session.load_session(s.dir).state.schedule

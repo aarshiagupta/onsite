@@ -254,6 +254,10 @@ class SessionState(BaseModel):
     started_at: dt.datetime
     time_limit_minutes: int
     remix_seed: int | None = None
+    # Minute each timed event fires this session ("curveball:<id>", "scope:<id>",
+    # "challenge:<n>"), shifted from the scenario's so they can't be memorized.
+    # Missing keys fall back to the scenario's at_minute.
+    schedule: dict[str, float] = Field(default_factory=dict)
     status: Literal["active", "ended"] = "active"
     ended_reason: Literal["time_up", "user_ended"] | None = None
     mood: int = Field(ge=0, le=100)

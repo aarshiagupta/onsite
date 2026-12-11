@@ -96,7 +96,7 @@ class Director:
                 continue
             t = cb.trigger
             if t.type == "time":
-                ready = minute >= t.at_minute
+                ready = minute >= st.schedule.get(f"curveball:{cb.id}", t.at_minute)
             else:
                 counts = counts if counts is not None else self._event_counts()
                 ready = counts.get(t.event, 0) >= t.nth
@@ -105,12 +105,14 @@ class Director:
 
         if p.behaviors.scope_creep:
             for item in sc.scope_creep:
-                if item.id not in st.fired_scope_creep and minute >= item.at_minute:
+                at = st.schedule.get(f"scope:{item.id}", item.at_minute)
+                if item.id not in st.fired_scope_creep and minute >= at:
                     add(self._scope_creep(item))
 
         if p.behaviors.challenges_design:
             for i, ch in enumerate(sc.design_challenges):
-                if i not in st.fired_design_challenges and minute >= ch.at_minute:
+                at = st.schedule.get(f"challenge:{i}", ch.at_minute)
+                if i not in st.fired_design_challenges and minute >= at:
                     add(self._design_challenge(i, ch))
 
         early = p.behaviors.early_demo_request_min
