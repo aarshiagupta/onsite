@@ -1,0 +1,12 @@
+{
+  "cap": 30,
+  "daily_max": 8,
+  "lic_col": "lic",
+  "lvl_col": "lvl",
+  "lvl_junior": "1",
+  "lvl_mid": "2",
+  "lvl_senior": "3",
+  "unassigned": "UNASSIGNED",
+  "output_file": "assignments.csv",
+  "daily_minute": 24
+}

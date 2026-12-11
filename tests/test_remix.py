@@ -18,7 +18,10 @@ SCENARIOS = {
     # scenario -> (solution file in the workspace, reference, checks in a full pass)
     "claims-triage": ("triage.py", FIXTURES / "reference_triage.py", 10),
     "medical-bills": ("review.py", FIXTURES / "reference_review.py", 11),
+    "claim-assignment": ("assign.py", FIXTURES / "reference_assign.py", 11),
 }
+# The renamed column in each scenario's main input.
+COLUMN = {"claims-triage": "sev_col", "medical-bills": "units_col", "claim-assignment": None}
 SEEDS = [1001, 4242, 7777]
 
 
@@ -62,7 +65,7 @@ def test_remixed_scenario_uses_the_variant_everywhere(scenario_id):
     v = sc.variant
     assert sc.demo.expected_output == f"out/{v['output_file']}"
     timed = [c.trigger.at_minute for c in sc.curveballs if c.trigger.type == "time"]
-    assert timed == [v.get("lawyer_minute", v.get("privacy_minute"))]
+    assert timed == [v[k] for k in v if k.endswith("_minute")]
     raw = sealed.read_text(sc.source_dir / "scenario.yaml")
     for key in set(remix.PLACEHOLDER.findall(raw)):
         assert str(v[key]) in dumped, key
@@ -115,7 +118,7 @@ def test_remembering_the_original_fails_a_remix(scenario_id):
     # A remix where everything that can differ does.
     seed = next(s for s in range(1000, 2000)
                 if all(remix.variant_for(d, s)[k] != base[k]
-                       for k in ("output_file", "units_col" if "units_col" in base else "sev_col")))
+                       for k in ("output_file", COLUMN[scenario_id] or "output_file")))
     grade = _grade(_start(scenario_id, seed), reference, solution, variant=None)
     assert grade.passed < total
 
@@ -129,8 +132,8 @@ def test_remix_session_keeps_no_answer_key_on_disk(scenario_id):
                         "bills_holdout.csv"}
     data = sorted((s.workspace / "data").glob("*.csv"))
     header = next(csv.reader((s.workspace / sc.demo.input).open()))
-    col = sc.variant.get("sev_col") or sc.variant.get("units_col")
-    assert col in header
+    if COLUMN[scenario_id]:
+        assert sc.variant[COLUMN[scenario_id]] in header
     # Same seed, same data: a remix can be played again with --seed.
     again = _start(scenario_id, 7777)
     for p in data:

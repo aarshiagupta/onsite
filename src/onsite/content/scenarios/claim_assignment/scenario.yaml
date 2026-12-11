@@ -1,0 +1,139 @@
+# Values in {{double braces}} come from the variant in generate_data.py: the
+# original by default, or a random one with `onsite start --remix`.
+id: claim-assignment
+title: Claim Assignment at Lumen Ridge Insurance
+difficulty_base: medium
+time_limit_minutes: 60
+scenario_date: "2026-12-03"           # "today" inside the simulation
+
+company:
+  name: Lumen Ridge Insurance          # fictional
+  industry: regional auto + home insurance
+  description: >
+    New claims come in every morning, and supervisors hand them out to
+    adjusters across six states. A contractor's script hands them out
+    round-robin, and supervisors spend their mornings fixing its mistakes.
+
+opening_message_intent: >
+  Say hi. Supervisors waste every morning fixing the script that assigns new
+  claims to adjusters, and claims sit unassigned until they do. You want
+  something that assigns each new claim to the right adjuster. Mention the
+  new claims are in data/new_claims.csv and the roster is data/adjusters.csv.
+  Be vague about details.
+
+public_facts:                          # any persona may share these freely
+  - This morning's new claims are in data/new_claims.csv. data/adjusters.csv is the adjuster roster from HR, with each adjuster's current open caseload (open_ct). data/pto.csv is the time-off calendar.
+  - The copy of the files they have was pulled on 2026-12-03, so treat 2026-12-03 as today.
+  - Supervisors fix the round-robin script's assignments by hand every morning, and new claims sit unassigned until they do.
+  - When a claim can't safely go to anyone, the team would rather a supervisor handle it by hand than have it go to the wrong person.
+
+hidden_requirements:                   # see SPEC 6.2 for how reveal works
+  - id: output_format
+    topic: how the assignments get into the claims system
+    reveal_when: >
+      The user asks what the output should look like, where results go, how
+      the claims system loads them, or what to do with a claim that can't be
+      assigned.
+    detail: >
+      The intake job loads out/{{output_file}}. It must have exactly these
+      columns: claim_id, adjuster_id, reason. Every new claim gets one row.
+      adjuster_id is the adjuster's ID from the roster, or {{unassigned}}
+      (spelled exactly like that) when nobody can take it, so a supervisor
+      picks it up. reason is one short plain-English sentence.
+    weight: 2
+  - id: licensing
+    topic: who is allowed to work which claims
+    reveal_when: >
+      The user asks who can work a claim, whether location or state matters,
+      about licenses, or what the {{lic_col}} column means.
+    detail: >
+      Adjusters can only work claims in states where they're licensed, and
+      that's the law, not a preference. The {{lic_col}} column lists each
+      adjuster's licensed states. The loss state on the claim is what counts.
+    weight: 2
+  - id: caseload_cap
+    topic: how much work each adjuster can take
+    reveal_when: >
+      The user asks about workload, how many claims someone can have, what
+      open_ct means, or whether anyone is too busy.
+    detail: >
+      Nobody should carry more than {{cap}} open claims. open_ct is what
+      they have now, so new claims can only fill them up to {{cap}} in total.
+      Someone already at or over {{cap}} gets nothing new.
+    weight: 1
+  - id: spanish_claims
+    topic: claims from Spanish-speaking customers
+    reveal_when: >
+      The user asks about the notes, languages, whether all claims are in
+      English, or what the langs column is for.
+    detail: >
+      A lot of our customers write to us in Spanish. If the claim notes are
+      in Spanish, it has to go to an adjuster who speaks Spanish (langs
+      includes ES or Spanish).
+    weight: 1
+  - id: senior_for_injury
+    topic: the {{lvl_col}} column
+    reveal_when: >
+      The user asks what {{lvl_col}} means, about adjuster experience or
+      seniority, which claims are hardest, or what the cov codes mean.
+    detail: >
+      {{lvl_col}} is the adjuster's level: {{lvl_junior}} is junior,
+      {{lvl_mid}} is mid-level and {{lvl_senior}} is senior. Bodily injury
+      claims (cov = BI) must go to a senior adjuster. Anyone can take the
+      other coverages.
+    weight: 1
+  - id: out_today
+    topic: people who are out
+    reveal_when: >
+      The user asks about time off, vacation, the pto file, or who is
+      working today.
+    detail: >
+      Anyone who's out today can't get new claims: their claims would just
+      sit. pto.csv has everyone's time off, past and future too, so only
+      the people out on 2026-12-03 matter. Start and end days are both days
+      off.
+    weight: 1
+
+curveballs:
+  - id: daily_limit
+    topic: how many new claims one person gets in a day
+    trigger: { type: time, at_minute: {{daily_minute}} }
+    message_intent: >
+      Urgent: HR just set a new rule after people burned out. Nobody can be
+      given more than {{daily_max}} new claims in one day, no matter how much
+      room they have.
+    detail: >
+      No adjuster may get more than {{daily_max}} new claims in one day, even
+      if they're well under their caseload limit.
+  - id: tomorrows_file
+    topic: running it on tomorrow's claims
+    trigger: { type: event, event: demo_result, nth: 1 }
+    message_intent: >
+      After seeing the first demo: ask whether it'll work tomorrow morning
+      too, since a new batch of claims comes in every day.
+    detail: >
+      It has to work on any morning's batch, not just today's: a new file
+      with different claims comes in every day.
+
+scope_creep:                           # only fired for personas with behaviors.scope_creep
+  - id: workload_report
+    at_minute: 15
+    request: "can it also show me who's overloaded? I want to see it by team"
+  - id: auto_reassign
+    at_minute: 35
+    request: "when someone calls in sick, can it move their claims to other people automatically"
+
+design_challenges:                     # only fired for personas with behaviors.challenges_design
+  - at_minute: 20
+    challenge: "How do you know you're not sending a claim to someone who can't legally work it?"
+  - at_minute: 40
+    challenge: "What happens if HR adds a state to the roster you've never seen?"
+
+demo:
+  run: "make assign INPUT={input}"     # run in the workspace (or a temp copy for holdout)
+  input: data/new_claims.csv
+  expected_output: out/{{output_file}}
+
+acceptance:
+  tests: acceptance/test_acceptance.py
+  holdout_input: acceptance/new_claims_holdout.csv

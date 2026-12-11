@@ -178,7 +178,7 @@ def list_cmd() -> None:
     console.print()
     console.print(pt)
     if scenarios and personas:
-        s_id = next(iter(scenarios))
+        s_id = "claims-triage" if "claims-triage" in scenarios else next(iter(scenarios))
         p_id = "dana" if "dana" in personas else next(iter(personas))
         console.print(f"\nStart one with: [bold]onsite start {s_id} --persona {p_id}[/bold]")
         if any(remix.can_remix(s.source_dir) for s in scenarios.values()):
