@@ -37,8 +37,8 @@ hidden_requirements:                   # see SPEC 6.2 for how reveal works
     detail: >
       The intake job loads out/{{output_file}}. It must have exactly these
       columns: claim_id, adjuster_id, reason. Every new claim gets one row.
-      adjuster_id is the adjuster's ID from the roster, or {{unassigned}}
-      (spelled exactly like that) when nobody can take it, so a supervisor
+      adjuster_id is the adjuster's ID from the roster, or the word
+      {{unassigned}} when nobody can take it, so a supervisor
       picks it up. reason is one short plain-English sentence.
     weight: 2
   - id: licensing

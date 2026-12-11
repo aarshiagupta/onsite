@@ -43,8 +43,8 @@ hidden_requirements:                   # see SPEC 6.2 for how reveal works
     detail: >
       Anything with a bodily injury is always top priority. After that,
       by severity. Any claim open more than {{age_days}} days is urgent no
-      matter what. Priorities are {{p1}} (drop everything), {{p2}}, {{p3}} and
-      {{p4}} (whenever), spelled exactly like that.
+      matter what. The nightly job only knows four priorities: {{p1}} (drop
+      everything), {{p2}}, {{p3}} and {{p4}} (whenever).
       If they ask how these combine: an injury is {{p1}} even if the claim is
       new; a claim open more than {{age_days}} days with no injury is at least
       {{p2}}. Below that, moderate ones come before minor ones, and how to

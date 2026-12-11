@@ -36,9 +36,9 @@ hidden_requirements:                   # see SPEC 6.2 for how reveal works
     detail: >
       The nightly payments job picks up out/{{output_file}}. It must have
       exactly these columns: bill_id, decision, reason. Every bill gets one
-      row. decision is {{pay}}, {{review}} or {{duplicate}} (spelled exactly
-      like that), and reason is one short plain-English sentence for the
-      reviewer.
+      row. decision is one of the three words the payments job knows:
+      {{pay}}, {{review}} or {{duplicate}}. reason is one short plain-English
+      sentence for the reviewer.
     weight: 2
   - id: duplicate_bills
     topic: bills that get sent more than once
