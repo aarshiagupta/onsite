@@ -3,7 +3,7 @@ name = "onsite"
 version = "0.1.0"
 description = "A terminal practice environment for forward-deployed engineering: an AI customer, a real repo, and a scorecard."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Aarshia Gupta" }]
 dependencies = [

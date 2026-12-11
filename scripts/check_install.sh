@@ -3,9 +3,13 @@
 # and run every command that must work without an API key.
 #   scripts/check_install.sh            # installs from main
 #   ONSITE_REF=<branch|tag|sha> scripts/check_install.sh
+#   CHECK_PYTHON=3.12 scripts/check_install.sh   # another Python (default: 3.10,
+#                                               # the oldest we support and what
+#                                               # the course autograder runs)
 set -euo pipefail
 
-repo="git+https://github.com/aarshiagupta/onsite.git"
+repo="git+https://github.com/aarshiagupta/onsite"
+python="${CHECK_PYTHON:-3.10}"
 [[ -n "${ONSITE_REF:-}" ]] && repo="$repo@$ONSITE_REF"
 
 dir="$(mktemp -d)"
@@ -18,8 +22,8 @@ export ONSITE_HOME="$dir/onsite-home"
 
 step() { printf '\n\033[1m== %s\033[0m\n' "$*"; }
 
-step "uv init"
-uv init -q --name onsite-install-check
+step "uv init (Python $python)"
+uv init -q --python "$python" --name onsite-install-check
 step "uv add $repo"
 uv add -q --refresh-package onsite "$repo"
 

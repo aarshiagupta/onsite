@@ -2,7 +2,6 @@
 
 import shutil
 import subprocess
-import tomllib
 from pathlib import Path
 
 import pytest
@@ -63,6 +62,7 @@ def test_wheel_excludes_match_what_gets_sealed():
     """pyproject's wheel excludes must cover every plain file that gets sealed."""
     from fnmatch import fnmatch
 
+    tomllib = pytest.importorskip("tomllib")  # Python 3.11+
     cfg = tomllib.loads((ROOT / "pyproject.toml").read_text())
     excludes = cfg["tool"]["hatch"]["build"]["targets"]["wheel"]["exclude"]
 
