@@ -389,6 +389,13 @@ uv run onsite replay --sample</pre>
       </div>
     </div>
 
+    <div class="card" style="margin-top:16px">
+      <span class="k">--remix</span>
+      <h3>Played it before? Remix it.</h3>
+      <p>Knowing a scenario's answers ruins it, and the sample session gives claims-triage's away. <code>onsite start claims-triage --remix</code> keeps the same kinds of traps but changes everything you could memorize: the age threshold, which column holds the severity code and which code means an injury (sometimes the order runs backwards), the closed status, the output file and flag column, the priority labels, the sign-off limit, the decision labels and when the curveball lands. The customer's answers, the data and the hidden tests all come from one seed, so <code>--seed 4242</code> plays the same remix again.</p>
+      <div class="tags"><span>30 or 45 days?</span><span>SV3 or A or 1?</span><span>PAY or APPROVE?</span><span>$3,000 or $7,500?</span></div>
+    </div>
+
     <h2 style="margin-top:64px">Three customers, three skills</h2>
     <p class="lede">Same scenario, a different person on the other end.</p>
     <div class="grid g3">
@@ -474,6 +481,8 @@ uv run onsite replay --sample</pre>
         <tr><td><code>onsite replay --sample</code> <span class="badge">no key</span></td><td>Plays the bundled sample session. Add <code>--instant</code> to print it all at once.</td></tr>
         <tr><td><code>onsite start claims-triage --persona dana</code></td><td>Starts a session in tmux. <code>-p marcus</code> or <code>-p priya</code> picks another customer, <code>-m 45</code> sets a 45-minute clock, <code>--no-attach</code> creates it without attaching.</td></tr>
         <tr><td><code>onsite start medical-bills --persona marcus</code></td><td>The second scenario, with a different customer.</td></tr>
+        <tr><td><code>onsite start claims-triage --remix</code></td><td>Same traps, new names, codes, thresholds and timing. The seed is printed at the start.</td></tr>
+        <tr><td><code>onsite start claims-triage --seed 4242</code></td><td>Plays a specific remix again.</td></tr>
         <tr><td><code>onsite demo</code></td><td>Run in your shell pane: runs your solution and the hidden checks, and the customer reacts.</td></tr>
         <tr><td><code>onsite end</code></td><td>Ends the session early. The scorecard appears in the chat pane.</td></tr>
         <tr><td><code>onsite score</code> <span class="badge">no key*</span></td><td>Prints the scorecard for your latest session, or <code>onsite score &lt;session-dir&gt;</code>. <code>--rescore</code> recomputes it. *Without a key, an unscored session gets metrics only.</td></tr>
@@ -490,8 +499,8 @@ uv run onsite replay --sample</pre>
     <h2>Roadmap</h2>
     <details><summary>Unknown mode: scenarios you didn't write</summary>
       <p>Most scenario traps are a handful of reusable types: filters, retyped duplicates, sign-off thresholds, cryptic code columns, unit totals, second languages, date rules, joins, privacy. Each can plant itself in data and test itself. A model writes the story (a domain, a company, column names, rule values, how the customer explains each rule), code builds the data and hidden tests from it, and an automatic check confirms a correct solution passes and each typical mistake fails only its own check. The result is sealed before you play it.</p></details>
-    <details><summary>Remix mode and levels</summary>
-      <p>Remix randomizes what you'd memorize in an existing scenario: thresholds, code names, column names, which requirements are hidden, and when curveballs fire. Levels combine customer difficulty with scenario difficulty (how many hidden requirements, how many curveballs, time limit) and a practice or interview mode.</p></details>
+    <details><summary>Levels</summary>
+      <p>Remix shipped first. Levels would combine customer difficulty with scenario difficulty (how many hidden requirements, how many curveballs, the time limit) and a practice or interview mode.</p></details>
     <details><summary>Progress over time</summary>
       <p><code>onsite stats</code>: scores per skill across sessions, and recurring misses like "never asks about the output format".</p></details>
     <h2 style="margin-top:48px">FAQ</h2>
@@ -500,7 +509,7 @@ uv run onsite replay --sample</pre>
     <details><summary>What does a session cost?</summary>
       <p>A live session uses your own Anthropic API key: a fast model classifies each message, a larger one writes the customer's replies and the final judgment. Replaying a session, <code>list</code> and <code>doctor</code> cost nothing.</p></details>
     <details><summary>Doesn't the sample spoil a scenario?</summary>
-      <p>It spoils claims-triage, since it's a complete session. Play medical-bills fresh.</p></details>
+      <p>It spoils claims-triage, since it's a complete session. Play medical-bills fresh, or play claims-triage with <code>--remix</code>, which changes the answers you just watched.</p></details>
   </div>
 </section>
 
