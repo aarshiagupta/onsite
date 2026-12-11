@@ -62,9 +62,14 @@ def test_wheel_excludes_match_what_gets_sealed():
     """pyproject's wheel excludes must cover every plain file that gets sealed."""
     from fnmatch import fnmatch
 
-    tomllib = pytest.importorskip("tomllib")  # Python 3.11+
-    cfg = tomllib.loads((ROOT / "pyproject.toml").read_text())
-    excludes = cfg["tool"]["hatch"]["build"]["targets"]["wheel"]["exclude"]
+    import re
+
+    # Read the list by hand: tomllib only exists from Python 3.11.
+    text = (ROOT / "pyproject.toml").read_text()
+    section = text.split("[tool.hatch.build.targets.wheel]", 1)[1]
+    block = re.search(r"^exclude = \[(.*?)^\]", section, re.S | re.M).group(1)
+    excludes = re.findall(r'"([^"]+)"', block)
+    assert excludes
 
     def excluded(rel: str) -> bool:  # a file pattern, or everything under a folder pattern
         return any(fnmatch(rel, pat) or fnmatch(rel, pat + "/*") for pat in excludes)
