@@ -160,3 +160,7 @@ uv sync
 uv run pytest -q              # the full suite; never calls the API
 bash scripts/check_install.sh # install from GitHub into a fresh project and smoke-test it
 ```
+
+## License
+
+[MIT](LICENSE)
