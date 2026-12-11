@@ -11,7 +11,7 @@ SCENARIOS_DIR = CONTENT_DIR / "scenarios"
 PERSONAS_DIR = CONTENT_DIR / "personas"
 SAMPLE_SESSIONS_DIR = CONTENT_DIR / "sample_sessions"
 
-MIN_PYTHON = (3, 11)
+MIN_PYTHON = (3, 10)
 
 DEFAULT_MODEL_PERSONA = "claude-sonnet-5-5"
 DEFAULT_MODEL_JUDGE = "claude-sonnet-5-5"

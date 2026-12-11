@@ -84,3 +84,11 @@ def test_workspace_tells_agents_to_stay_inside():
     tracked = subprocess.run(["git", "ls-files"], cwd=s.workspace, capture_output=True,
                              text=True).stdout.split()
     assert "AGENTS.md" in tracked and "CLAUDE.md" in tracked
+
+
+def test_doctor_and_pyproject_agree_on_the_oldest_python():
+    import re
+
+    text = (ROOT / "pyproject.toml").read_text()
+    major, minor = re.search(r'requires-python = ">=(\d+)\.(\d+)"', text).groups()
+    assert config.MIN_PYTHON == (int(major), int(minor))
