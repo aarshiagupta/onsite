@@ -110,8 +110,8 @@ MISTAKES = {
     "ignores the loss date": ('elif service < date.fromisoformat(claim["loss_date"]):',
                               "elif False:", {"service_dates"}),
     "puts the patient in the reason": (
-        'decisions[i] = ("PAY", f"Open claim, total ${unit * units:,.2f}.")',
-        'decisions[i] = ("PAY", f"Pay {b[\'patient_name\']}.")', {"patient_privacy"}),
+        'decisions[i] = (PAY, f"Open claim, total ${unit * units:,.2f}.")',
+        'decisions[i] = (PAY, f"Pay {b[\'patient_name\']}.")', {"patient_privacy"}),
     "no sign-off limit": ("elif unit * units > LIMIT:", "elif False:",
                           {"review_limit", "svc_ct_meaning"}),
     "dedupes on raw text": (

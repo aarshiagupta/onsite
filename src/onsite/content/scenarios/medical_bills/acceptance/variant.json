@@ -1,0 +1,10 @@
+{
+  "limit": 5000,
+  "limit_text": "$5,000",
+  "units_col": "svc_ct",
+  "pay": "PAY",
+  "review": "REVIEW",
+  "duplicate": "DUPLICATE",
+  "output_file": "bill_decisions.csv",
+  "privacy_minute": 22
+}

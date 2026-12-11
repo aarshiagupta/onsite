@@ -4,43 +4,76 @@ Seeded and standard-library only, so the output is byte-for-byte reproducible:
 
     python generate_data.py                 # writes next to this file
     python generate_data.py --out-root DIR  # writes the same tree under DIR
+    python generate_data.py --remix 1234 --out-root DIR   # a remixed variant
 
 Writes:
     workspace/data/claims.csv          the injury claims the bills belong to
     workspace/data/bills.csv           ~1,250 rows: this week's intake export
     acceptance/bills_holdout.csv       ~330 rows: "tomorrow's" intake, same quirks
     acceptance/ground_truth.csv        one row per bill in both files
+    acceptance/variant.json            the values the hidden tests check against
 
 Planted on purpose: resent bills with new bill numbers and reformatted fields,
 claim IDs in three spellings, three date formats, dollar strings, an `amount`
 that is per unit with the unit count in a cryptic `svc_ct` column, bills on
 closed or unknown claims, treatment dated before the accident, big surgical
 bills, a few broken rows, and patient names in the notes.
+
+Remix (`onsite start --remix`) keeps the traps but changes the sign-off limit,
+the unit-count column, the decision labels, the output file and when the
+privacy curveball lands. The default variant reproduces the original files.
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import json
 import math
 import random
 from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from pathlib import Path
+from typing import Any
 
 SCENARIO_DATE = date(2026, 12, 2)
 HERE = Path(__file__).resolve().parent
-LIMIT = 5000.0
 
 CLAIMS_SEED, N_CLAIMS = 7, 320
 MAIN = dict(name="main", seed=77, n_bills=1190, id_lo=400_000)
 HOLDOUT = dict(name="holdout", seed=7777, n_bills=315, id_lo=700_000)
 
 CLAIM_COLUMNS = ["claim_id", "loss_date", "status", "region"]
-BILL_COLUMNS = [
-    "bill_id", "claim_id", "patient_name", "provider", "service_date", "received_date",
-    "cpt", "description", "amount", "svc_ct", "notes",
-]
+DEFAULT_VARIANT: dict[str, Any] = {
+    "limit": 5000, "limit_text": "$5,000",
+    "units_col": "svc_ct",
+    "pay": "PAY", "review": "REVIEW", "duplicate": "DUPLICATE",
+    "output_file": "bill_decisions.csv",
+    "privacy_minute": 22,
+}
+LIMITS = [3000, 5000, 7500]
+UNITS_COLS = ["svc_ct", "qty_bld", "uom_ct"]
+DECISION_LABELS = [("PAY", "REVIEW", "DUPLICATE"), ("APPROVE", "HOLD", "DUPLICATE"),
+                   ("PAY", "MANUAL", "RESENT")]
+OUTPUTS = ["bill_decisions.csv", "payment_decisions.csv", "bill_review.csv"]
+
+
+def pick_variant(rng: random.Random) -> dict[str, Any]:
+    """A random variant. Uses its own rng, so the data stays the same per seed."""
+    limit = rng.choice(LIMITS)
+    pay, review, duplicate = rng.choice(DECISION_LABELS)
+    return {
+        "limit": limit, "limit_text": f"${limit:,}",
+        "units_col": rng.choice(UNITS_COLS),
+        "pay": pay, "review": review, "duplicate": duplicate,
+        "output_file": rng.choice(OUTPUTS),
+        "privacy_minute": rng.randint(16, 30),
+    }
+
+
+def bill_columns(v: dict[str, Any]) -> list[str]:
+    return ["bill_id", "claim_id", "patient_name", "provider", "service_date",
+            "received_date", "cpt", "description", "amount", v["units_col"], "notes"]
 GT_COLUMNS = [
     "dataset", "bill_id", "claim_id", "claim_known", "claim_open", "is_duplicate",
     "has_resend", "total", "unit_over_limit", "unit_trap", "before_loss", "is_broken",
@@ -172,8 +205,8 @@ def price(rng: random.Random, lo: float, hi: float) -> float:
 # --------------------------------------------------------------------------- generation
 
 
-def make_claims() -> list[Claim]:
-    rng = random.Random(CLAIMS_SEED)
+def make_claims(seed: int = CLAIMS_SEED) -> list[Claim]:
+    rng = random.Random(seed)
     nums = rng.sample(range(200_000, 260_000), N_CLAIMS)
     claims = []
     for n in nums:
@@ -187,7 +220,7 @@ def make_claims() -> list[Claim]:
     return claims
 
 
-def make_bills(spec: dict, claims: list[Claim]) -> list[Bill]:
+def make_bills(spec: dict, claims: list[Claim], limit: float) -> list[Bill]:
     rng = random.Random(spec["seed"])
     bill_nums = iter(rng.sample(range(spec["id_lo"], spec["id_lo"] + 90_000), spec["n_bills"] * 2))
     base: list[Bill] = []
@@ -203,13 +236,14 @@ def make_bills(spec: dict, claims: list[Claim]) -> list[Bill]:
         r = rng.random()
         if r < 0.04:
             cpt, desc, (lo, hi), provs = rng.choice(SURGERY)
-            unit, units = price(rng, lo, hi), 1
+            lo = max(lo, limit * 1.2)   # over the limit on their own, whatever it is
+            unit, units = price(rng, lo, max(hi, lo * 1.5)), 1
         elif r < 0.08:
             pick = rng.choice(UNIT_TRAP_CODES)
             code = next(c for c in CODES if c[0] == pick)
             cpt, desc, (lo, hi), _, provs = code
             unit = price(rng, lo, hi)
-            units = math.ceil((LIMIT + 1) / unit) + rng.randint(0, 3)
+            units = math.ceil((limit + 1) / unit) + rng.randint(0, 3)
         else:
             cpt, desc, (lo, hi), max_units, provs = rng.choice(CODES)
             unit, units = price(rng, lo, hi), rng.randint(1, max_units)
@@ -265,7 +299,7 @@ def _key(b: Bill) -> tuple:
     return (b.claim_id, b.provider, b.service_date, b.cpt, b.unit, b.units)
 
 
-def truth_rows(dataset: str, bills: list[Bill]) -> list[dict[str, str]]:
+def truth_rows(dataset: str, bills: list[Bill], limit: float) -> list[dict[str, str]]:
     resent = has_resend(bills)
     tf = lambda v: "true" if v else "false"  # noqa: E731
     rows = []
@@ -275,10 +309,10 @@ def truth_rows(dataset: str, bills: list[Bill]) -> list[dict[str, str]]:
         known = b.claim is not None
         is_open = known and b.claim.status == "open"
         before = (not broken and known and b.service_date < b.claim.loss_date)
-        unit_over = b.unit is not None and b.unit > LIMIT
-        trap = b.unit is not None and not unit_over and total > LIMIT
+        unit_over = b.unit is not None and b.unit > limit
+        trap = b.unit is not None and not unit_over and total > limit
         clean = (not broken and known and is_open and not b.is_duplicate and not before
-                 and total <= LIMIT)
+                 and total <= limit)
         rows.append({
             "dataset": dataset, "bill_id": b.bill_id, "claim_id": b.claim_id,
             "claim_known": tf(known), "claim_open": tf(is_open),
@@ -292,7 +326,7 @@ def truth_rows(dataset: str, bills: list[Bill]) -> list[dict[str, str]]:
     return rows
 
 
-def bill_rows(bills: list[Bill], seed: int) -> list[dict[str, str]]:
+def bill_rows(bills: list[Bill], seed: int, v: dict[str, Any]) -> list[dict[str, str]]:
     rng = random.Random(seed + 1)
     return [{
         "bill_id": b.bill_id,
@@ -304,7 +338,7 @@ def bill_rows(bills: list[Bill], seed: int) -> list[dict[str, str]]:
         "cpt": b.cpt,
         "description": b.description,
         "amount": fmt_amount(rng, b.unit),
-        "svc_ct": str(b.units),
+        v["units_col"]: str(b.units),
         "notes": b.notes,
     } for b in bills]
 
@@ -317,23 +351,40 @@ def write_csv(path: Path, columns: list[str], rows: list[dict[str, str]]) -> Non
         w.writerows(rows)
 
 
+def generate(out_root: Path = HERE, variant: dict[str, Any] | None = None,
+             seed: int | None = None) -> list[Path]:
+    """Write the data. seed=None uses the original seeds; a remix passes its own."""
+    v = variant or DEFAULT_VARIANT
+    main, hold, claims_seed = dict(MAIN), dict(HOLDOUT), CLAIMS_SEED
+    if seed is not None:
+        main["seed"], hold["seed"], claims_seed = seed * 10 + 1, seed * 10 + 2, seed * 10 + 3
+    claims = make_claims(claims_seed)
+    paths = [out_root / "workspace/data/claims.csv", out_root / "workspace/data/bills.csv",
+             out_root / "acceptance/bills_holdout.csv", out_root / "acceptance/ground_truth.csv",
+             out_root / "acceptance/variant.json"]
+    write_csv(paths[0], CLAIM_COLUMNS, [
+        {"claim_id": c.claim_id, "loss_date": c.loss_date.isoformat(), "status": c.status,
+         "region": c.region} for c in claims])
+    truth = []
+    for spec, path in ((main, paths[1]), (hold, paths[2])):
+        bills = make_bills(spec, claims, v["limit"])
+        write_csv(path, bill_columns(v), bill_rows(bills, spec["seed"], v))
+        truth += truth_rows(spec["name"], bills, v["limit"])
+    write_csv(paths[3], GT_COLUMNS, truth)
+    paths[4].write_text(json.dumps(v, indent=2) + "\n", encoding="utf-8")
+    return paths
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out-root", type=Path, default=HERE,
                     help="directory to write workspace/ and acceptance/ into")
-    root = ap.parse_args().out_root
-
-    claims = make_claims()
-    write_csv(root / "workspace/data/claims.csv", CLAIM_COLUMNS, [
-        {"claim_id": c.claim_id, "loss_date": c.loss_date.isoformat(), "status": c.status,
-         "region": c.region} for c in claims])
-    truth = []
-    for spec, path in ((MAIN, root / "workspace/data/bills.csv"),
-                       (HOLDOUT, root / "acceptance/bills_holdout.csv")):
-        bills = make_bills(spec, claims)
-        write_csv(path, BILL_COLUMNS, bill_rows(bills, spec["seed"]))
-        truth += truth_rows(spec["name"], bills)
-    write_csv(root / "acceptance/ground_truth.csv", GT_COLUMNS, truth)
+    ap.add_argument("--remix", type=int, default=None, metavar="SEED",
+                    help="write a remixed variant instead of the original")
+    args = ap.parse_args()
+    variant = None if args.remix is None else pick_variant(random.Random(args.remix))
+    for p in generate(args.out_root, variant, args.remix):
+        print(f"wrote {p}")
 
 
 if __name__ == "__main__":

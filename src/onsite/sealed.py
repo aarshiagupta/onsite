@@ -29,10 +29,11 @@ HEADER = (
 SEALED_GLOBS = [
     "scenarios/*/scenario.yaml",
     "scenarios/*/acceptance/**/*",
+    "scenarios/*/generate_data.py",   # remix runs it, and it describes every trap
     "sample_sessions/**/*",
 ]
 # Dev-only files that never ship at all.
-UNSHIPPED_GLOBS = ["scenarios/*/generate_data.py"]
+UNSHIPPED_GLOBS: list[str] = []
 SKIP_NAMES = {"__pycache__", ".DS_Store"}
 
 

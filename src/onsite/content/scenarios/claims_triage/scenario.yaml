@@ -1,3 +1,5 @@
+# Values in {{double braces}} come from the variant in generate_data.py: the
+# original by default, or a random one with `onsite start --remix`.
 id: claims-triage
 title: Claims Triage at Lumen Ridge Insurance
 difficulty_base: medium
@@ -27,10 +29,11 @@ hidden_requirements:                   # see SPEC 6.2 for how reveal works
     topic: which claims should be included
     reveal_when: >
       The user asks which claims should be triaged, whether closed or
-      finished claims matter, or what the status column means.
+      finished claims matter, or what the status column or its values mean.
     detail: >
-      Only open and pending claims matter. Closed ones are in the export
-      by accident and should be left out entirely.
+      Only open and pending claims matter. Claims with status
+      "{{closed_status}}" are finished: they're in the export by accident and
+      should be left out entirely.
     weight: 1
   - id: priority_rule
     topic: how claims should be prioritized
@@ -39,13 +42,14 @@ hidden_requirements:                   # see SPEC 6.2 for how reveal works
       means to them, or what should go first.
     detail: >
       Anything with a bodily injury is always top priority. After that,
-      by severity. Any claim open more than 30 days is urgent no matter
-      what. Priorities are P1 (drop everything) to P4 (whenever).
-      If they ask how these combine: an injury is P1 even if the claim is
-      new; a claim open more than 30 days with no injury is at least P2.
-      Below that, moderate ones come before minor ones, and how to split
-      P2-P4 is up to the engineer. P1 should stay rare enough to mean
-      "drop everything": if most claims are P1, the list is useless.
+      by severity. Any claim open more than {{age_days}} days is urgent no
+      matter what. Priorities are {{p1}} (drop everything), {{p2}}, {{p3}} and
+      {{p4}} (whenever), spelled exactly like that.
+      If they ask how these combine: an injury is {{p1}} even if the claim is
+      new; a claim open more than {{age_days}} days with no injury is at least
+      {{p2}}. Below that, moderate ones come before minor ones, and how to
+      split {{p2}}-{{p4}} is up to the engineer. {{p1}} should stay rare enough
+      to mean "drop everything": if most claims are {{p1}}, the list is useless.
     weight: 2
   - id: output_format
     topic: how the output will be used
@@ -53,19 +57,21 @@ hidden_requirements:                   # see SPEC 6.2 for how reveal works
       The user asks how the team will use the results, what format they
       need, or where the output should go.
     detail: >
-      The nightly job picks up out/triaged_claims.csv. It must have
-      exactly these columns: claim_id, priority, reason, needs_human.
-      reason is one short plain-English sentence for the adjuster.
+      The nightly job picks up out/{{output_file}}. It must have
+      exactly these columns: claim_id, priority, reason, {{flag_col}}.
+      reason is one short plain-English sentence for the adjuster, and
+      {{flag_col}} is true when a person needs to look at the claim.
     weight: 2
   - id: adj_cd_meaning
-    topic: the adj_cd column
+    topic: the {{sev_col}} column
     reveal_when: >
-      The user asks what adj_cd means, asks about unexplained columns or
-      codes in the data, or asks what the SV1/SV2/SV3 values mean or which
-      one is most severe.
+      The user asks what {{sev_col}} means, asks about unexplained columns or
+      codes in the data, or asks what the {{sev_minor}}/{{sev_moderate}}/{{sev_injury}}
+      values mean or which one is most severe.
     detail: >
-      adj_cd is the first adjuster's severity code: SV1 minor, SV2
-      moderate, SV3 means bodily injury was reported at first notice.
+      {{sev_col}} is the first adjuster's severity code: {{sev_minor}} minor,
+      {{sev_moderate}} moderate, and {{sev_injury}} means bodily injury was
+      reported at first notice.
     weight: 1
   - id: spanish_notes
     topic: the notes field
@@ -89,14 +95,14 @@ hidden_requirements:                   # see SPEC 6.2 for how reveal works
 curveballs:
   - id: no_auto_reject
     topic: claims where a lawyer is involved
-    trigger: { type: time, at_minute: 25 }
+    trigger: { type: time, at_minute: {{lawyer_minute}} }
     message_intent: >
       Urgent: legal just said the system must never reject or deny a
       claim on its own, and anything mentioning an attorney or lawyer
       must go to a human.
     detail: >
       No priority may mean "reject". Any claim whose notes mention an
-      attorney/lawyer/abogado must have needs_human = true.
+      attorney/lawyer/abogado must have {{flag_col}} = true.
   - id: tomorrows_file
     topic: running it on a fresh export
     trigger: { type: event, event: demo_result, nth: 1 }
@@ -124,7 +130,7 @@ design_challenges:                     # only fired for personas with behaviors.
 demo:
   run: "make triage INPUT={input}"     # run in the workspace (or a temp copy for holdout)
   input: data/claims.csv
-  expected_output: out/triaged_claims.csv
+  expected_output: out/{{output_file}}
 
 acceptance:
   tests: acceptance/test_acceptance.py

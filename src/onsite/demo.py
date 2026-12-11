@@ -18,7 +18,7 @@ import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from onsite import sealed
+from onsite import remix, sealed
 from onsite.models import Scenario
 
 DEFAULT_TIMEOUT = 300
@@ -114,13 +114,30 @@ def run_solution(
     return RunResult(command, rc, stdout, stderr, timed_out, output.is_file())
 
 
-def prepare_holdout_copy(scenario: Scenario, workspace: Path, dest: Path) -> str:
+def answer_key(scenario: Scenario, dest: Path) -> Path:
+    """Unseal the hidden tests and data into dest. A remix's data is generated
+    from its seed here, so it never sits on disk outside a grading run."""
+    acc = sealed.materialize(scenario.acceptance_tests_path.parent, dest)
+    if scenario.remix_seed is not None:
+        with tempfile.TemporaryDirectory(prefix="onsite-remix-") as tmp:
+            root = remix.generate(scenario.source_dir, scenario.variant, scenario.remix_seed,
+                                  Path(tmp))
+            for p in (root / "acceptance").iterdir():
+                shutil.copyfile(p, acc / p.name)
+    return acc
+
+
+def prepare_holdout_copy(scenario: Scenario, workspace: Path, dest: Path,
+                         key: Path | None = None) -> str:
     """Copy the workspace to dest with the holdout export dropped in next to the
     main input. Returns the holdout input path relative to dest."""
     shutil.copytree(workspace, dest, ignore=COPY_IGNORE, symlinks=True)
     holdout_rel = Path(scenario.demo.input).parent / scenario.holdout_input_path.name
     (dest / holdout_rel).parent.mkdir(parents=True, exist_ok=True)
-    sealed.copy_file(scenario.holdout_input_path, dest / holdout_rel)
+    if key is None:
+        sealed.copy_file(scenario.holdout_input_path, dest / holdout_rel)
+    else:
+        shutil.copyfile(key / scenario.holdout_input_path.name, dest / holdout_rel)
     return holdout_rel.as_posix()
 
 
@@ -130,10 +147,10 @@ def run_acceptance(
     holdout_output: Path,
     scratch: Path,
     timeout: float = DEFAULT_TIMEOUT,
+    key: Path | None = None,
 ) -> list[TestResult]:
     """Run the hidden tests from a scratch copy, so pytest never writes into the package."""
-    src = scenario.acceptance_tests_path.parent
-    acc = sealed.materialize(src, scratch / "acceptance")
+    acc = key or answer_key(scenario, scratch / "acceptance")
     (scratch / "pytest.ini").write_text("[pytest]\n", encoding="utf-8")
     results_json = scratch / "results.json"
     env = {
@@ -171,10 +188,11 @@ def grade_workspace(
     with tempfile.TemporaryDirectory(prefix="onsite-demo-") as tmp:
         scratch = scratch or Path(tmp)
         scratch.mkdir(parents=True, exist_ok=True)
+        key = answer_key(scenario, scratch / "acceptance")
         main = run_solution(scenario, workspace, env=env, timeout=timeout)
 
         hold_ws = scratch / "holdout_workspace"
-        holdout_rel = prepare_holdout_copy(scenario, workspace, hold_ws)
+        holdout_rel = prepare_holdout_copy(scenario, workspace, hold_ws, key)
         holdout = run_solution(scenario, hold_ws, holdout_rel, env=env, timeout=timeout)
 
         results = run_acceptance(
@@ -183,6 +201,7 @@ def grade_workspace(
             holdout_output=hold_ws / scenario.demo.expected_output,
             scratch=scratch,
             timeout=timeout,
+            key=key,
         )
         return Grade(main=main, holdout=holdout, results=results)
 

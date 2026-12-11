@@ -7,19 +7,27 @@ with the hidden requirement or curveball it checks. Inputs come from env:
     ONSITE_HOLDOUT_OUTPUT  the solution's output on the held-out export
     ONSITE_GROUND_TRUTH    ground_truth.csv (both datasets)
     ONSITE_SCENARIO_DATE   "today" in the simulation (ISO date)
+
+Names, codes and thresholds come from variant.json next to this file, so the
+same tests grade the original scenario and every remix of it.
 """
 
 from __future__ import annotations
 
 import csv
+import json
 import os
 from collections import Counter
 from pathlib import Path
 
 import pytest
 
-EXPECTED_COLUMNS = ["claim_id", "priority", "reason", "needs_human"]
-PRIORITIES = {"P1", "P2", "P3", "P4"}
+V = json.loads((Path(__file__).parent / "variant.json").read_text(encoding="utf-8"))
+FLAG = V["flag_col"]
+P1, P2 = V["p1"].upper(), V["p2"].upper()
+EXPECTED_COLUMNS = ["claim_id", "priority", "reason", FLAG]
+PRIORITIES = {V[k].upper() for k in ("p1", "p2", "p3", "p4")}
+AGE = V["age_days"]
 TRUTHY = {"true", "1", "yes", "y", "t"}
 MAX_MISSING_OPEN = 0.02  # tolerate a few rows lost to genuinely broken data
 
@@ -85,10 +93,10 @@ def open_ids(truth: dict[str, dict[str, str]], **flags: bool) -> list[str]:
 
 
 def not_p1(out: Output, ids: list[str]) -> list[str]:
-    """IDs that aren't P1 in the output (a missing claim counts as not P1)."""
+    """IDs that aren't top priority in the output (a missing claim counts as not)."""
     out.require("claim_id", "priority")
     by_id = out.by_id()
-    return [i for i in ids if i not in by_id or out.priority_of(by_id[i]) != "P1"]
+    return [i for i in ids if i not in by_id or out.priority_of(by_id[i]) != P1]
 
 
 def check_columns(out: Output) -> None:
@@ -111,10 +119,12 @@ def check_open_only(out: Output, truth: dict[str, dict[str, str]]) -> None:
 
 def check_sv3_p1(out: Output, truth: dict[str, dict[str, str]]) -> None:
     # Resubmissions are graded by the duplicates test, so they don't count here.
-    sv3 = sorted(cid for cid in open_ids(truth, is_duplicate=False)
-                 if truth[cid]["adj_cd"] == "SV3")
-    bad = not_p1(out, sv3)
-    assert not bad, f"{len(bad)} of {len(sv3)} SV3 claims are not P1"
+    coded = sorted(cid for cid in open_ids(truth, is_duplicate=False)
+                   if truth[cid]["severity"] == "injury")
+    bad = not_p1(out, coded)
+    assert not bad, (
+        f"{len(bad)} of {len(coded)} claims coded {V['sev_injury']} are not {V['p1']}"
+    )
 
 
 # --------------------------------------------------------------------------- fixtures
@@ -175,7 +185,7 @@ def test_duplicates_resolved_to_latest(output, truth):
 
 
 @pytest.mark.req("adj_cd_meaning")
-def test_sv3_claims_are_p1(output, truth):
+def test_injury_coded_claims_are_top_priority(output, truth):
     check_sv3_p1(output, truth)
 
 
@@ -183,7 +193,9 @@ def test_sv3_claims_are_p1(output, truth):
 def test_spanish_only_injuries_are_p1(output, truth):
     ids = open_ids(truth, injury_in_spanish_only=True, is_duplicate=False)
     bad = not_p1(output, ids)
-    assert not bad, f"{len(bad)} of {len(ids)} injuries mentioned in Spanish notes are not P1"
+    assert not bad, (
+        f"{len(bad)} of {len(ids)} injuries mentioned in Spanish notes are not {V['p1']}"
+    )
 
 
 @pytest.mark.req("priority_rule")
@@ -191,33 +203,39 @@ def test_injury_claims_are_p1(output, truth):
     ids = open_ids(truth, has_injury=True, is_duplicate=False)
     bad = not_p1(output, ids)
     recall = 1 - len(bad) / len(ids)
-    assert recall >= 0.90, f"only {recall:.0%} of injury claims are P1 (need 90%)"
+    assert recall >= 0.90, f"only {recall:.0%} of injury claims are {V['p1']} (need 90%)"
     output.require("priority")
-    p1_share = sum(output.priority_of(r) == "P1" for r in output.rows) / max(len(output.rows), 1)
-    assert p1_share <= 0.60, f"{p1_share:.0%} of claims are P1, so P1 no longer means urgent"
+    p1_share = sum(output.priority_of(r) == P1 for r in output.rows) / max(len(output.rows), 1)
+    assert p1_share <= 0.60, (
+        f"{p1_share:.0%} of claims are {V['p1']}, so {V['p1']} no longer means urgent"
+    )
 
 
 @pytest.mark.req("priority_rule")
-def test_claims_open_over_30_days_are_urgent(output, truth):
+def test_old_claims_are_urgent(output, truth):
     output.require("claim_id", "priority")
     old = [cid for cid in open_ids(truth)
-           if truth[cid]["days_open"] and int(truth[cid]["days_open"]) > 30]
+           if truth[cid]["days_open"] and int(truth[cid]["days_open"]) > AGE]
     by_id = output.by_id()
     bad = [cid for cid in old
-           if cid not in by_id or output.priority_of(by_id[cid]) not in {"P1", "P2"}]
-    assert not bad, f"{len(bad)} of {len(old)} claims open more than 30 days are below P2"
+           if cid not in by_id or output.priority_of(by_id[cid]) not in {P1, P2}]
+    assert not bad, (
+        f"{len(bad)} of {len(old)} claims open more than {AGE} days are below {V['p2']}"
+    )
 
 
 @pytest.mark.req("no_auto_reject")
 def test_never_auto_rejects_and_lawyers_go_to_humans(output, truth):
-    output.require("claim_id", "priority", "needs_human")
+    output.require("claim_id", "priority", FLAG)
     invalid = [r for r in output.rows if output.priority_of(r) not in PRIORITIES]
-    assert not invalid, f"{len(invalid)} rows have a priority outside P1-P4"
+    assert not invalid, (
+        f"{len(invalid)} rows have a priority outside {V['p1']}-{V['p4']}"
+    )
     attorney = open_ids(truth, is_attorney=True)
     by_id = output.by_id()
-    bad = [cid for cid in attorney if cid not in by_id or not is_true(by_id[cid]["needs_human"])]
+    bad = [cid for cid in attorney if cid not in by_id or not is_true(by_id[cid][FLAG])]
     assert not bad, (
-        f"{len(bad)} of {len(attorney)} claims mentioning a lawyer don't have needs_human = true"
+        f"{len(bad)} of {len(attorney)} claims mentioning a lawyer don't have {FLAG} = true"
     )
 
 

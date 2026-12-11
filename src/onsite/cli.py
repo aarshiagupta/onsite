@@ -13,7 +13,7 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
-from onsite import __version__, config, loader
+from onsite import __version__, config, loader, remix
 
 app = typer.Typer(
     name="onsite",
@@ -181,6 +181,9 @@ def list_cmd() -> None:
         s_id = next(iter(scenarios))
         p_id = "dana" if "dana" in personas else next(iter(personas))
         console.print(f"\nStart one with: [bold]onsite start {s_id} --persona {p_id}[/bold]")
+        if any(remix.can_remix(s.source_dir) for s in scenarios.values()):
+            console.print("Played it before? Add [bold]--remix[/bold] to change the names, "
+                          "codes and thresholds you might remember.")
 
 
 def _require_api_key() -> None:
@@ -202,12 +205,14 @@ def chat(
         None, "--scenario", help="Start a new session for this scenario (no tmux)."),
     persona: str = typer.Option("dana", "--persona", help="Persona for a new session."),
     minutes: int = typer.Option(None, "--minutes", help="Time limit for a new session."),
+    remix: bool = typer.Option(False, "--remix", help="Remix the new session's scenario."),
     debug: bool = typer.Option(
         False, "--debug", help="Show reveal/mood decisions after each message."),
 ) -> None:
     """Chat with the customer. `onsite start` runs this in the left pane."""
     import asyncio
 
+    from onsite import remix as remixing
     from onsite import session as sessions
     from onsite.engine.conversation import Conversation
     from onsite.llm import AnthropicLLM, LLMError
@@ -217,11 +222,12 @@ def chat(
         if session_path is not None:
             s = sessions.load_session(session_path)
         elif scenario is not None:
+            seed = remixing.new_seed() if remix else None
             s = sessions.create_session(
-                loader.get_scenario(scenario), loader.get_persona(persona), minutes=minutes)
+                loader.get_scenario(scenario, seed), loader.get_persona(persona), minutes=minutes)
         else:
             s = sessions.find_current_session()
-        sc = loader.get_scenario(s.state.scenario_id)
+        sc = loader.scenario_for(s.state)
         p = loader.get_persona(s.state.persona_id)
         llm = AnthropicLLM()
     except (loader.ContentError, sessions.SessionError, LLMError) as e:
@@ -249,8 +255,14 @@ def start(
     persona: str = typer.Option("dana", "--persona", "-p", help="dana, marcus or priya."),
     minutes: int = typer.Option(None, "--minutes", "-m", help="Time limit (default: scenario's)."),
     attach: bool = typer.Option(True, "--attach/--no-attach", help="Attach to tmux after setup."),
+    remix: bool = typer.Option(
+        False, "--remix", help="Change the names, codes, thresholds and timing you could "
+        "have memorized. Same kinds of traps, different answers."),
+    seed: int = typer.Option(
+        None, "--seed", help="Play a specific remix again (implies --remix)."),
 ) -> None:
     """Start a session: chat on the left, your shell in the customer's repo on the right."""
+    from onsite import remix as remixing
     from onsite import session as sessions
     from onsite import tmux
 
@@ -260,14 +272,20 @@ def start(
               "  Or watch a recorded session: [bold]onsite replay --sample[/bold]")
     if shutil.which("git") is None:
         console.print("[yellow]![/yellow] git isn't installed, so your commits won't be tracked.")
+    if remix and seed is None:
+        seed = remixing.new_seed()
     try:
-        sc, p = loader.get_scenario(scenario), loader.get_persona(persona)
+        sc, p = loader.get_scenario(scenario, seed), loader.get_persona(persona)
     except loader.ContentError as e:
         _fail(str(e))
 
     s = sessions.create_session(sc, p, minutes=minutes)
-    console.print(f"[green]✓[/green] {sc.title} with [bold]{p.name}[/bold] ({p.role}), "
+    console.print(f"[green]✓[/green] {sc.label} with [bold]{p.name}[/bold] ({p.role}), "
                   f"{s.state.time_limit_minutes} minutes.")
+    if seed is not None:
+        console.print("  [bold]Remix[/bold]: same kinds of traps, but names, codes, thresholds "
+                      "and timing differ from the original. Don't trust what you remember: ask. "
+                      f"Replay this remix with [bold]--seed {seed}[/bold].")
     console.print(f"  Session: [dim]{s.dir}[/dim]")
     console.print("  [bold]Left pane[/bold]: chat with the customer. "
                   "[bold]Right pane[/bold]: your shell in their repo. "
@@ -293,7 +311,7 @@ def demo() -> None:
 
     try:
         s = sessions.find_current_session()
-        sc, p = loader.get_scenario(s.state.scenario_id), loader.get_persona(s.state.persona_id)
+        sc, p = loader.scenario_for(s.state), loader.get_persona(s.state.persona_id)
     except (sessions.SessionError, loader.ContentError) as e:
         _fail(str(e))
     if sessions.is_ended(s):
@@ -372,7 +390,7 @@ def score(
             if not all_sessions:
                 raise sessions.SessionError("No sessions yet. Try `onsite replay --sample`.")
             s = all_sessions[0]
-        sc, p = loader.get_scenario(s.state.scenario_id), loader.get_persona(s.state.persona_id)
+        sc, p = loader.scenario_for(s.state), loader.get_persona(s.state.persona_id)
     except (sessions.SessionError, loader.ContentError) as e:
         _fail(str(e))
 
@@ -430,7 +448,7 @@ def _replay(session_dir: Path, speed: float, instant: bool, sample: bool) -> Non
     if started is None:
         _fail(f"{session_dir} has no session events to replay.")
     try:
-        scn = loader.get_scenario(started.data["scenario"])
+        scn = loader.get_scenario(started.data["scenario"], started.data.get("remix_seed"))
         per = loader.get_persona(started.data["persona"])
     except (KeyError, loader.ContentError) as e:
         _fail(f"Can't replay {session_dir}: {e}")

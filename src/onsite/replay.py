@@ -149,7 +149,7 @@ def play(
         raise ReplayError(f"No events in {session_dir}. Is that a session directory?")
     r = Replayer(scenario, persona, console)
     console.print(Panel.fit(
-        f"[bold]{escape(scenario.title)}[/bold]\n"
+        f"[bold]{escape(scenario.label)}[/bold]\n"
         f"Customer: {escape(persona.name)}, {escape(persona.role)} "
         f"({escape(persona.difficulty)})",
         title="replay", border_style="magenta"))

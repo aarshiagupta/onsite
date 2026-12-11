@@ -1,3 +1,5 @@
+# Values in {{double braces}} come from the variant in generate_data.py: the
+# original by default, or a random one with `onsite start --remix`.
 id: medical-bills
 title: Medical Bill Review at Lumen Ridge Insurance
 difficulty_base: medium
@@ -32,10 +34,11 @@ hidden_requirements:                   # see SPEC 6.2 for how reveal works
       the team or the payments job will use them, or what the possible
       decisions are.
     detail: >
-      The nightly payments job picks up out/bill_decisions.csv. It must have
+      The nightly payments job picks up out/{{output_file}}. It must have
       exactly these columns: bill_id, decision, reason. Every bill gets one
-      row. decision is PAY, REVIEW or DUPLICATE, and reason is one short
-      plain-English sentence for the reviewer.
+      row. decision is {{pay}}, {{review}} or {{duplicate}} (spelled exactly
+      like that), and reason is one short plain-English sentence for the
+      reviewer.
     weight: 2
   - id: duplicate_bills
     topic: bills that get sent more than once
@@ -47,7 +50,7 @@ hidden_requirements:                   # see SPEC 6.2 for how reveal works
       paid yet. Same claim, same provider, same date of service, same code
       and same amount means it's the same bill, even if it's typed a bit
       differently. The first one received is the real one; mark the later
-      copies DUPLICATE so nothing is paid twice.
+      copies {{duplicate}} so nothing is paid twice.
     weight: 2
   - id: open_claims
     topic: which bills can be paid at all
@@ -58,7 +61,7 @@ hidden_requirements:                   # see SPEC 6.2 for how reveal works
     detail: >
       We only pay bills on claims that are still open. A bill on a closed
       claim, or with a claim number that isn't in our claims list, goes to
-      REVIEW.
+      {{review}}.
     weight: 1
   - id: review_limit
     topic: what a person needs to sign off on
@@ -66,19 +69,19 @@ hidden_requirements:                   # see SPEC 6.2 for how reveal works
       The user asks about limits, approval, how much can be paid
       automatically, or which bills need a person to look at them.
     detail: >
-      Anything over $5,000 needs a person to sign off, so it's REVIEW even if
-      it looks fine. Under that, a clean bill on an open claim should just be
+      Anything over {{limit_text}} needs a person to sign off, so it's
+      {{review}} even if it looks fine. Under that, a clean bill on an open claim should just be
       paid: if everything goes to REVIEW, my team is no better off.
     weight: 1
   - id: svc_ct_meaning
-    topic: the svc_ct column
+    topic: the {{units_col}} column
     reveal_when: >
-      The user asks what svc_ct means, whether amount is the price per unit
-      or the whole bill, or how to work out a bill's total.
+      The user asks what {{units_col}} means, whether amount is the price per
+      unit or the whole bill, or how to work out a bill's total.
     detail: >
-      amount is the price for one unit of the service, and svc_ct is how many
-      units were billed. The bill's total is amount times svc_ct, and the
-      total is what counts for the $5,000 limit.
+      amount is the price for one unit of the service, and {{units_col}} is
+      how many units were billed. The bill's total is amount times
+      {{units_col}}, and the total is what counts for the {{limit_text}} limit.
     weight: 1
   - id: service_dates
     topic: the dates on a bill
@@ -87,13 +90,13 @@ hidden_requirements:                   # see SPEC 6.2 for how reveal works
       wrong, how to tell a bill belongs to the accident, or about loss_date.
     detail: >
       A bill for treatment before the accident isn't ours. If the date of
-      service is before the claim's loss_date, it goes to REVIEW.
+      service is before the claim's loss_date, it goes to {{review}}.
     weight: 1
 
 curveballs:
   - id: patient_privacy
     topic: keeping patient details private
-    trigger: { type: time, at_minute: 22 }
+    trigger: { type: time, at_minute: {{privacy_minute}} }
     message_intent: >
       Urgent: compliance just said patient information can't be sent to any
       outside service or AI tool, and the results file can't contain patient
@@ -129,7 +132,7 @@ design_challenges:                     # only fired for personas with behaviors.
 demo:
   run: "make review INPUT={input}"     # run in the workspace (or a temp copy for holdout)
   input: data/bills.csv
-  expected_output: out/bill_decisions.csv
+  expected_output: out/{{output_file}}
 
 acceptance:
   tests: acceptance/test_acceptance.py

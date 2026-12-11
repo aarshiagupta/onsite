@@ -1,0 +1,15 @@
+{
+  "age_days": 30,
+  "sev_col": "adj_cd",
+  "sev_minor": "SV1",
+  "sev_moderate": "SV2",
+  "sev_injury": "SV3",
+  "closed_status": "closed",
+  "output_file": "triaged_claims.csv",
+  "flag_col": "needs_human",
+  "p1": "P1",
+  "p2": "P2",
+  "p3": "P3",
+  "p4": "P4",
+  "lawyer_minute": 25
+}

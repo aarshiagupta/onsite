@@ -8,8 +8,8 @@ from typing import TypeVar
 import yaml
 from pydantic import BaseModel, ValidationError
 
-from onsite import config, sealed
-from onsite.models import Persona, Scenario
+from onsite import config, remix, sealed
+from onsite.models import Persona, Scenario, SessionState
 
 M = TypeVar("M", bound=BaseModel)
 
@@ -18,9 +18,15 @@ class ContentError(Exception):
     """A content file is missing or invalid, or an id doesn't exist."""
 
 
-def _read_yaml(path: Path) -> dict:
+def _read_yaml(path: Path, variant: dict | None = None) -> dict:
+    text = sealed.read_text(path)
+    if variant is not None:
+        try:
+            text = remix.render(text, variant)
+        except remix.RemixError as e:
+            raise ContentError(f"{path}: {e}") from e
     try:
-        data = yaml.safe_load(sealed.read_text(path))
+        data = yaml.safe_load(text)
     except yaml.YAMLError as e:
         raise ContentError(f"{path}: invalid YAML: {e}") from e
     if not isinstance(data, dict):
@@ -46,9 +52,18 @@ def load_persona_file(path: Path) -> Persona:
     return persona
 
 
-def load_scenario_dir(path: Path) -> Scenario:
-    scenario = _validate(Scenario, _read_yaml(path / "scenario.yaml"), path / "scenario.yaml")
+def load_scenario_dir(path: Path, remix_seed: int | None = None) -> Scenario:
+    """Load a scenario, filling its {{placeholders}} with the original values or,
+    given a remix seed, with that remix's."""
+    try:
+        variant = remix.variant_for(path, remix_seed)
+    except remix.RemixError as e:
+        raise ContentError(f"{path.name}: {e}") from e
+    yaml_path = path / "scenario.yaml"
+    scenario = _validate(Scenario, _read_yaml(yaml_path, variant), yaml_path)
     scenario.source_dir = path
+    scenario.variant = variant
+    scenario.remix_seed = remix_seed
     return scenario
 
 
@@ -83,10 +98,17 @@ def get_persona(persona_id: str) -> Persona:
     return personas[persona_id]
 
 
-def get_scenario(scenario_id: str) -> Scenario:
+def get_scenario(scenario_id: str, remix_seed: int | None = None) -> Scenario:
     scenarios = load_scenarios()
     # Accept the folder spelling too (claims_triage for claims-triage).
     key = scenario_id if scenario_id in scenarios else scenario_id.replace("_", "-")
     if key not in scenarios:
         raise _not_found("scenario", scenario_id, list(scenarios))
-    return scenarios[key]
+    if remix_seed is None:
+        return scenarios[key]
+    return load_scenario_dir(scenarios[key].source_dir, remix_seed)
+
+
+def scenario_for(state: SessionState) -> Scenario:
+    """The scenario a session is playing, remixed if it was started with --remix."""
+    return get_scenario(state.scenario_id, state.remix_seed)

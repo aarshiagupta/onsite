@@ -5,16 +5,27 @@ Handles every hidden requirement and curveball: resent bills marked DUPLICATE
 counted as amount x svc_ct with a $5,000 sign-off limit, treatment before the
 accident sent to review, broken rows sent to review, and no patient names in
 the output.
+
+Tests grade it on remixes too: REFERENCE_VARIANT (the remix's variant.json, as
+JSON) tells it the labels, column and limit a real engineer would have asked
+the customer for.
 """
 
 import csv
+import json
 import os
 import sys
 from datetime import date, datetime
 
-OUTPUT = "out/bill_decisions.csv"
+V = {
+    "limit": 5000, "units_col": "svc_ct", "output_file": "bill_decisions.csv",
+    "pay": "PAY", "review": "REVIEW", "duplicate": "DUPLICATE",
+    **json.loads(os.environ.get("REFERENCE_VARIANT") or "{}"),
+}
+OUTPUT = "out/" + V["output_file"]
 CLAIMS = "data/claims.csv"
-LIMIT = 5000.0
+LIMIT = float(V["limit"])
+PAY, REVIEW, DUPLICATE = V["pay"], V["review"], V["duplicate"]
 
 
 def parse_date(raw):
@@ -51,27 +62,27 @@ def main():
     decisions = {}
     for i in order:
         b = bills[i]
-        unit, units = parse_amount(b["amount"]), int(b["svc_ct"] or 1)
+        unit, units = parse_amount(b["amount"]), int(b[V["units_col"]] or 1)
         service = parse_date(b["service_date"])
         cid = norm_claim(b["claim_id"])
         key = (cid, b["provider"].strip().lower(), service, b["cpt"].strip(), unit, units)
         if unit is not None and service is not None and key in seen:
-            decisions[i] = ("DUPLICATE", f"Same bill as {seen[key]}, sent again.")
+            decisions[i] = (DUPLICATE, f"Same bill as {seen[key]}, sent again.")
             continue
         seen[key] = b["bill_id"]
         claim = claims.get(cid)
         if unit is None or service is None:
-            decisions[i] = ("REVIEW", "The amount or date of service is missing.")
+            decisions[i] = (REVIEW, "The amount or date of service is missing.")
         elif claim is None:
-            decisions[i] = ("REVIEW", "The claim number isn't in our claims list.")
+            decisions[i] = (REVIEW, "The claim number isn't in our claims list.")
         elif claim["status"].strip().lower() != "open":
-            decisions[i] = ("REVIEW", "The claim is closed.")
+            decisions[i] = (REVIEW, "The claim is closed.")
         elif service < date.fromisoformat(claim["loss_date"]):
-            decisions[i] = ("REVIEW", "Treatment is dated before the accident.")
+            decisions[i] = (REVIEW, "Treatment is dated before the accident.")
         elif unit * units > LIMIT:
-            decisions[i] = ("REVIEW", f"Total ${unit * units:,.2f} is over the $5,000 limit.")
+            decisions[i] = (REVIEW, f"Total ${unit * units:,.2f} is over the ${LIMIT:,.0f} limit.")
         else:
-            decisions[i] = ("PAY", f"Open claim, total ${unit * units:,.2f}.")
+            decisions[i] = (PAY, f"Open claim, total ${unit * units:,.2f}.")
 
     os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
     with open(OUTPUT, "w", newline="", encoding="utf-8") as f:

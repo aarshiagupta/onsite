@@ -157,6 +157,13 @@ class Scenario(_Strict):
 
     # Set by the loader; not part of the YAML.
     source_dir: Path | None = Field(default=None, exclude=True)
+    variant: dict[str, Any] = Field(default_factory=dict, exclude=True)
+    remix_seed: int | None = Field(default=None, exclude=True)
+
+    @property
+    def label(self) -> str:
+        """The title, marked when it's a remix."""
+        return self.title if self.remix_seed is None else f"{self.title} (remix #{self.remix_seed})"
 
     @model_validator(mode="after")
     def _unique_ids(self) -> Scenario:
@@ -246,6 +253,7 @@ class SessionState(BaseModel):
     persona_id: str
     started_at: dt.datetime
     time_limit_minutes: int
+    remix_seed: int | None = None
     status: Literal["active", "ended"] = "active"
     ended_reason: Literal["time_up", "user_ended"] | None = None
     mood: int = Field(ge=0, le=100)

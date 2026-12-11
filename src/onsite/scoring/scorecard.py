@@ -203,7 +203,7 @@ async def build(session_dir: Path, scenario: Scenario, persona: Persona,
     if verdict and verdict.best_moment:
         best = Moment(**verdict.best_moment.model_dump())
     return Scorecard(
-        session_id=st.session_id, scenario_id=scenario.id, scenario_title=scenario.title,
+        session_id=st.session_id, scenario_id=scenario.id, scenario_title=scenario.label,
         persona_id=persona.id, persona_name=persona.name, difficulty=persona.difficulty,
         duration_min=m.duration_min, ended_reason=m.ended_reason, overall=overall(dims),
         dimensions=dims,
@@ -313,7 +313,7 @@ def to_markdown(sc: Scorecard) -> str:
 
 
 def transcript_markdown(evs: list[Event], scenario: Scenario, persona: Persona) -> str:
-    lines = [f"# Transcript · {scenario.title}", "",
+    lines = [f"# Transcript · {scenario.label}", "",
              f"Customer: {persona.name}, {persona.role}", ""]
     for e in evs:
         t, d = clock(e.minute), e.data

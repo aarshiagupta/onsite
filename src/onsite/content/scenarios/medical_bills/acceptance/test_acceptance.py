@@ -8,12 +8,15 @@ with the hidden requirement or curveball it checks. Inputs come from env:
     ONSITE_GROUND_TRUTH    ground_truth.csv (both datasets)
 
 Failure messages are written for the customer: when a test is tied to
-something the user already learned, the customer may quote it.
+something the user already learned, the customer may quote it. Labels and the
+limit come from variant.json next to this file, so the same tests grade the
+original scenario and every remix of it.
 """
 
 from __future__ import annotations
 
 import csv
+import json
 import os
 import re
 from collections import Counter
@@ -21,8 +24,11 @@ from pathlib import Path
 
 import pytest
 
+V = json.loads((Path(__file__).parent / "variant.json").read_text(encoding="utf-8"))
+PAY, REVIEW, DUP = V["pay"].upper(), V["review"].upper(), V["duplicate"].upper()
 EXPECTED_COLUMNS = ["bill_id", "decision", "reason"]
-DECISIONS = {"PAY", "REVIEW", "DUPLICATE"}
+DECISIONS = {PAY, REVIEW, DUP}
+LIMIT_TEXT = V["limit_text"]
 MAX_MISSING = 0.01   # tolerate a row or two lost to genuinely broken data
 MIN_CLEAN_PAID = 0.85
 
@@ -67,9 +73,9 @@ def ids(truth, **flags: bool) -> list[str]:
 
 
 def paid(out: Output, bill_ids: list[str]) -> list[str]:
-    """Bills marked PAY (a missing bill isn't paid)."""
+    """Bills marked to be paid (a missing bill isn't paid)."""
     d = out.decisions()
-    return [b for b in bill_ids if d.get(b) == "PAY"]
+    return [b for b in bill_ids if d.get(b) == PAY]
 
 
 def check_columns(out: Output) -> None:
@@ -89,21 +95,21 @@ def check_every_bill_once(out: Output, truth) -> None:
     )
     bad = sorted({r["decision"].strip() for r in out.rows} - DECISIONS
                  - {d.lower() for d in DECISIONS} - {d.title() for d in DECISIONS})
-    assert not bad, f"some decisions aren't PAY, REVIEW or DUPLICATE: {bad[:5]}"
+    assert not bad, f"some decisions aren't {V['pay']}, {V['review']} or {V['duplicate']}: {bad[:5]}"
 
 
 def check_duplicates(out: Output, truth) -> None:
     d = out.decisions()
     dups = ids(truth, is_duplicate=True)
-    missed = [b for b in dups if d.get(b) != "DUPLICATE"]
+    missed = [b for b in dups if d.get(b) != DUP]
     assert not missed, (
-        f"{len(missed)} of {len(dups)} resent bills weren't marked DUPLICATE, "
+        f"{len(missed)} of {len(dups)} resent bills weren't marked {V['duplicate']}, "
         "so they'd be paid twice"
     )
     firsts = ids(truth, has_resend=True)
-    wrong = [b for b in firsts if d.get(b) == "DUPLICATE"]
+    wrong = [b for b in firsts if d.get(b) == DUP]
     assert not wrong, (
-        f"{len(wrong)} original bills were marked DUPLICATE instead of their later copies"
+        f"{len(wrong)} original bills were marked {V['duplicate']} instead of their later copies"
     )
 
 
@@ -167,7 +173,9 @@ def test_no_payments_on_closed_or_unknown_claims(output, truth):
 def test_big_bills_need_sign_off(output, truth):
     big = ids(truth, unit_over_limit=True, is_duplicate=False)
     bad = paid(output, big)
-    assert not bad, f"{len(bad)} of {len(big)} bills over $5,000 would be paid without sign-off"
+    assert not bad, (
+        f"{len(bad)} of {len(big)} bills over {LIMIT_TEXT} would be paid without sign-off"
+    )
 
 
 @pytest.mark.req("review_limit")
@@ -185,7 +193,7 @@ def test_bill_totals_count_every_unit(output, truth):
     trap = ids(truth, unit_trap=True, is_duplicate=False)
     bad = paid(output, trap)
     assert not bad, (
-        f"{len(bad)} of {len(trap)} bills totaling over $5,000 (counting every unit) "
+        f"{len(bad)} of {len(trap)} bills totaling over {LIMIT_TEXT} (counting every unit) "
         "would be paid without sign-off"
     )
 

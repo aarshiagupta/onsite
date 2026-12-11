@@ -7,7 +7,7 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
-from onsite import config, events, state
+from onsite import config, events, remix, state
 from onsite.clock import Clock, SystemClock
 from onsite.models import Persona, Scenario, SessionState
 
@@ -87,6 +87,9 @@ def create_session(
     for name in AGENT_RULE_FILES:
         if not (workspace / name).exists():
             (workspace / name).write_text(AGENT_RULES, encoding="utf-8")
+    if scenario.remix_seed is not None:
+        remix.write_workspace_data(scenario.source_dir, scenario.variant, scenario.remix_seed,
+                                   workspace)
     has_git = _init_git(workspace)
 
     st = SessionState(
@@ -95,12 +98,14 @@ def create_session(
         persona_id=persona.id,
         started_at=now,
         time_limit_minutes=minutes or scenario.time_limit_minutes,
+        remix_seed=scenario.remix_seed,
         mood=persona.mood_start,
     )
     session = Session(session_dir, st)
     session.save()
+    extra = {} if scenario.remix_seed is None else {"remix_seed": scenario.remix_seed}
     events.log(session_dir, "session_started", 0.0, scenario=scenario.id, persona=persona.id,
-               time_limit_minutes=st.time_limit_minutes, git=has_git)
+               time_limit_minutes=st.time_limit_minutes, git=has_git, **extra)
     return session
 
 
